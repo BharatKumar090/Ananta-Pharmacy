@@ -29,12 +29,12 @@ urlpatterns = [
 # catalogue images live in the repository's media/ directory, so serve them
 # explicitly in production too. User uploads on Render's free filesystem are
 # still ephemeral; use external object storage for permanent uploads.
-if settings.MEDIA_URL.startswith('/'):
-    media_prefix = settings.MEDIA_URL.lstrip('/')
-    urlpatterns += [
-        re_path(
-            rf'^{media_prefix}(?P<path>.*)$',
-            serve,
-            {'document_root': settings.MEDIA_ROOT},
-        ),
-    ]
+# Render's blueprint currently sets MEDIA_URL=/static/media/ and
+# MEDIA_ROOT=.../static/media, while seeded images are committed under
+# media/. Serve both prefixes from the repository media directory so
+# category/product images load regardless of those environment values.
+media_root = settings.BASE_DIR / 'media'
+urlpatterns += [
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': media_root}),
+    re_path(r'^static/media/(?P<path>.*)$', serve, {'document_root': media_root}),
+]
