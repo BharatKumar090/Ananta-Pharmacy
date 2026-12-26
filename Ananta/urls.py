@@ -14,14 +14,27 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
-from django.urls import path, include
 from django.conf import settings
-from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import include, path, re_path
+from django.views.static import serve
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('anantaapp.urls')),
     path('delivery/', include('delivery_panel.urls')),
+]
 
-]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Django's static() helper only serves media while DEBUG=True. The seeded
+# catalogue images live in the repository's media/ directory, so serve them
+# explicitly in production too. User uploads on Render's free filesystem are
+# still ephemeral; use external object storage for permanent uploads.
+if settings.MEDIA_URL.startswith('/'):
+    media_prefix = settings.MEDIA_URL.lstrip('/')
+    urlpatterns += [
+        re_path(
+            rf'^{media_prefix}(?P<path>.*)$',
+            serve,
+            {'document_root': settings.MEDIA_ROOT},
+        ),
+    ]
