@@ -1,0 +1,76 @@
+{% extends 'account/base.html' %}
+{% block panel_content %}
+<section class="space-y-6">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight">My Prescriptions</h2>
+            <p class="mt-1 text-slate-600 dark:text-slate-300">Upload and track medical prescriptions with clear status updates.</p>
+        </div>
+    </div>
+
+    <div class="rounded-[20px] border border-slate-200 dark:border-slate-700 bg-gradient-to-br from-emerald-50 to-white dark:from-slate-900 dark:to-slate-900 p-5 shadow-card">
+        <h3 class="text-lg font-bold">Upload Prescription</h3>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Drag and drop files on the upload page or continue directly.</p>
+        <div class="mt-4 rounded-xl2 border-2 border-dashed border-brand/35 bg-white/70 dark:bg-slate-800/60 p-6 text-center">
+            <i class="fas fa-cloud-upload-alt text-3xl text-brand"></i>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">JPG, PNG, PDF accepted</p>
+            <a href="{% url 'prescription' %}" class="mt-3 inline-flex items-center rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-branddark transition">
+                <i class="fas fa-upload mr-2"></i> Go to Upload Page
+            </a>
+        </div>
+    </div>
+
+    <div class="rounded-[20px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-card">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 px-5 py-4">
+            <h3 class="text-lg font-bold">Recent Uploads</h3>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Medical records</span>
+        </div>
+        {% if prescriptions %}
+        <div class="overflow-x-auto account-scrollbar">
+            <table class="min-w-full text-sm">
+                <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
+                    <tr>
+                        <th class="px-4 py-3 text-left font-semibold">Prescription</th>
+                        <th class="px-4 py-3 text-left font-semibold">Upload Date</th>
+                        <th class="px-4 py-3 text-left font-semibold">Status</th>
+                        <th class="px-4 py-3 text-left font-semibold">Order</th>
+                        <th class="px-4 py-3 text-left font-semibold">File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rx in prescriptions %}
+                    <tr class="border-t border-slate-100 dark:border-slate-700/70">
+                        <td class="px-4 py-3 font-semibold">PR-{{ rx.id }}</td>
+                        <td class="px-4 py-3">{{ rx.created_at|date:'d M Y, h:i A' }}</td>
+                        <td class="px-4 py-3">
+                            {% with st=rx.get_status_display|lower %}
+                            <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold {% if 'reject' in st or 'cancel' in st %}bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300{% elif 'pending' in st or 'review' in st %}bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300{% else %}bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300{% endif %}">
+                                {{ rx.get_status_display }}
+                            </span>
+                            {% endwith %}
+                        </td>
+                        <td class="px-4 py-3">
+                            {% if rx.order and rx.order.order_uid %}
+                                <a href="{% url 'order_detail' rx.order.order_uid %}" class="font-semibold hover:text-brand">{{ rx.order.order_uid }}</a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-3">
+                            <a href="{{ rx.prescription_file.url }}" target="_blank" rel="noopener" class="inline-flex items-center rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                                <i class="fas fa-file-medical mr-2"></i> View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="p-8 text-center">
+            <p class="text-slate-600 dark:text-slate-300">No prescription uploads yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local database and logs
+db.sqlite3
+*.sqlite3
+*.db
+*.log
+
+# Generated static files
+staticfiles/
+
+# User-uploaded sensitive media
+media/*
+!media/images/
+!media/images/**
+!media/category/
+!media/category/**
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated export/report files
+product_details_audit_report.csv
+product_pack_review.csv
+products_export_*.json
+

@@ -1,0 +1,187 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Order Detail - {{ order.order_uid }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/orders.css' %}">
+</head>
+<body class="orders-page">
+<section class="orders-shell mb-120">
+    <div class="container">
+        <div class="order-card">
+            <h3>Order Detail: {{ order.order_uid }}</h3>
+            <p class="order-muted">Manage status, shipping, and delivery assignment.</p>
+            <div class="btn-row mt-10">
+                <a href="{% url 'admin_orders_dashboard' %}" class="btn-soft">Back to Orders</a>
+                <a href="{% url 'admin_reports_dashboard' %}" class="btn-soft">Reports</a>
+                <a href="{% url 'order_invoice' order.order_uid %}" class="btn-main">View Invoice</a>
+                <a href="{% url 'order_invoice_pdf' order.order_uid %}" class="btn-soft">Download Invoice</a>
+                {% with pay_method=order.payment_method|upper %}
+                    {% if pay_method == 'ONLINE' %}
+                    <a href="{% url 'order_payment_receipt' order.order_uid %}" class="btn-soft">View Payment Receipt</a>
+                    <a href="{% url 'order_payment_receipt_pdf' order.order_uid %}" class="btn-soft">Download Payment Receipt</a>
+                    {% endif %}
+                {% endwith %}
+            </div>
+        </div>
+
+        <div class="order-grid mt-16">
+            <div class="meta"><span>Customer Name</span><strong>{{ order.customer_name|default:order.u_id.u_name }}</strong></div>
+            <div class="meta"><span>Customer Email</span><strong>{{ order.customer_email|default:order.u_id.email }}</strong></div>
+            <div class="meta"><span>Contact Number</span><strong>{{ order.delivery_contact_no|default:order.u_id.contact_no }}</strong></div>
+            <div class="meta"><span>Delivery Address</span><strong>{{ order.delivery_address|default:'-' }}</strong></div>
+            <div class="meta"><span>Total Amount</span><strong>&#8377;{{ order.amount|floatformat:2 }}</strong></div>
+            <div class="meta"><span>Discount</span><strong>&#8377;{{ order.discount_amount|floatformat:2 }}</strong></div>
+            <div class="meta"><span>CGST (2.5%)</span><strong>&#8377;{{ cgst_amount|default:0|floatformat:2 }}</strong></div>
+            <div class="meta"><span>SGST (2.5%)</span><strong>&#8377;{{ sgst_amount|default:0|floatformat:2 }}</strong></div>
+            <div class="meta"><span>Total GST (5%)</span><strong>&#8377;{{ order.tax_amount|floatformat:2 }}</strong></div>
+            <div class="meta"><span>Delivery Fee</span><strong>&#8377;{{ order.delivery_fee|floatformat:2 }}</strong></div>
+            <div class="meta"><span>Final Amount</span><strong>&#8377;{{ order.final_amount|floatformat:2 }}</strong></div>
+            <div class="meta"><span>Invoice Number</span><strong>{{ order.invoice_number|default:'Not generated' }}</strong></div>
+            <div class="meta"><span>Order Source</span><strong>{{ order.order_source }}</strong></div>
+            <div class="meta"><span>Packing Status</span><strong>{{ order.packing_status }}</strong></div>
+            <div class="meta"><span>Delivery Status</span><strong>{{ order.delivery_status }}</strong></div>
+            <div class="meta"><span>Order Status</span><strong>{{ order.status_id.status_name }}</strong></div>
+            <div class="meta"><span>Payment Method</span><strong>{{ order.payment_method }}</strong></div>
+            <div class="meta"><span>Assigned Delivery</span><strong>{{ order.delivery_user.u_name|default:'Not Assigned' }}</strong></div>
+        </div>
+
+        <div class="orders-table-wrap mt-3">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Discount</th>
+                        <th>Line Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order_items %}
+                    <tr>
+                        <td>{{ item.pro_id.pro_name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>&#8377;{{ item.unit_price|floatformat:2 }}</td>
+                        <td>&#8377;{{ item.discount|floatformat:2 }}</td>
+                        <td>&#8377;{{ item.amount|floatformat:2 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">No order items found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="order-card mt-16">
+            <h5>Prescription</h5>
+            {% if prescription %}
+                <p class="order-muted with-gap">Latest upload by customer:</p>
+                <p><strong>Status:</strong> {{ prescription.get_status_display }}</p>
+                <p><strong>Notes:</strong> {{ prescription.notes|default:'-' }}</p>
+                <a class="btn-soft" href="{{ prescription.prescription_file.url }}" target="_blank" rel="noopener">View Prescription</a>
+            {% else %}
+                <p class="order-muted">No prescription uploaded.</p>
+            {% endif %}
+        </div>
+
+        <div class="order-card mt-16">
+            <h5>Update Order</h5>
+            {% if is_status_locked %}
+                <p class="order-muted with-gap">This order was cancelled and is now locked for updates. You can view details and timeline only.</p>
+            {% endif %}
+            <form method="post" action="{% url 'admin_update_order' order.order_uid %}">
+                {% csrf_token %}
+                <div class="order-grid mt-8">
+                    <div class="meta">
+                        <span>Order Status</span>
+                        <select name="status_name" class="form-control" {% if is_status_locked %}disabled{% endif %}>
+                            <option value="">Keep current</option>
+                            {% for status in status_flow %}
+                                <option value="{{ status }}">{{ status }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="meta">
+                        <span>Delivery Person</span>
+                        <select name="delivery_person_id" class="form-control" {% if is_status_locked %}disabled{% endif %}>
+                            <option value="">Keep current</option>
+                            {% for person in delivery_people %}
+                                <option value="{{ person.id }}" {% if order.delivery_user_id == person.id %}selected{% endif %}>{{ person.u_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="meta">
+                        <span>Courier Name</span>
+                        <input type="text" name="courier_name" class="form-control" value="{{ order.courier_name }}" placeholder="Required when shipped" {% if is_status_locked %}disabled{% endif %}>
+                    </div>
+                    <div class="meta">
+                        <span>Tracking Number</span>
+                        <input type="text" name="tracking_number" class="form-control" value="{{ order.tracking_number }}" placeholder="Required when shipped" {% if is_status_locked %}disabled{% endif %}>
+                    </div>
+                    <div class="meta">
+                        <span>Estimated Delivery Date</span>
+                        <input type="date" name="estimated_delivery_date" class="form-control" value="{{ order.estimated_delivery_date|date:'Y-m-d' }}" {% if is_status_locked %}disabled{% endif %}>
+                    </div>
+                    <div class="meta">
+                        <span>Current Packing Status</span>
+                        <input type="text" class="form-control" value="{{ order.packing_status }}" readonly>
+                    </div>
+                    <div class="meta">
+                        <span>Current Delivery Status</span>
+                        <input type="text" class="form-control" value="{{ order.delivery_status }}" readonly>
+                    </div>
+                    <div class="meta">
+                        <span>Notes</span>
+                        <textarea name="notes" class="form-control" rows="2" placeholder="Optional notes for timeline" {% if is_status_locked %}disabled{% endif %}></textarea>
+                    </div>
+                </div>
+                {% if not is_status_locked %}
+                    <button type="submit" class="btn-main mt-10">Save Updates</button>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="order-card mt-16">
+            <h5>Order Tracking Timeline</h5>
+            <div class="orders-table-wrap">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Updated By</th>
+                            <th>Updated At</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entry in tracking_entries %}
+                        <tr>
+                            <td><span class="status-pill">{{ entry.status }}</span></td>
+                            <td>{{ entry.updated_by }}</td>
+                            <td>{{ entry.updated_at|date:'d M Y, h:i A' }}</td>
+                            <td>{{ entry.notes|default:'-' }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center">No tracking history available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
+
+
+
+

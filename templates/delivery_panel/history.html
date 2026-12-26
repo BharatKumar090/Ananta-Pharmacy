@@ -1,0 +1,72 @@
+{% extends "delivery_panel/base.html" %}
+
+{% block title %}Delivery History{% endblock %}
+{% block page_title %}Delivery History{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <div class="dp-section-title">Delivery History</div>
+        <p class="dp-section-sub">Filter completed, failed, or returned deliveries.</p>
+    </div>
+    <span class="dp-pill">Archive</span>
+</div>
+
+<div class="card dp-card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2 dp-form">
+            <div class="col-md-4">
+                <input type="date" class="form-control" name="date" value="{{ date_filter }}">
+            </div>
+            <div class="col-md-4">
+                <select class="form-select" name="status">
+                    <option value="">All Statuses</option>
+                    <option value="Delivered" {% if status_filter == 'Delivered' %}selected{% endif %}>Delivered</option>
+                    <option value="Completed" {% if status_filter == 'Completed' %}selected{% endif %}>Completed</option>
+                    <option value="Delivery Failed" {% if status_filter == 'Delivery Failed' %}selected{% endif %}>Delivery Failed</option>
+                    <option value="Cancelled" {% if status_filter == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                    <option value="Returned" {% if status_filter == 'Returned' %}selected{% endif %}>Returned</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <button class="btn dp-btn-primary w-100" type="submit">Filter Results</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card dp-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 dp-table">
+            <thead>
+                <tr>
+                    <th>Order UID</th>
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Delivered At</th>
+                    <th>Attempts</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for order in orders %}
+                <tr>
+                    <td>{{ order.order_uid|default:order.id }}</td>
+                    <td>{{ order.u_id.u_name }}</td>
+                    <td>
+                        <span class="dp-pill {% if order.status_id.status_name == 'Delivered' or order.status_id.status_name == 'Completed' %}success{% elif order.status_id.status_name == 'Delivery Failed' or order.status_id.status_name == 'Cancelled' %}danger{% else %}warn{% endif %}">
+                            {{ order.status_id.status_name }}
+                        </span>
+                    </td>
+                    <td>{{ order.delivered_at|date:"d M Y, h:i A"|default:"-" }}</td>
+                    <td>{{ order.delivery_attempts }}</td>
+                    <td><a href="{% url 'delivery_order_detail' order.id %}" class="btn btn-sm dp-ghost">View</a></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No history found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

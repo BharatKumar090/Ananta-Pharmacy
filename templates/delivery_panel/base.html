@@ -1,0 +1,92 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Delivery Panel{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/delivery-panel-pro.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="dp-app">
+    <aside class="dp-sidebar" id="dpSidebar">
+        <div class="dp-brand">
+            <img src="{% static 'img/ananta-mark.svg' %}" alt="Ananta">
+            <div>
+                <h1>Delivery Hub</h1>
+                <p>Ananta Pharmacy</p>
+            </div>
+        </div>
+        <div class="dp-user-chip">
+            <div class="avatar">{{ delivery_name|default:"D"|slice:":1" }}</div>
+            <div>
+                <strong>{{ delivery_name }}</strong>
+                <span>Delivery Partner</span>
+            </div>
+        </div>
+        <nav class="dp-nav">
+            <a class="{% if request.resolver_match.url_name == 'delivery_dashboard' %}active{% endif %}" href="{% url 'delivery_dashboard' %}">
+                <i class="fas fa-chart-line"></i><span>Dashboard</span>
+            </a>
+            <a class="{% if request.resolver_match.url_name == 'delivery_orders' %}active{% endif %}" href="{% url 'delivery_orders' %}">
+                <i class="fas fa-box-open"></i><span>Assigned Orders</span>
+            </a>
+            <a class="{% if request.resolver_match.url_name == 'delivery_pickup_orders' %}active{% endif %}" href="{% url 'delivery_pickup_orders' %}">
+                <i class="fas fa-dolly"></i><span>Pickup Orders</span>
+            </a>
+            <a class="{% if request.resolver_match.url_name == 'delivery_out_for_delivery' %}active{% endif %}" href="{% url 'delivery_out_for_delivery' %}">
+                <i class="fas fa-motorcycle"></i><span>Out For Delivery</span>
+            </a>
+            <a class="{% if request.resolver_match.url_name == 'delivery_history' %}active{% endif %}" href="{% url 'delivery_history' %}">
+                <i class="fas fa-history"></i><span>Delivery History</span>
+            </a>
+            <a class="{% if request.resolver_match.url_name == 'delivery_profile' %}active{% endif %}" href="{% url 'delivery_profile' %}">
+                <i class="fas fa-id-card"></i><span>My Profile</span>
+            </a>
+            <a href="{% url 'delivery_logout' %}">
+                <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="dp-main">
+        <header class="dp-topbar">
+            <div>
+                <button class="dp-mobile-toggle" id="dpSidebarToggle" type="button">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2>{% block page_title %}Delivery Dashboard{% endblock %}</h2>
+                <p>Stay focused, deliver smarter.</p>
+            </div>
+            <div class="dp-topbar-user">
+                <i class="far fa-bell"></i>
+                <span>Logged in as <strong>{{ delivery_name }}</strong></span>
+            </div>
+        </header>
+
+        <div class="dp-content">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</div>
+<div class="dp-backdrop" id="dpBackdrop"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'js/delivery-panel-ui.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

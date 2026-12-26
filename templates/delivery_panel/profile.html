@@ -1,0 +1,71 @@
+{% extends "delivery_panel/base.html" %}
+
+{% block title %}My Profile{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+    <div class="col-12 col-lg-4">
+        <div class="card dp-card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center" style="width:64px;height:64px;background:rgba(29,78,216,.12);color:#1d4ed8;font-weight:700;font-size:1.5rem;">
+                        {{ delivery_name|default:"D"|slice:":1" }}
+                    </div>
+                    <div>
+                        <div class="dp-section-title mb-1">{{ delivery_name }}</div>
+                        <div class="dp-meta">Delivery Partner</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="dp-pill success">Active</div>
+                </div>
+                <div class="text-muted small">Keep your details updated to avoid delivery delays and missed calls.</div>
+                <hr class="my-4">
+                <div class="d-grid gap-2">
+                    <a class="btn dp-ghost" href="{% url 'delivery_change_password' %}">Change Password</a>
+                    <a class="btn btn-outline-danger" href="{% url 'delivery_logout' %}">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-8">
+        <div class="card dp-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Profile Details</span>
+                <span class="dp-pill primary">Editable</span>
+            </div>
+            <div class="card-body">
+                <form method="post" class="dp-form">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Full Name</label>
+                            {{ form.u_name }}
+                            {% if form.u_name.errors %}<div class="text-danger small">{{ form.u_name.errors|join:', ' }}</div>{% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors|join:', ' }}</div>{% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone</label>
+                            {{ form.contact_no }}
+                            {% if form.contact_no.errors %}<div class="text-danger small">{{ form.contact_no.errors|join:', ' }}</div>{% endif %}
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Address</label>
+                            {{ form.address }}
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn dp-btn-primary" type="submit">Save Profile</button>
+                        <a class="btn dp-ghost" href="{% url 'delivery_change_password' %}">Change Password</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

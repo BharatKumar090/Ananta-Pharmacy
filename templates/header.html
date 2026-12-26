@@ -1,0 +1,363 @@
+{% load static %}
+
+<header class="ananta-header-v2">
+    <div class="ananta-topbar d-none d-lg-block">
+        <div class="container">
+            <div class="ananta-topbar-inner">
+                <div class="ananta-topbar-left">
+                    <a href="mailto:anantapharma454@gmail.com"><i class="far fa-envelope"></i>
+                        anantapharma454@gmail.com</a>
+                    <span><i class="fas fa-map-marker-alt"></i> 416/418 Center point, Vande matram, Gota</span>
+                </div>
+                <div class="ananta-topbar-right">
+                    <div class="ananta-language-switch">
+                        <i class="fas fa-globe-asia"></i>
+                        <select id="anantaLanguageSelect" class="no-nice-select" aria-label="Language">
+                            <option value="en">English</option>
+                            <option value="hi">हिंदी</option>
+                            <option value="gu">ગુજરાતી</option>
+                        </select>
+                    </div>
+                    <button type="button" class="ananta-theme-toggle" data-theme-toggle aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <a href="{% url 'social_page' %}" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="{% url 'social_page' %}" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="{% url 'social_page' %}" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="{% url 'social_page' %}" aria-label="Dribbble"><i class="fas fa-basketball-ball"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ananta-middle">
+        <div class="container">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-3 col-md-4 col-8">
+                    <a class="ananta-brand" href="{% url 'home' %}">
+                        <img src="{% static 'img/ananta-logo-light.svg' %}" alt="Ananta Pharmacy"
+                            class="ananta-brand-logo ananta-logo-light">
+                        <img src="{% static 'img/ananta-logo-dark.svg' %}" alt="Ananta Pharmacy"
+                            class="ananta-brand-logo ananta-logo-dark">
+                    </a>
+                </div>
+
+                <div class="col-lg-5 d-none d-lg-block">
+                    <form class="ananta-search" method="get" action="{% url 'product' %}">
+                        <label class="sr-only" for="header-search-main">Search</label>
+                        {% with url_name=request.resolver_match.url_name|default:'' %}
+                        <input id="header-search-main" type="search" name="q" placeholder="Search here..."
+                            data-i18n-placeholder="search_here" value="{% if url_name == 'product' %}{{ request.GET.q|default:'' }}{% endif %}">
+                        {% endwith %}
+                        <button type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+
+                <div class="col-lg-4 col-md-8 col-4">
+                    <div class="ananta-actions d-none d-md-flex">
+                        {% if request.session.user_id %}
+                        <div class="ananta-pill ananta-login-dropdown">
+                            <div class="ananta-login-trigger">
+                                <i class="far fa-user"></i>
+                                <span>My Profile</span>
+                                <i class="fas fa-angle-down" style="margin-left: 4px; font-size: 11px;"></i>
+                            </div>
+                            <div class="ananta-login-menu">
+                                {% with url_name=request.resolver_match.url_name %}
+
+                                <a href="{% url 'account_profile' %}"
+                                    class="{% if url_name == 'account_profile' %}is-active{% endif %}"><i
+                                        class="fas fa-user-edit"></i> <span>Profile Details</span></a>
+                                <a href="{% url 'account_orders' %}"
+                                    class="{% if url_name == 'account_orders' %}is-active{% endif %}"><i
+                                        class="fas fa-shopping-bag"></i> <span>Orders</span></a>
+                                <a href="{% url 'account_notifications' %}"
+                                    class="{% if url_name == 'account_notifications' %}is-active{% endif %}"><i
+                                        class="fas fa-bell"></i> <span>Notifications</span></a>
+                                <div class="dropdown-divider"
+                                    style="height: 1px; background: #eef2f6; margin: 6px 8px;"></div>
+                                <a href="{% url 'logout' %}" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i>
+                                    <span>Logout</span></a>
+                                {% endwith %}
+                            </div>
+                        </div>
+                        {% else %}
+                        <a href="{% url 'login' %}" class="ananta-pill" data-i18n="login">Login</a>
+                        <a href="{% url 'register' %}" class="ananta-pill ananta-pill-soft"
+                            data-i18n="register">Register</a>
+                        {% endif %}
+                        <a href="{% url 'cart' %}" class="ananta-cart-pill" aria-label="Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="ananta-count">{{ cart_count|default:0 }}</span>
+                        </a>
+                    </div>
+
+                    <div class="ananta-mobile-tools d-flex d-md-none justify-content-end">
+                        <button type="button" class="ananta-theme-toggle ananta-theme-toggle-mobile" data-theme-toggle
+                            aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <a href="{% url 'cart' %}" class="ananta-cart-pill" aria-label="Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="ananta-count">{{ cart_count|default:0 }}</span>
+                        </a>
+                        <a href="#ltn__utilize-mobile-menu" class="ananta-mobile-menu-btn ltn__utilize-toggle"
+                            aria-label="Menu">
+                            <i class="fas fa-bars"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-12 d-lg-none">
+                    <form class="ananta-search" method="get" action="{% url 'product' %}">
+                        <label class="sr-only" for="header-search-mobile">Search</label>
+                        {% with url_name=request.resolver_match.url_name|default:'' %}
+                        <input id="header-search-mobile" type="search" name="q" placeholder="Search here..."
+                            data-i18n-placeholder="search_here" value="{% if url_name == 'product' %}{{ request.GET.q|default:'' }}{% endif %}">
+                        {% endwith %}
+                        <button type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ananta-nav d-none d-lg-block">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-3">
+                    <div class="ananta-category-dropdown">
+                        <button type="button" id="anantaCategoryToggle" aria-haspopup="true" aria-expanded="false"
+                            aria-controls="anantaCategoryMenu">
+                            <span><i class="fas fa-bars"></i> <span data-i18n="categories">Categories</span></span>
+                            <i class="fas fa-angle-down"></i>
+                        </button>
+                        <ul class="ananta-category-menu" id="anantaCategoryMenu" role="menu">
+                            <li>
+                                <a href="{% url 'product' %}" role="menuitem">
+                                    <span class="ananta-cat-label">
+                                        <i class="fa-solid fa-store ananta-cat-fallback" aria-hidden="true"></i>
+                                        <span data-i18n="all_products">All Products</span>
+                                    </span>
+                                </a>
+                            </li>
+                            {% for cat in header_categories %}
+                            {% with subcats=cat.subcategory_set.all %}
+                            <li class="{% if subcats %}has-submenu{% endif %}">
+                                <a href="{% url 'product' %}?category={{ cat.id }}" role="menuitem">
+                                    <span class="ananta-cat-label">
+                                        {% if cat.cat_image %}
+                                        <img class="ananta-cat-icon" src="{{ cat.cat_image.url }}" alt=""
+                                            aria-hidden="true" loading="lazy">
+                                        {% else %}
+                                        <i class="fa-solid fa-layer-group ananta-cat-fallback" aria-hidden="true"></i>
+                                        {% endif %}
+                                        <span class="ananta-cat-text">{{ cat.cat_name }}</span>
+                                    </span>
+                                </a>
+                                {% if subcats %}
+                                <ul class="ananta-submenu" role="menu">
+                                    {% for sub in subcats %}
+                                    <li><a href="{% url 'product' %}?category={{ cat.id }}&subcategory={{ sub.id }}"
+                                            role="menuitem">{{ sub.subcat_name }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+                            </li>
+                            {% endwith %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    {% with current_page=request.resolver_match.url_name|default:'' %}
+                    <nav class="ananta-main-nav" aria-label="Primary">
+                        <a href="{% url 'home' %}" class="{% if current_page == 'home' %}is-active{% endif %}"
+                            data-i18n="home">Home</a>
+                        <a href="{% url 'about' %}" class="{% if current_page == 'about' %}is-active{% endif %}"
+                            data-i18n="about">About</a>
+                        <a href="{% url 'product' %}"
+                            class="{% if current_page == 'product' or current_page == 'product_detail' %}is-active{% endif %}"
+                            data-i18n="shop">Shop</a>
+                        <a href="{% url 'prescription' %}"
+                            class="{% if current_page == 'prescription' %}is-active{% endif %}"
+                            data-i18n="prescription">Prescription</a>
+                        <a href="{% url 'blog' %}"
+                            class="{% if current_page == 'blog' or current_page == 'news_detail' %}is-active{% endif %}"
+                            data-i18n="Blog">Blog</a>
+                        <a href="{% url 'contact' %}" class="{% if current_page == 'contact' %}is-active{% endif %}"
+                            data-i18n="contact">Contact</a>
+                    </nav>
+                    {% endwith %}
+                </div>
+
+                <div class="col-lg-2 text-end">
+                    <a class="ananta-phone" href="tel:+919974894244"><i class="fas fa-phone-volume"></i> +91
+                        99748-94244</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ananta-mobile-nav d-lg-none">
+        <div class="container">
+            {% with current_page=request.resolver_match.url_name|default:'' %}
+            <nav class="ananta-mobile-links" aria-label="Mobile Primary">
+                <div class="ananta-mobile-lang-wrap">
+                    <label for="anantaLanguageSelectMobile" data-i18n="language">Language</label>
+                    <select id="anantaLanguageSelectMobile" class="ananta-mobile-language-select no-nice-select"
+                        aria-label="Language">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="gu">ગુજરાતી</option>
+                    </select>
+                </div>
+                <a href="{% url 'home' %}" class="{% if current_page == 'home' %}is-active{% endif %}"
+                    data-i18n="home">Home</a>
+                <a href="{% url 'about' %}" class="{% if current_page == 'about' %}is-active{% endif %}"
+                    data-i18n="about">About</a>
+                <a href="{% url 'product' %}"
+                    class="{% if current_page == 'product' or current_page == 'product_detail' %}is-active{% endif %}"
+                    data-i18n="shop">Shop</a>
+                <a href="{% url 'prescription' %}" class="{% if current_page == 'prescription' %}is-active{% endif %}"
+                    data-i18n="prescription">Prescription</a>
+                <a href="{% url 'blog' %}"
+                    class="{% if current_page == 'blog' or current_page == 'news_detail' %}is-active{% endif %}"
+                    data-i18n="news">Blog</a>
+                <a href="{% url 'contact' %}" class="{% if current_page == 'contact' %}is-active{% endif %}"
+                    data-i18n="contact">Contact</a>
+                {% if request.session.user_id %}
+                <a href="{% url 'account' %}">My Profile</a>
+                <a href="{% url 'logout' %}" data-i18n="logout">Logout</a>
+                {% else %}
+                <a href="{% url 'login' %}" data-i18n="login">Login</a>
+                <a href="{% url 'register' %}" data-i18n="register">Register</a>
+                {% endif %}
+            </nav>
+            {% endwith %}
+        </div>
+    </div>
+</header>
+
+<div id="anantaAuthOverlay" class="ananta-auth-overlay"
+    data-is-logged-in="{% if request.session.user_id %}1{% else %}0{% endif %}"
+    data-page-name="{{ request.resolver_match.url_name|default:'' }}" aria-hidden="true">
+    <div class="ananta-auth-backdrop" data-auth-close></div>
+
+    <div class="ananta-auth-modal-wrap" role="dialog" aria-modal="true" aria-labelledby="anantaAuthTitle">
+        <section class="ananta-auth-modal is-active" id="anantaLoginModal">
+            <button type="button" class="ananta-auth-close" data-auth-close aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 id="anantaAuthTitle">Login to Your Account</h3>
+            <p class="ananta-auth-subtitle">Secure access to your pharmacy profile, orders, and faster checkout.</p>
+            <form id="anantaLoginForm" class="ananta-auth-form" novalidate>
+                {% csrf_token %}
+                <label for="ananta-login-identifier">Email / Mobile</label>
+                <input id="ananta-login-identifier" type="text" name="identifier"
+                    placeholder="Enter your email or mobile number" autocomplete="username">
+                <small class="ananta-field-error" data-error-for="identifier"></small>
+
+                <label for="ananta-login-password">Password</label>
+                <input id="ananta-login-password" type="password" name="password" placeholder="Enter your password"
+                    autocomplete="current-password">
+                <small class="ananta-field-error" data-error-for="password"></small>
+
+                <button type="submit" class="ananta-auth-btn ananta-auth-btn-primary"
+                    data-loading-text="Signing in...">Login</button>
+            </form>
+            <p class="ananta-auth-foot">New user? <button type="button" class="ananta-link-btn"
+                    data-open-register>Register here</button></p>
+            <button type="button" class="ananta-link-btn mt-1" data-auth-close>Browse as Guest</button>
+        </section>
+
+        <section class="ananta-auth-modal" id="anantaRegisterModal">
+            <button type="button" class="ananta-auth-close" data-auth-close aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3>Create Your Account</h3>
+            <p class="ananta-auth-subtitle">Register to save prescriptions, track orders, and shop faster.</p>
+            <form id="anantaRegisterForm" class="ananta-auth-form" novalidate>
+                {% csrf_token %}
+                <label for="ananta-reg-full-name">Full Name</label>
+                <input id="ananta-reg-full-name" type="text" name="full_name" placeholder="Enter your full name"
+                    autocomplete="name">
+                <small class="ananta-field-error" data-error-for="full_name"></small>
+
+                <label for="ananta-reg-email">Email Address</label>
+                <input id="ananta-reg-email" type="email" name="email" placeholder="Enter your email address"
+                    autocomplete="email">
+                <small class="ananta-field-error" data-error-for="email"></small>
+
+                <label for="ananta-reg-mobile">Mobile Number</label>
+                <input id="ananta-reg-mobile" type="tel" name="mobile" placeholder="10 digit mobile number"
+                    inputmode="numeric" maxlength="10" autocomplete="tel">
+                <small class="ananta-field-error" data-error-for="mobile"></small>
+
+                <label for="ananta-reg-password">Password</label>
+                <input id="ananta-reg-password" type="password" name="password"
+                    placeholder="Min 8 chars, 1 uppercase, 1 number" autocomplete="new-password">
+                <small class="ananta-field-error" data-error-for="password"></small>
+
+                <label for="ananta-reg-confirm-password">Confirm Password</label>
+                <input id="ananta-reg-confirm-password" type="password" name="confirm_password"
+                    placeholder="Re-enter password" autocomplete="new-password">
+                <small class="ananta-field-error" data-error-for="confirm_password"></small>
+
+                <button type="submit" class="ananta-auth-btn ananta-auth-btn-primary"
+                    data-loading-text="Creating account...">Register</button>
+            </form>
+            <p class="ananta-auth-foot">Already have an account? <button type="button" class="ananta-link-btn"
+                    data-open-login>Go to Login</button></p>
+        </section>
+
+        <section class="ananta-auth-modal ananta-auth-alert" id="anantaAuthAlertModal" aria-live="polite">
+            <h4 class="ananta-alert-title"></h4>
+            <p class="ananta-alert-message"></p>
+            <div class="ananta-alert-actions"></div>
+        </section>
+    </div>
+</div>
+
+{% if login_success_popup %}
+<div id="loginSuccessPopup"
+    style="position:fixed;inset:0;background:rgba(16,24,40,.5);z-index:10000;display:flex;align-items:center;justify-content:center;">
+    <div
+        style="background:#fff;border-radius:14px;max-width:340px;width:calc(100% - 24px);padding:24px;text-align:center;box-shadow:0 20px 50px rgba(16,24,40,.25);">
+        <div
+            style="width:58px;height:58px;margin:0 auto 10px;border-radius:999px;background:#0f9d8a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;">
+            <i class="fas fa-check"></i>
+        </div>
+        <h4 style="margin-bottom:6px;">Login Successful</h4>
+        <p style="margin:0;color:#52606d;">{{ login_success_popup }}</p>
+    </div>
+</div>
+<script>
+    setTimeout(function () {
+        var popup = document.getElementById('loginSuccessPopup');
+        if (popup) { popup.remove(); }
+    }, 2200);
+</script>
+{% endif %}
+
+{% if logout_success_popup %}
+<div id="logoutSuccessPopup"
+    style="position:fixed;inset:0;background:rgba(16,24,40,.5);z-index:10000;display:flex;align-items:center;justify-content:center;">
+    <div
+        style="background:#fff;border-radius:14px;max-width:340px;width:calc(100% - 24px);padding:24px;text-align:center;box-shadow:0 20px 50px rgba(16,24,40,.25);">
+        <div
+            style="width:58px;height:58px;margin:0 auto 10px;border-radius:999px;background:#334155;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;">
+            <i class="fas fa-sign-out-alt"></i>
+        </div>
+        <h4 style="margin-bottom:6px;">Logged Out</h4>
+        <p style="margin:0;color:#52606d;">{{ logout_success_popup }}</p>
+    </div>
+</div>
+<script>
+    setTimeout(function () {
+        var popup = document.getElementById('logoutSuccessPopup');
+        if (popup) { popup.remove(); }
+    }, 2200);
+</script>
+{% endif %}

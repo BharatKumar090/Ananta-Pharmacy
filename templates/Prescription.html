@@ -1,0 +1,124 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Upload Prescription | Ananta Pharmacy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <style>
+        .rx-page { background: linear-gradient(160deg, #f0fff9 0%, #f7fbff 55%, #ffffff 100%); padding: 36px 0 90px; }
+        .rx-card { max-width: 760px; margin: 0 auto; background: #fff; border-radius: 20px; border: 1px solid #e5edf4; box-shadow: 0 16px 42px rgba(15, 35, 70, 0.08); padding: 28px; }
+        .rx-top h1 { margin-bottom: 6px; }
+        .rx-top p { color: #5c6b7b; margin-bottom: 20px; }
+        .rx-user { background: #eef8ff; border: 1px dashed #b9d7f2; color: #234b73; border-radius: 12px; padding: 12px; margin-bottom: 16px; font-size: 14px; }
+        .rx-field { margin-bottom: 14px; }
+        .rx-field label { font-weight: 600; display:block; margin-bottom: 6px; }
+        .rx-field input, .rx-field textarea { width: 100%; border: 1px solid #d6e0eb; border-radius: 10px; padding: 10px 12px; }
+        .rx-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    </style>
+</head>
+<body>
+    {% include 'header.html' %}
+    <div class="ltn__utilize-overlay"></div>
+
+    <section class="rx-page">
+        <div class="container">
+            {% if messages %}
+                <div style="max-width:760px;margin:0 auto 12px;">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="rx-card">
+                <div class="rx-top">
+                    <h1>Upload Prescription</h1>
+                    <p>Customer details are taken from your account. Upload clear prescription and add only medicine notes.</p>
+                </div>
+
+                <div class="rx-user">
+                    Signed in as <strong>{{ request.session.user_name }}</strong> ({{ request.session.user_email }})
+                </div>
+
+                <form method="post" enctype="multipart/form-data" id="prescriptionForm" novalidate>
+                    {% csrf_token %}
+
+                    <div class="rx-field">
+                        <label for="id_notes">Medicine Details (optional)</label>
+                        <textarea id="id_notes" name="notes" rows="4" placeholder="Example: Need monthly refill, urgent delivery, include BP tablets.">{{ form_data.notes|default:'' }}</textarea>
+                    </div>
+
+                    <div class="rx-field">
+                        <label for="id_prescription_file">Prescription File (JPG, PNG, PDF) *</label>
+                        <input id="id_prescription_file" type="file" name="prescription_file" accept=".jpg,.jpeg,.png,.pdf" required>
+                        <small id="prescriptionFileError" class="js-validator-error" style="display:none;"></small>
+                    </div>
+
+                    <div class="rx-actions">
+                        <button type="submit" class="theme-btn-1 btn btn-effect-1">Submit Prescription</button>
+                        <a href="{% url 'product' %}" class="theme-btn-1 btn btn-effect-1 btn-white">Browse Products</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+    <script>
+        (function () {
+            var form = document.getElementById('prescriptionForm');
+            var fileInput = document.getElementById('id_prescription_file');
+            var fileError = document.getElementById('prescriptionFileError');
+            if (!form || !fileInput || !fileError) return;
+
+            var allowed = ['.jpg', '.jpeg', '.png', '.pdf'];
+
+            function clearError() {
+                fileInput.classList.remove('js-invalid-field');
+                fileInput.removeAttribute('aria-invalid');
+                fileError.style.display = 'none';
+                fileError.textContent = '';
+            }
+
+            function showError(message) {
+                fileInput.classList.add('js-invalid-field');
+                fileInput.setAttribute('aria-invalid', 'true');
+                fileError.textContent = message;
+                fileError.style.display = 'block';
+            }
+
+            function validateFile() {
+                clearError();
+
+                if (!fileInput.files || !fileInput.files.length) {
+                    showError('Please select a prescription file.');
+                    return false;
+                }
+
+                var fileName = (fileInput.files[0].name || '').toLowerCase();
+                var isAllowed = allowed.some(function (ext) {
+                    return fileName.endsWith(ext);
+                });
+
+                if (!isAllowed) {
+                    showError('Only JPG, PNG, or PDF files are allowed.');
+                    return false;
+                }
+                return true;
+            }
+
+            fileInput.addEventListener('change', validateFile);
+            form.addEventListener('submit', function (event) {
+                if (!validateFile()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    fileInput.focus();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

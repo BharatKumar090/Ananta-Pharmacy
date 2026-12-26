@@ -1,0 +1,243 @@
+{% extends 'account/base.html' %}
+{% block panel_content %}
+<style>
+    #securityForm .field-group {
+        margin-bottom: 8px;
+    }
+    #securityForm .field-group:last-of-type {
+        margin-bottom: 16px;
+    }
+    #securityForm .field-error {
+        display: none;
+        color: #dc3545;
+        font-size: 11px;
+        margin-top: -1px !important;
+        padding: 0 0 0 16px;
+        font-weight: 400;
+        line-height: 1.2;
+        text-align: left;
+    }
+    #securityForm .field-error.show {
+        display: block;
+    }
+    #securityForm .input-error {
+        border-color: #dc3545 !important;
+        background-color: #fffafb !important;
+        box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.08) !important;
+    }
+    #securityForm input {
+        color: #1e293b !important;
+        margin-bottom: 0 !important;
+    }
+    #securityForm input::placeholder {
+        color: #94a3b8 !important;
+        font-weight: 400;
+    }
+    #securityForm .password-wrap {
+        position: relative;
+    }
+    #securityForm .password-wrap input {
+        padding-right: 44px !important;
+    }
+    #securityForm .password-toggle {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #64748b;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    #securityForm .password-toggle:hover {
+        background: #eef2f7;
+        color: #0f172a;
+    }
+    .dark #securityForm input {
+        color: #e2e8f0 !important;
+    }
+    .dark #securityForm .password-toggle:hover {
+        background: #1e293b;
+        color: #e2e8f0;
+    }
+</style>
+
+<section class="space-y-6">
+    <div>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Security Settings</h2>
+        <p class="mt-1 text-slate-600 dark:text-slate-300">Protect your account by updating your password regularly.</p>
+    </div>
+
+    <form method="post" id="securityForm" data-no-account-ajax class="max-w-lg" novalidate>
+        {% csrf_token %}
+
+        <div class="field-group">
+            <label for="current_password" class="block text-sm font-semibold text-slate-700 dark:text-slate-300" style="margin-bottom: 4px;">Current Password <span class="text-red-500">*</span></label>
+            <div class="password-wrap">
+                <input type="password" id="current_password" name="current_password" placeholder="Enter your current password"
+                    class="w-full rounded-xl border {% if form_errors.current_password %}input-error{% else %}border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900{% endif %} px-4 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition">
+                <button type="button" class="password-toggle" data-target="current_password" aria-label="Show password">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+            <span class="field-error {% if form_errors.current_password %}show{% endif %}" id="err_current_password">{{ form_errors.current_password }}</span>
+        </div>
+
+        <div class="field-group">
+            <label for="new_password" class="block text-sm font-semibold text-slate-700 dark:text-slate-300" style="margin-bottom: 4px;">New Password <span class="text-red-500">*</span></label>
+            <div class="password-wrap">
+                <input type="password" id="new_password" name="new_password" minlength="6" placeholder="Enter new password (min. 6 characters)"
+                    class="w-full rounded-xl border {% if form_errors.new_password %}input-error{% else %}border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900{% endif %} px-4 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition">
+                <button type="button" class="password-toggle" data-target="new_password" aria-label="Show password">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+            <span class="field-error {% if form_errors.new_password %}show{% endif %}" id="err_new_password">{{ form_errors.new_password }}</span>
+        </div>
+
+        <div class="field-group">
+            <label for="confirm_password" class="block text-sm font-semibold text-slate-700 dark:text-slate-300" style="margin-bottom: 4px;">Confirm New Password <span class="text-red-500">*</span></label>
+            <div class="password-wrap">
+                <input type="password" id="confirm_password" name="confirm_password" minlength="6" placeholder="Re-enter your new password"
+                    class="w-full rounded-xl border {% if form_errors.confirm_password %}input-error{% else %}border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900{% endif %} px-4 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition">
+                <button type="button" class="password-toggle" data-target="confirm_password" aria-label="Show password">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+            <span class="field-error {% if form_errors.confirm_password %}show{% endif %}" id="err_confirm_password">{{ form_errors.confirm_password }}</span>
+        </div>
+
+        <button id="securitySaveBtn" type="submit"
+            class="inline-flex items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-branddark transition shadow-sm">
+            <span class="save-label"><i class="fas fa-lock mr-2"></i>Update Password</span>
+            <span class="save-loading hidden"><i class="fas fa-spinner fa-spin mr-2"></i>Updating...</span>
+        </button>
+    </form>
+</section>
+
+<script>
+(function () {
+    var form = document.getElementById('securityForm');
+    var btn = document.getElementById('securitySaveBtn');
+    var currPass = document.getElementById('current_password');
+    var newPass = document.getElementById('new_password');
+    var confPass = document.getElementById('confirm_password');
+    var errCurr = document.getElementById('err_current_password');
+    var errNew = document.getElementById('err_new_password');
+    var errConf = document.getElementById('err_confirm_password');
+
+    if (!form) return;
+
+    function showError(input, errEl, msg) {
+        input.classList.add('input-error');
+        input.classList.remove('border-slate-300', 'dark:border-slate-600', 'bg-white');
+        errEl.textContent = msg;
+        errEl.classList.add('show');
+    }
+
+    function clearError(input, errEl) {
+        input.classList.remove('input-error');
+        input.classList.add('border-slate-300', 'bg-white');
+        errEl.textContent = '';
+        errEl.classList.remove('show');
+    }
+
+    [currPass, newPass, confPass].forEach(function(input) {
+        input.addEventListener('input', function () {
+            clearError(this, document.getElementById('err_' + this.id));
+        });
+    });
+
+    document.querySelectorAll('#securityForm .password-toggle').forEach(function (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+            var targetId = this.getAttribute('data-target');
+            var input = document.getElementById(targetId);
+            if (!input) return;
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            this.innerHTML = show ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+            this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        clearError(currPass, errCurr);
+        clearError(newPass, errNew);
+        clearError(confPass, errConf);
+
+        var valid = true;
+
+        if (!currPass.value.trim()) {
+            showError(currPass, errCurr, 'Current password is required.');
+            valid = false;
+        }
+        if (!newPass.value.trim()) {
+            showError(newPass, errNew, 'New password is required.');
+            valid = false;
+        } else if (newPass.value.length < 6) {
+            showError(newPass, errNew, 'Password must be at least 6 characters.');
+            valid = false;
+        }
+        if (!confPass.value.trim()) {
+            showError(confPass, errConf, 'Please confirm your new password.');
+            valid = false;
+        } else if (newPass.value !== confPass.value) {
+            showError(confPass, errConf, 'Passwords do not match.');
+            valid = false;
+        }
+
+        if (!valid) return;
+
+        var label = btn.querySelector('.save-label');
+        var loading = btn.querySelector('.save-loading');
+        label.classList.add('hidden');
+        loading.classList.remove('hidden');
+        btn.disabled = true;
+
+        fetch(window.location.href, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            label.classList.remove('hidden');
+            loading.classList.add('hidden');
+            btn.disabled = false;
+            if (data.ok) {
+                form.reset();
+                var t = document.createElement('div');
+                t.className = 'fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-green-600 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-semibold';
+                t.innerHTML = '<i class="fas fa-check-circle"></i><span>Password updated successfully!</span>';
+                document.body.appendChild(t);
+                setTimeout(function(){ t.remove(); }, 4000);
+            } else if (data.errors) {
+                if (data.errors.current_password) showError(currPass, errCurr, data.errors.current_password);
+                if (data.errors.new_password) showError(newPass, errNew, data.errors.new_password);
+                if (data.errors.confirm_password) showError(confPass, errConf, data.errors.confirm_password);
+            }
+        })
+        .catch(function() {
+            label.classList.remove('hidden');
+            loading.classList.add('hidden');
+            btn.disabled = false;
+            var t = document.createElement('div');
+            t.className = 'fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-red-600 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-semibold';
+            t.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>Something went wrong. Try again.</span>';
+            document.body.appendChild(t);
+            setTimeout(function(){ t.remove(); }, 4000);
+        });
+    }, true);
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,337 @@
+:root {
+    --ananta-bg: #eef5f2;
+    --ananta-surface: #f8fcfa;
+    --ananta-border: #b8ddd1;
+    --ananta-text: #133043;
+    --ananta-muted: #4f6877;
+    --ananta-primary: #09956f;
+    --ananta-primary-dark: #067658;
+    --ananta-white: #ffffff;
+}
+
+.about-modern {
+    background: linear-gradient(180deg, #ecf3ef 0%, #f6faf8 55%, #f0f7f4 100%);
+    padding: 72px 0 88px;
+}
+
+.about-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ananta-primary-dark);
+    border: 1px solid var(--ananta-border);
+    background: #e8f7f1;
+    border-radius: 999px;
+    padding: 8px 14px;
+    margin-bottom: 18px;
+}
+
+.about-title {
+    color: #11243a;
+    font-size: 52px;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.about-title .highlight {
+    color: var(--ananta-primary);
+}
+
+.about-lead {
+    color: var(--ananta-muted);
+    font-size: 18px;
+    line-height: 1.75;
+    max-width: 730px;
+    margin-bottom: 30px;
+}
+
+.about-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.about-btn {
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+}
+
+.about-btn.primary {
+    background: var(--ananta-primary);
+    color: var(--ananta-white);
+}
+
+.about-btn.primary:hover {
+    background: var(--ananta-primary-dark);
+    color: var(--ananta-white);
+}
+
+.about-btn.outline {
+    background: transparent;
+    color: var(--ananta-primary-dark);
+    border-color: var(--ananta-border);
+}
+
+.about-btn.outline:hover {
+    background: #eaf8f3;
+    color: var(--ananta-primary-dark);
+}
+
+.health-card {
+    background: var(--ananta-surface);
+    border: 1px solid var(--ananta-border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 10px 28px rgba(15, 64, 53, 0.08);
+}
+
+.health-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 8px;
+}
+
+.health-card-head h4 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    color: #152f43;
+}
+
+.mini-pill {
+    display: inline-block;
+    background: #dcf3ea;
+    color: #0b7b5d;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+.service-item {
+    border: 1px solid var(--ananta-border);
+    border-radius: 12px;
+    background: #f6fbf9;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+    color: #173348;
+    font-weight: 700;
+}
+
+.service-item i {
+    color: var(--ananta-primary);
+    margin-right: 8px;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.stat-box {
+    border: 1px solid var(--ananta-border);
+    background: #f2faf7;
+    border-radius: 12px;
+    text-align: center;
+    padding: 12px 8px;
+}
+
+.stat-box h5 {
+    margin: 0;
+    font-size: 26px;
+    color: #102f42;
+    font-weight: 800;
+}
+
+.stat-box p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #5a7480;
+    font-weight: 600;
+}
+
+.about-block {
+    margin-top: 68px;
+}
+
+.about-block h2 {
+    font-size: 46px;
+    margin-bottom: 10px;
+    color: #11243a;
+    font-weight: 800;
+}
+
+.about-block > p {
+    font-size: 18px;
+    color: var(--ananta-muted);
+    margin-bottom: 24px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.promise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.feature-card,
+.promise-card {
+    background: #f8fcfa;
+    border: 1px solid var(--ananta-border);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.icon-chip {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--ananta-primary);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    font-size: 15px;
+}
+
+.feature-card h4,
+.promise-card h4 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #10283d;
+    font-weight: 800;
+}
+
+.feature-card p,
+.promise-card p {
+    margin: 0;
+    color: #597282;
+    line-height: 1.65;
+    font-size: 16px;
+}
+
+.about-cta {
+    margin-top: 28px;
+    border-radius: 16px;
+    background: linear-gradient(100deg, #0d936f 0%, #11a77e 100%);
+    color: #fff;
+    padding: 34px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.about-cta h3 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 800;
+}
+
+.about-cta p {
+    margin: 6px 0 0;
+    font-size: 18px;
+    opacity: 0.95;
+}
+
+.about-cta .about-btn {
+    background: #fff;
+    color: #0a7f5f;
+    border-color: transparent;
+    padding: 12px 22px;
+}
+
+@media (max-width: 1199px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-title {
+        font-size: 44px;
+    }
+
+    .about-block h2 {
+        font-size: 40px;
+    }
+
+    .feature-card h4,
+    .promise-card h4 {
+        font-size: 24px;
+    }
+
+    .about-cta h3 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 991px) {
+    .about-modern {
+        padding: 56px 0 72px;
+    }
+
+    .about-title {
+        font-size: 36px;
+    }
+
+    .about-lead,
+    .about-block > p,
+    .feature-card p,
+    .promise-card p,
+    .about-cta p {
+        font-size: 15px;
+    }
+
+    .promise-grid,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-block h2 {
+        font-size: 32px;
+    }
+
+    .about-cta h3 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 575px) {
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .about-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .health-card,
+    .feature-card,
+    .promise-card {
+        padding: 16px;
+    }
+}

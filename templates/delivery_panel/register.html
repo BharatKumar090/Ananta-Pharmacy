@@ -1,0 +1,766 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Delivery Register | Ananta Pharmacy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ios-auth.css' %}">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .register-page {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            font-size: 16px;
+        }
+
+        .register-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            max-width: 980px;
+            width: 100%;
+            display: flex;
+            min-height: min(730px, calc(100vh - 28px));
+        }
+
+        .register-form-section {
+            flex: 0 1 48%;
+            padding: 26px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: visible;
+        }
+
+        .register-illustration {
+            flex: 0 1 52%;
+            background: linear-gradient(135deg, #0f9d8a 0%, #0d7d6d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 420px;
+            padding: 16px;
+        }
+
+        .illustration-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+        }
+
+        .illustration-content h2 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .illustration-content p {
+            font-size: 15px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .illustration-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .form-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        .form-subtitle {
+            color: #666;
+            margin-bottom: 16px;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .auth-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f8fafc;
+            color: #334155;
+            text-decoration: none;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+            z-index: 2;
+        }
+
+        .auth-close:hover {
+            transform: translateY(-1px);
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .auth-close i {
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            flex: 1 1 220px;
+            min-width: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0 !important;
+        }
+
+        .form-group.full-width {
+            flex: none;
+            width: 100%;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px !important;
+            font-size: 13px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            min-height: 40px;
+            padding: 0 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            margin-bottom: 0 !important;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: #0f9d8a;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(15, 157, 138, 0.1);
+            outline: none;
+        }
+
+        .form-input.error,
+        .form-select.error {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .form-input.error + .error-message,
+        .form-select.error + .error-message {
+            display: block;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 11px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-hint {
+            font-size: 11px;
+            color: #6c757d;
+            margin-top: 6px;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 11px 12px;
+            background: linear-gradient(135deg, #0f9d8a 0%, #0d7d6d 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 14px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(15, 157, 138, 0.3);
+        }
+
+        .register-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-link {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .login-link a {
+            color: #0f9d8a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .auth-aside {
+            width: 100%;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            color: white;
+        }
+
+        .auth-aside-brand .auth-aside-logo {
+            max-width: 130px;
+            margin-bottom: 20px;
+        }
+
+        .auth-aside-title {
+            font-size: 22px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .auth-aside-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .auth-aside-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .auth-aside-feature-icon {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            color: #e2f7f1;
+            margin-top: 4px;
+        }
+
+        .auth-aside-footer {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .form-input:focus {
+            border-color: #0f9d8a;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(15, 157, 138, 0.1);
+            outline: none;
+        }
+
+        .form-input.error {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #0f9d8a;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 11px;
+            margin-top: 3px;
+            display: none;
+        }
+
+        .form-input.error + .error-message {
+            display: block;
+        }
+
+        .form-hint {
+            font-size: 11px;
+            color: #6c757d;
+            margin-top: 4px;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 10px 12px;
+            background: linear-gradient(135deg, #0f9d8a 0%, #0d7d6d 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(15, 157, 138, 0.3);
+        }
+
+        .register-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-link {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .login-link a {
+            color: #0f9d8a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 12px;
+            background: #fafbfc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 8px center;
+            background-repeat: no-repeat;
+            background-size: 13px;
+            padding-right: 32px;
+        }
+
+        .form-select:focus {
+            border-color: #0f9d8a;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(15, 157, 138, 0.1);
+            outline: none;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 6px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .message-stack {
+            margin-bottom: 12px;
+        }
+
+        .alert {
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 900px) {
+            .register-container {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .register-form-section {
+                flex: none;
+                max-height: none;
+            }
+
+            .register-illustration {
+                flex: none;
+                min-height: 250px;
+            }
+
+            .illustration-content h2 {
+                font-size: 20px;
+            }
+
+            .illustration-content p {
+                font-size: 13px;
+            }
+
+            .illustration-icon {
+                font-size: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-page {
+                padding: 5px;
+            }
+
+            .register-form-section {
+                padding: 14px 12px;
+            }
+
+            .form-title {
+                font-size: 18px;
+            }
+
+            .form-subtitle {
+                font-size: 11px;
+                margin-bottom: 12px;
+            }
+
+            .illustration-icon {
+                font-size: 50px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'css/auth-pro.css' %}">
+</head>
+
+<body class="register-page">
+    <div class="register-container">
+        <div class="register-form-section">
+            <a href="javascript:history.back()" onclick="event.preventDefault(); history.back();" class="auth-close" aria-label="Go back">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </a>
+
+            <h1 class="form-title">Delivery Registration</h1>
+            <p class="form-subtitle">Secure OTP-based signup for your dedicated delivery partner account.</p>
+
+            {% if messages %}
+                <div class="message-stack">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" id="deliveryRegisterForm" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" name="u_name" class="form-input" placeholder="Enter your full name" value="{{ form_data.u_name|default:'' }}" required minlength="3" maxlength="50">
+                        <div class="error-message">Full name is required (3-50 characters)</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" name="email" class="form-input" placeholder="Enter your email" value="{{ form_data.email|default:'' }}" required>
+                        <div class="error-message">Please enter a valid email address</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" name="contact_no" class="form-input" placeholder="Enter phone number" value="{{ form_data.contact_no|default:'' }}" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric">
+                        <div class="error-message">Please enter a valid 10-digit phone number</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password *</label>
+                        <div class="password-wrapper">
+                            <input type="password" name="password" class="form-input" placeholder="Create password" required minlength="6" maxlength="50" id="password">
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message">Password must be at least 6 characters</div>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="form-label">Vehicle Type *</label>
+                    <select name="vehicle_type" class="form-select" required>
+                        <option value="">Select Vehicle Type</option>
+                        <option value="bike" {% if form_data.vehicle_type == 'bike' %}selected{% endif %}>Motorcycle/Bike</option>
+                        <option value="scooter" {% if form_data.vehicle_type == 'scooter' %}selected{% endif %}>Scooter</option>
+                        <option value="car" {% if form_data.vehicle_type == 'car' %}selected{% endif %}>Car</option>
+                        <option value="van" {% if form_data.vehicle_type == 'van' %}selected{% endif %}>Van</option>
+                    </select>
+                    <div class="error-message">Please select your vehicle type</div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="form-label">License Number *</label>
+                    <input type="text" name="license_number" class="form-input" placeholder="Enter your driving license number" value="{{ form_data.license_number|default:'' }}" required minlength="5" maxlength="20">
+                    <div class="error-message">Please enter your valid license number</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Identity Proof Type *</label>
+                        <select name="identity_proof_type" class="form-select" required>
+                            <option value="">Select Identity Proof</option>
+                            <option value="aadhaar" {% if form_data.identity_proof_type == 'aadhaar' %}selected{% endif %}>Aadhaar Card</option>
+                            <option value="pan" {% if form_data.identity_proof_type == 'pan' %}selected{% endif %}>PAN Card</option>
+                            <option value="driving_licence" {% if form_data.identity_proof_type == 'driving_licence' %}selected{% endif %}>Driving Licence</option>
+                        </select>
+                        <div class="error-message">Please select an identity proof type</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Upload Identity Proof *</label>
+                        <input type="file" name="identity_proof_file" class="form-input" accept=".jpg,.jpeg,.png,.pdf" required>
+                        <div class="error-message">Please upload a valid identity proof</div>
+                        <div class="form-hint">Accepted formats: JPG, PNG, PDF (max 5MB)</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="register-btn" id="registerBtn">
+                    <span id="btnText">Create Account</span>
+                </button>
+
+                <div class="login-link">
+                    Already have a delivery account? <a href="{% url 'delivery_login' %}">Sign In</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="register-illustration">
+            <div class="auth-aside">
+                <a class="auth-aside-brand" href="{% url 'home' %}" aria-label="Ananta Pharmacy Home">
+                    <img src="{% static 'img/ananta-logo-dark.svg' %}" alt="Ananta Pharmacy" class="auth-aside-logo">
+                </a>
+                <h2 class="auth-aside-title">Create your delivery partner account</h2>
+                <p class="auth-aside-subtitle">Separate delivery registration keeps customer and delivery access clean and secure.</p>
+                <div class="auth-aside-features">
+                    <div class="auth-aside-feature">
+                        <span class="auth-aside-feature-icon" aria-hidden="true"><i class="fas fa-circle-check"></i></span>
+                        <span>Verified signup with OTP</span>
+                    </div>
+                    <div class="auth-aside-feature">
+                        <span class="auth-aside-feature-icon" aria-hidden="true"><i class="fas fa-id-card"></i></span>
+                        <span>Identity proof based onboarding</span>
+                    </div>
+                    <div class="auth-aside-feature">
+                        <span class="auth-aside-feature-icon" aria-hidden="true"><i class="fas fa-truck-fast"></i></span>
+                        <span>Ready for delivery panel access</span>
+                    </div>
+                </div>
+                <div class="auth-aside-footer">
+                    Customer signup? <a href="{% url 'register' %}">Go to customer register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const registerForm = document.getElementById('deliveryRegisterForm');
+        const registerBtn = document.getElementById('registerBtn');
+        const btnText = document.getElementById('btnText');
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phoneRegex = /^[0-9]{10}$/;
+
+        function showValidationError(input, message) {
+            const error = input.closest('.form-group').querySelector('.error-message');
+            input.classList.add('error');
+            if (error) {
+                error.textContent = message;
+                error.style.display = 'block';
+            }
+        }
+
+        function hideValidationError(input) {
+            const error = input.closest('.form-group').querySelector('.error-message');
+            input.classList.remove('error');
+            if (error) {
+                error.style.display = 'none';
+            }
+        }
+
+        function validateField(input, validator) {
+            const value = input.value.trim();
+            const result = validator(value);
+            if (result.valid) {
+                hideValidationError(input);
+                return true;
+            }
+            showValidationError(input, result.message);
+            return false;
+        }
+
+        function validateName(value) {
+            if (!value) return { valid: false, message: 'Full name is required' };
+            if (value.length < 3) return { valid: false, message: 'Full name must be at least 3 characters' };
+            return { valid: true };
+        }
+
+        function validateEmail(value) {
+            if (!value) return { valid: false, message: 'Email is required' };
+            if (!emailRegex.test(value)) return { valid: false, message: 'Please enter a valid email address' };
+            return { valid: true };
+        }
+
+        function validatePhone(value) {
+            if (!value) return { valid: false, message: 'Phone number is required' };
+            if (!phoneRegex.test(value)) return { valid: false, message: 'Please enter a valid 10-digit phone number' };
+            return { valid: true };
+        }
+
+        function validatePassword(value) {
+            if (!value) return { valid: false, message: 'Password is required' };
+            if (value.length < 6) return { valid: false, message: 'Password must be at least 6 characters' };
+            return { valid: true };
+        }
+
+        function validateSelect(input, fieldName) {
+            const value = input.value.trim();
+            if (!value) return { valid: false, message: `Please select your ${fieldName}` };
+            return { valid: true };
+        }
+
+        function validateFileInput(input, fieldName) {
+            const file = input.files && input.files[0];
+            if (!file) return { valid: false, message: `Please upload ${fieldName}` };
+            return { valid: true };
+        }
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            togglePassword.querySelector('i').className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+        });
+
+        ['u_name', 'email', 'contact_no', 'password', 'vehicle_type', 'license_number', 'identity_proof_type', 'identity_proof_file'].forEach(function(name) {
+            const input = registerForm.querySelector(`[name="${name}"]`);
+            if (!input) return;
+            input.addEventListener('blur', function() {
+                switch (name) {
+                    case 'u_name': validateField(input, validateName); break;
+                    case 'email': validateField(input, validateEmail); break;
+                    case 'contact_no': validateField(input, validatePhone); break;
+                    case 'password': validateField(input, validatePassword); break;
+                    case 'vehicle_type': validateField(input, function(value) { return validateSelect(input, 'vehicle type'); }); break;
+                    case 'license_number': validateField(input, function(value) { return value ? { valid: true } : { valid: false, message: 'License number is required' }; }); break;
+                    case 'identity_proof_type': validateField(input, function(value) { return validateSelect(input, 'identity proof type'); }); break;
+                    case 'identity_proof_file': validateField(input, function() { return validateFileInput(input, 'a valid identity proof'); }); break;
+                }
+            });
+            input.addEventListener('input', function() {
+                if (input.classList.contains('error')) {
+                    input.dispatchEvent(new Event('blur'));
+                }
+            });
+        });
+
+        registerForm.addEventListener('submit', function(e) {
+            const fullName = registerForm.querySelector('[name="u_name"]');
+            const email = registerForm.querySelector('[name="email"]');
+            const phone = registerForm.querySelector('[name="contact_no"]');
+            const password = registerForm.querySelector('[name="password"]');
+            const vehicleType = registerForm.querySelector('[name="vehicle_type"]');
+            const license = registerForm.querySelector('[name="license_number"]');
+            const proofType = registerForm.querySelector('[name="identity_proof_type"]');
+            const proofFile = registerForm.querySelector('[name="identity_proof_file"]');
+
+            const validName = validateField(fullName, validateName);
+            const validEmail = validateField(email, validateEmail);
+            const validPhone = validateField(phone, validatePhone);
+            const validPassword = validateField(password, validatePassword);
+            const validVehicle = validateField(vehicleType, function(value) { return validateSelect(vehicleType, 'vehicle type'); });
+            const validLicense = validateField(license, function(value) { return value ? { valid: true } : { valid: false, message: 'License number is required' }; });
+            const validProofType = validateField(proofType, function(value) { return validateSelect(proofType, 'identity proof type'); });
+            const validProofFile = validateField(proofFile, function() { return validateFileInput(proofFile, 'a valid identity proof'); });
+
+            if (!validName || !validEmail || !validPhone || !validPassword || !validVehicle || !validLicense || !validProofType || !validProofFile) {
+                e.preventDefault();
+                return;
+            }
+
+            registerBtn.disabled = true;
+            btnText.innerHTML = '<div class="loading-spinner"></div>Creating Account...';
+        });
+    </script>
+</body>
+</html>

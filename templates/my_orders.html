@@ -1,0 +1,88 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>My Orders | Ananta Pharmacy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/orders.css' %}">
+</head>
+<body class="orders-page">
+    {% include 'header.html' %}
+    <div class="ltn__utilize-overlay"></div>
+
+    <section class="orders-shell mb-120">
+        <div class="container">
+            <div class="order-card">
+                <h3>My Orders</h3>
+                <p class="order-muted">Track, review, and manage your pharmacy orders.</p>
+                <div class="btn-row mt-2">
+                    <a href="{% url 'my_return_requests' %}" class="btn-soft">Return Requests</a>
+                </div>
+            </div>
+
+            <div class="orders-table-wrap mt-3">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Order Date</th>
+                            <th>Final Amount</th>
+                            <th>Payment Method</th>
+                            <th>Payment Status</th>
+                            <th>Order Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>
+                                {% if order.order_uid %}
+                                    {{ order.order_uid }}
+                                {% else %}
+                                    Order #{{ order.id }}
+                                {% endif %}
+                            </td>
+                            <td>{{ order.order_date|date:'d M Y, h:i A' }}</td>
+                            <td>&#8377;{{ order.final_amount|default:order.amount|floatformat:2 }}</td>
+                            <td>{{ order.payment_method }}</td>
+                            <td>
+                                <strong>{{ order.payment_status }}</strong>
+                            </td>
+                            <td><span class="status-pill">{{ order.status_id.status_name }}</span></td>
+                            <td>
+                                <div class="btn-row">
+                                    {% if order.order_uid %}
+                                        <a href="{% url 'order_detail' order.order_uid %}" class="btn-soft">View</a>
+                                        <a href="{% url 'track_order' order.order_uid %}" class="btn-main">Track</a>
+                                        {% with pay_method=order.payment_method|upper pay_status=order.payment_status|upper %}
+                                            {% if pay_method == 'ONLINE' %}
+                                                {% if pay_status == 'PENDING' or pay_status == 'UNPAID' %}
+                                                    <a href="{% url 'payment_page' order.id %}" class="btn-soft">Pay</a>
+                                                {% endif %}
+                                            {% endif %}
+                                        {% endwith %}
+                                    {% else %}
+                                        <span class="order-muted">Legacy order</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center">No orders found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+</body>
+</html>
+

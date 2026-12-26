@@ -1,0 +1,187 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Expired Products Report | Ananta Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/admin-reports.css' %}">
+</head>
+<body class="reports-page">
+<section class="reports-shell">
+    <div class="container">
+        <div class="rp-hero">
+            <h2>Expired Products Report</h2>
+            <p class="rp-sub">Track medicines that have expired and were moved to the expired inventory list.</p>
+            <div class="rp-actions">
+                <a href="{% url 'admin_reports_dashboard' %}" class="rp-btn">Dashboard</a>
+                <a href="/admin/" class="rp-btn-outline">Admin Home</a>
+            </div>
+        </div>
+
+        <div class="rp-summary">
+            <div class="rp-summary-left">
+                <span class="rp-badge">Total Records: {{ record_counts.total }}</span>
+                <span class="rp-badge secondary">Filtered Records: {{ record_counts.filtered }}</span>
+            </div>
+            <div class="rp-meta">Last generated: {% now "d M Y, h:i A" %}</div>
+        </div>
+
+        <div class="rp-nav rp-nav-spaced">
+            <a href="{% url 'admin_sales_report' %}">Sales</a>
+            <a href="{% url 'admin_orders_report' %}">Orders</a>
+            <a href="{% url 'admin_stock_report' %}">Stock</a>
+            <a href="{% url 'admin_users_report' %}">Users</a>
+            <a href="{% url 'admin_products_report' %}">Products</a>
+            <a href="{% url 'admin_product_expiry_report' %}">Product Status</a>
+            <a href="{% url 'admin_expired_products_report' %}" class="is-active">Expired</a>
+        </div>
+
+        <div class="rp-filter">
+            <form method="get" id="expiredReportForm">
+                <div class="rp-filter-grid">
+                    <div>
+                        <label>Expired From</label>
+                        <input type="date" name="expired_start" class="form-control" value="{{ filters.expired_start }}">
+                    </div>
+                    <div>
+                        <label>Expired To</label>
+                        <input type="date" name="expired_end" class="form-control" value="{{ filters.expired_end }}">
+                    </div>
+                </div>
+                <div class="rp-chip-row">
+                    <button type="button" class="rp-chip" data-quick-range="7">Last 7 days</button>
+                    <button type="button" class="rp-chip" data-quick-range="30">Last 30 days</button>
+                    <button type="button" class="rp-chip" data-quick-range="90">Last 90 days</button>
+                    <button type="submit" class="rp-chip rp-chip-primary">Apply Filters</button>
+                    <a href="{% url 'admin_report_export' 'expired-products' %}?format=csv{% if query_string %}&{{ query_string }}{% endif %}" class="rp-chip rp-chip-link">Download CSV</a>
+                    <a href="{% url 'admin_report_export' 'expired-products' %}{% if query_string %}?{{ query_string }}{% endif %}" class="rp-chip rp-chip-excel rp-chip-link">Download Excel</a>
+                    <a href="{% url 'admin_expired_products_report' %}" class="rp-chip rp-chip-link">Reset</a>
+                </div>
+            </form>
+        </div>
+
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>Expired Products Charts</h4>
+            </div>
+            <div class="rp-charts-2">
+                <div class="rp-chart-card"><canvas id="expiredCategoryChart"></canvas></div>
+                <div class="rp-chart-card"><canvas id="expiredMonthChart"></canvas></div>
+            </div>
+        </section>
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>Expired Medicines</h4>
+            </div>
+            <div class="rp-table-wrap">
+                <table class="rp-table">
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Manufacture Date</th>
+                            <th>Expiry Date</th>
+                            <th>Expired On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in rows %}
+                        <tr>
+                            <td>{{ item.product_name }}</td>
+                            <td>{{ item.category|default:'-' }}</td>
+                            <td>{{ item.stock }}</td>
+                            <td>{{ item.manufacture_date|default:'-' }}</td>
+                            <td>{{ item.expiry_date|default:'-' }}</td>
+                            <td>{{ item.expired_on|date:'d M Y, h:i a' }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="text-center">No expired products found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartData = {{ charts_json|safe }};
+
+    function baseOptions() {
+        return {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { boxWidth: 14 } }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(16,42,67,0.08)' } },
+                x: { grid: { display: false } }
+            }
+        };
+    }
+
+    function chartBar(id, labels, values, label) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new Chart(el, {
+            type: 'bar',
+            data: { labels, datasets: [{ label, data: values, backgroundColor: '#1f6fb2', borderRadius: 8 }] },
+            options: baseOptions()
+        });
+    }
+
+    function chartPie(id, labels, values) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new Chart(el, {
+            type: 'pie',
+            data: {
+                labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: ['#0f9d8a','#1f6fb2','#f1a208','#d7263d','#6c5ce7','#2d9cdb','#27ae60']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { boxWidth: 14 } }
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (chartData.expired_by_category) {
+            chartPie('expiredCategoryChart', chartData.expired_by_category.labels, chartData.expired_by_category.values);
+        }
+        if (chartData.expired_per_month) {
+            chartBar('expiredMonthChart', chartData.expired_per_month.labels, chartData.expired_per_month.values, 'Expired per Month');
+        }
+    });
+
+    document.querySelectorAll('[data-quick-range]').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const days = parseInt(this.dataset.quickRange);
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() - days);
+            const startValue = startDate.toISOString().split('T')[0];
+            const endValue = new Date().toISOString().split('T')[0];
+            const startInput = document.querySelector('[name="expired_start"]');
+            const endInput = document.querySelector('[name="expired_end"]');
+            if (startInput) startInput.value = startValue;
+            if (endInput) endInput.value = endValue;
+            document.getElementById('expiredReportForm').submit();
+        });
+    });
+</script>
+</body>
+</html>
+

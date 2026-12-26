@@ -1,0 +1,31 @@
+{% extends 'account/base.html' %}
+{% block panel_content %}
+<section class="space-y-4">
+    <div class="flex items-center justify-between gap-3">
+        <div>
+            <h2 class="text-2xl font-bold tracking-tight">Notifications</h2>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Updates from order returns and support replies.</p>
+        </div>
+        <span class="inline-flex items-center rounded-full bg-brand/10 px-3 py-1 text-sm font-semibold text-brand">
+            {{ unread_notification_count|default:0 }} unread
+        </span>
+    </div>
+
+    <div class="rounded-xl3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-card divide-y divide-slate-100 dark:divide-slate-700/70">
+        {% for notice in notifications %}
+        <article class="p-5 {% if not notice.is_read %}bg-blue-50/40 dark:bg-blue-900/10{% endif %}">
+            <div class="flex items-center justify-between gap-2">
+                <h3 class="font-semibold">{{ notice.title }}</h3>
+                <span class="text-xs text-slate-500">{{ notice.created_at|date:'d M Y, h:i A' }}</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line">{{ notice.message }}</p>
+            <div class="mt-2 text-xs text-slate-500">
+                Type: {{ notice.get_notification_type_display }}
+            </div>
+        </article>
+        {% empty %}
+        <div class="p-8 text-center text-slate-500">No notifications available yet.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,87 @@
+<article class="dp-order-card {% if order.is_failed %}is-failed{% elif order.is_pending_pickup %}is-warning{% endif %}" data-order-id="{{ order.id }}">
+    <header class="dp-order-head">
+        <div>
+            <p class="dp-order-id">{{ order.order_uid|default:order.id }}</p>
+            <h3 class="dp-order-customer">{{ order.customer_name|default:order.u_id.u_name }}</h3>
+            <p class="dp-order-time">{{ order.order_date|date:"d M Y, h:i A" }}</p>
+        </div>
+        <div class="dp-order-head-right">
+            <span class="dp-status-badge {{ order.status_tone }}" data-role="order-status">{{ order.status_id.status_name }}</span>
+            <p class="dp-order-amount">&#8377;{{ order.final_amount|default:order.amount|floatformat:2 }}</p>
+        </div>
+    </header>
+
+    <div class="dp-order-body">
+        <div class="dp-order-meta">
+            <p><strong>Address:</strong> {{ order.delivery_address|default:"-" }}</p>
+            <p><strong>Phone:</strong> {{ order.delivery_contact_no|default:"-" }}</p>
+            <p><strong>Payment:</strong> {{ order.payment_method }} / <span data-role="payment-status">{{ order.payment_status }}</span></p>
+            {% if order.delivery_attempts %}
+            <p><strong>Attempts:</strong> {{ order.delivery_attempts }}</p>
+            {% endif %}
+            {% if order.delivery_notes %}
+            <p><strong>Notes:</strong> {{ order.delivery_notes }}</p>
+            {% endif %}
+        </div>
+
+        <div class="dp-order-actions">
+            {% if order.delivery_contact_no %}
+            <a href="tel:{{ order.delivery_contact_no }}" class="dp-btn dp-btn-soft">Call Customer</a>
+            {% endif %}
+            {% if order.google_maps_url %}
+            <a href="{{ order.google_maps_url }}" target="_blank" rel="noopener noreferrer" class="dp-btn dp-btn-soft">Open in Maps</a>
+            {% endif %}
+            <a href="{% url 'delivery_order_detail' order.id %}" class="dp-btn dp-btn-soft">View Details</a>
+        </div>
+    </div>
+
+    {% if allow_next_step and order.can_update_status %}
+    <form method="post" action="{% url 'delivery_update_order_status' order.id %}" class="dp-status-form" data-ajax="1">
+        {% csrf_token %}
+        <div class="dp-step-row" data-role="flow-step-row">
+            <div class="dp-step-label {% if order.flow_step == 'Assigned' %}current{% elif order.flow_step == 'Pickup' or order.flow_step == 'Out For Delivery' or order.flow_step == 'Delivered' %}done{% endif %}" data-step="Assigned">Assigned</div>
+            <div class="dp-step-arrow"></div>
+            <div class="dp-step-label {% if order.flow_step == 'Pickup' %}current{% elif order.flow_step == 'Out For Delivery' or order.flow_step == 'Delivered' %}done{% endif %}" data-step="Pickup">Pickup</div>
+            <div class="dp-step-arrow"></div>
+            <div class="dp-step-label {% if order.flow_step == 'Out For Delivery' %}current{% elif order.flow_step == 'Delivered' %}done{% endif %}" data-step="Out For Delivery">Out For Delivery</div>
+            <div class="dp-step-arrow"></div>
+            <div class="dp-step-label {% if order.flow_step == 'Delivered' %}current{% endif %}" data-step="Delivered">Delivered</div>
+        </div>
+        {% if order.flow_terminal %}
+        <p class="dp-inline-hint danger">Terminal Status: {{ order.flow_terminal }}</p>
+        {% endif %}
+        <div class="dp-inline-fields">
+            <select name="status_name" class="form-select form-select-sm" data-role="status-select">
+                <option value="{{ order.current_status_display|default:order.status_name }}" selected>Current: {{ order.current_status_display|default:order.status_name }}</option>
+                {% for status_value in order.allowed_status_values %}
+                {% if status_value != order.current_status_display %}
+                <option value="{{ status_value }}">{{ status_value }}</option>
+                {% endif %}
+                {% endfor %}
+            </select>
+            {% if order.can_update_payment_status %}
+            <select name="payment_status" class="form-select form-select-sm" data-role="payment-status-select">
+                <option value="">Payment: {{ order.payment_status }}</option>
+                {% for pay_status in order.allowed_payment_status_values %}
+                {% if pay_status != order.payment_status %}
+                <option value="{{ pay_status }}">{{ pay_status }}</option>
+                {% endif %}
+                {% endfor %}
+            </select>
+            {% endif %}
+            <input type="text" name="delivery_otp" class="form-control form-control-sm" placeholder="OTP (Delivered/Cancelled)">
+            <input type="text" name="delivery_notes" class="form-control form-control-sm" placeholder="Quick note (optional)">
+            <button type="submit" class="dp-btn dp-btn-primary" data-role="next-step-btn">Update Status</button>
+        </div>
+        {% if order.is_failed %}
+        <p class="dp-inline-hint danger">Failed delivery detected. Please verify address/phone before retrying.</p>
+        {% else %}
+        <p class="dp-inline-hint">Live tracker enabled. Current: <strong data-role="current-status">{{ order.current_status_display|default:order.status_name }}</strong></p>
+        {% endif %}
+    </form>
+    {% elif order.is_completed %}
+    <div class="dp-status-form">
+        <p class="dp-inline-hint">Order completed. Status change permission is locked.</p>
+    </div>
+    {% endif %}
+</article>

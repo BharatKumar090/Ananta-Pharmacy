@@ -1,0 +1,27 @@
+{% extends "delivery_panel/base.html" %}
+
+{% block title %}Assigned Orders{% endblock %}
+{% block page_title %}Assigned Orders{% endblock %}
+
+{% block content %}
+<div class="dp-live-strip" data-live-track="1" data-live-interval="10000" data-live-url="{% url 'delivery_live_status' %}">
+    Live tracking is ON. Status updates sync automatically every 10 seconds.
+</div>
+<div class="dp-page-head">
+    <div>
+        <div class="dp-section-title">Assigned Orders</div>
+        <p class="dp-section-sub">Card view optimized for quick calling, navigation, and one-tap next-step updates.</p>
+    </div>
+    <span class="dp-status-badge primary">Live assignments</span>
+</div>
+
+{% if orders %}
+<div class="dp-orders-grid">
+    {% for order in orders %}
+        {% include "delivery_panel/partials/order_card.html" with order=order allow_next_step=True %}
+    {% endfor %}
+</div>
+{% else %}
+<div class="dp-empty-card">No orders assigned right now.</div>
+{% endif %}
+{% endblock %}

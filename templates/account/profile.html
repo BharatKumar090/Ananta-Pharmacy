@@ -1,0 +1,73 @@
+{% extends 'account/base.html' %}
+{% block panel_content %}
+<section class="space-y-6">
+    <div>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Profile Details</h2>
+        <p class="mt-1 text-slate-600 dark:text-slate-300">Update your account information saved in our website user records.</p>
+    </div>
+
+    <form method="post" id="profileForm" class="space-y-5">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="relative block">
+                <input type="text" id="u_name" name="u_name" value="{{ account_user.u_name }}" required placeholder=" " class="peer w-full rounded-xl2 border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 pt-6 pb-2.5 outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition">
+                <span class="pointer-events-none absolute left-4 top-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Full Name *</span>
+            </label>
+
+            <label class="relative block">
+                <input type="email" value="{{ account_user.email }}" disabled placeholder=" " class="peer w-full rounded-xl2 border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-4 pt-6 pb-2.5 text-slate-500">
+                <span class="pointer-events-none absolute left-4 top-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Email Address</span>
+            </label>
+
+            <label class="relative block">
+                <input type="text" id="contact_no" name="contact_no" value="{{ account_user.contact_no|default:'' }}" maxlength="15" inputmode="numeric" placeholder=" " class="peer w-full rounded-xl2 border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 pt-6 pb-2.5 outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition">
+                <span class="pointer-events-none absolute left-4 top-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Phone Number</span>
+            </label>
+
+            <label class="relative block">
+                <input type="text" id="country" name="country" value="{{ account_user.country|default:'' }}" placeholder=" " class="peer w-full rounded-xl2 border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 pt-6 pb-2.5 outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition">
+                <span class="pointer-events-none absolute left-4 top-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Country</span>
+            </label>
+
+            <label class="relative block md:col-span-2">
+                <input type="text" id="city" name="city" value="{{ account_user.city|default:'' }}" placeholder=" " class="peer w-full rounded-xl2 border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 pt-6 pb-2.5 outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition">
+                <span class="pointer-events-none absolute left-4 top-2 text-xs font-semibold uppercase tracking-wide text-slate-500">City</span>
+            </label>
+        </div>
+
+        <div class="rounded-xl2 border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900 p-4">
+            <h3 class="text-sm font-bold uppercase tracking-wide text-slate-500">Account Snapshot</h3>
+            <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <p><span class="font-semibold text-slate-700 dark:text-slate-200">Email Verified:</span> {{ account_user.email_verified|yesno:"Yes,No" }}</p>
+                <p><span class="font-semibold text-slate-700 dark:text-slate-200">Member Since:</span> {{ account_user.created_at|date:'d M Y' }}</p>
+                <p class="sm:col-span-2"><span class="font-semibold text-slate-700 dark:text-slate-200">Delivery Address:</span> {{ account_user.address|default:'Not set yet' }}</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button id="profileSaveBtn" type="submit" class="inline-flex items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-branddark transition">
+                <span class="save-label">Save Changes</span>
+                <span class="save-loading hidden"><i class="fas fa-spinner fa-spin mr-2"></i>Saving...</span>
+            </button>
+            <a href="{% url 'account' %}" data-account-ajax-link class="inline-flex items-center rounded-xl border border-slate-300 dark:border-slate-600 px-5 py-2.5 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">Back to Dashboard</a>
+        </div>
+    </form>
+</section>
+
+<script>
+    (function () {
+        const form = document.getElementById('profileForm');
+        const btn = document.getElementById('profileSaveBtn');
+        if (!form || !btn) return;
+        form.addEventListener('submit', function () {
+            const label = btn.querySelector('.save-label');
+            const loading = btn.querySelector('.save-loading');
+            if (label && loading) {
+                label.classList.add('hidden');
+                loading.classList.remove('hidden');
+            }
+            btn.setAttribute('disabled', 'disabled');
+        });
+    })();
+</script>
+{% endblock %}

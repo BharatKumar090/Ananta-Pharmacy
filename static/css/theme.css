@@ -1,0 +1,154 @@
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+:root .ananta-logo-dark { display: none; }
+:root[data-theme="dark"] .ananta-logo-light { display: none !important; }
+:root[data-theme="dark"] .ananta-logo-dark { display: block !important; }
+
+:root[data-theme="dark"] body {
+    background: #0b1220;
+    color: #dbe7f3;
+}
+
+:root[data-theme="dark"] .ananta-header-v2,
+:root[data-theme="dark"] .ananta-nav,
+:root[data-theme="dark"] .ananta-middle,
+:root[data-theme="dark"] .ananta-mobile-nav {
+    background: #0f1a2d;
+    border-color: #25364b;
+}
+
+:root[data-theme="dark"] .ananta-main-nav a,
+:root[data-theme="dark"] .ananta-phone,
+:root[data-theme="dark"] .ananta-mobile-links a,
+:root[data-theme="dark"] .ananta-category-menu > li > a,
+:root[data-theme="dark"] .ananta-submenu a,
+:root[data-theme="dark"] .ananta-pill,
+:root[data-theme="dark"] .ananta-cart-pill {
+    color: #dbe7f3;
+}
+
+:root[data-theme="dark"] .ananta-main-nav a:hover,
+:root[data-theme="dark"] .ananta-mobile-links a:hover {
+    color: #9df5cf;
+    background: rgba(16, 185, 129, 0.2);
+}
+
+:root[data-theme="dark"] .ananta-main-nav a.is-active,
+:root[data-theme="dark"] .ananta-mobile-links a.is-active {
+    color: #ffffff;
+    background: #10b981;
+}
+
+:root[data-theme="dark"] .ananta-search,
+:root[data-theme="dark"] .ananta-pill,
+:root[data-theme="dark"] .ananta-cart-pill,
+:root[data-theme="dark"] .ananta-category-menu,
+:root[data-theme="dark"] .ananta-submenu,
+:root[data-theme="dark"] .ananta-mobile-language-select {
+    background: #111f35;
+    border-color: #2a3f5a;
+}
+
+:root[data-theme="dark"] .ananta-search input,
+:root[data-theme="dark"] .ananta-search input::placeholder {
+    color: #9eb3c9;
+}
+
+:root[data-theme="dark"] .ananta-category-menu > li > a:hover,
+:root[data-theme="dark"] .ananta-submenu a:hover,
+:root[data-theme="dark"] .ananta-login-menu a:hover {
+    background: #18314d;
+    color: #9df5cf;
+}
+
+:root[data-theme="dark"] .ananta-login-menu,
+:root[data-theme="dark"] .ananta-search-live {
+    background: #0f1a2d;
+    border-color: #2a3f5a;
+}
+
+:root[data-theme="dark"] .home-med-card,
+:root[data-theme="dark"] .home-feature-card,
+:root[data-theme="dark"] .ltn__product-item,
+:root[data-theme="dark"] .ltn__small-product-item,
+:root[data-theme="dark"] .ltn__banner-item,
+:root[data-theme="dark"] .home-catalog-top {
+    background: #121f33;
+    border-color: #2a3f5a;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .home-catalog-top h2,
+:root[data-theme="dark"] .home-med-info h3 a,
+:root[data-theme="dark"] .home-feature-info h3 a,
+:root[data-theme="dark"] .section-title,
+:root[data-theme="dark"] .ltn__footer-area,
+:root[data-theme="dark"] .footer-title,
+:root[data-theme="dark"] .footer-address-info p,
+:root[data-theme="dark"] .footer-menu a,
+:root[data-theme="dark"] .ltn__copyright-area p,
+:root[data-theme="dark"] .ltn__copyright-menu a {
+    color: #dbe7f3 !important;
+}
+
+:root[data-theme="dark"] .home-med-info p,
+:root[data-theme="dark"] .home-feature-info p,
+:root[data-theme="dark"] .home-catalog-top p,
+:root[data-theme="dark"] .footer-address-info a {
+    color: #9eb3c9 !important;
+}
+
+:root[data-theme="dark"] .ltn__footer-area,
+:root[data-theme="dark"] .ltn__copyright-area {
+    background: #0f1a2d !important;
+    border-color: #25364b !important;
+}
+
+:root[data-theme="dark"] .ananta-theme-toggle,
+:root[data-theme="dark"] .ananta-theme-toggle-mobile {
+    background: #17314a;
+    border-color: #2d4f73;
+    color: #f6c85f;
+}
+
+:root[data-theme="dark"] .home-category-kicker {
+    background: rgba(16, 185, 129, 0.18);
+    color: #9df5cf;
+}
+
+:root[data-theme="dark"] .home-category-section {
+    background: transparent;
+}
+
+:root[data-theme="dark"] .home-category-title {
+    color: #dbe7f3;
+}
+
+:root[data-theme="dark"] .home-category-desc,
+:root[data-theme="dark"] .home-category-meta,
+:root[data-theme="dark"] .home-category-empty {
+    color: #9eb3c9;
+}
+
+:root[data-theme="dark"] .home-category-card {
+    background: #121f33;
+    border-color: #2a3f5a;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .home-category-card:hover {
+    border-color: rgba(157, 245, 207, 0.55);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] .home-category-icon {
+    background: #111f35;
+    border-color: #2a3f5a;
+    color: #9df5cf;
+}
+
+:root[data-theme="dark"] .home-category-name {
+    color: #dbe7f3;
+}

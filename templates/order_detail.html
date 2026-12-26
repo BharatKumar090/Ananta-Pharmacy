@@ -1,0 +1,144 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Order Details | Ananta Pharmacy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/orders.css' %}">
+    <link rel="stylesheet" href="{% static 'css/order-detail-actions.css' %}">
+</head>
+<body class="orders-page">
+    {% include 'header.html' %}
+    <div class="ltn__utilize-overlay"></div>
+
+    <section class="orders-shell mb-120">
+        <div class="container">
+            <div class="order-card">
+                <h3>Order Details</h3>
+                <p class="order-muted">Order ID: {{ order.order_uid }}</p>
+
+                <div class="order-grid">
+                    <div class="meta"><span>Customer</span><strong>{{ order.customer_name|default:order.u_id.u_name }}</strong></div>
+                    <div class="meta"><span>Email</span><strong>{{ order.customer_email|default:order.u_id.email }}</strong></div>
+                    <div class="meta"><span>Phone</span><strong>{{ order.delivery_contact_no|default:'-' }}</strong></div>
+                    <div class="meta"><span>Order Date</span><strong>{{ order.order_date|date:'d M Y, h:i A' }}</strong></div>
+                    <div class="meta"><span>Subtotal</span><strong>&#8377;{{ order.amount|floatformat:2 }}</strong></div>
+                    <div class="meta"><span>CGST (2.5%)</span><strong>&#8377;{{ cgst_amount|default:0|floatformat:2 }}</strong></div>
+                    <div class="meta"><span>SGST (2.5%)</span><strong>&#8377;{{ sgst_amount|default:0|floatformat:2 }}</strong></div>
+                    <div class="meta"><span>Total GST (5%)</span><strong>&#8377;{{ order.tax_amount|default:0|floatformat:2 }}</strong></div>
+                    <div class="meta"><span>Final Amount</span><strong>&#8377;{{ order.final_amount|default:order.amount|floatformat:2 }}</strong></div>
+                    <div class="meta"><span>Payment</span><strong>{{ order.payment_method }} / {{ order.payment_status }}</strong></div>
+                    <div class="meta"><span>Status</span><strong>{{ order.status_id.status_name }}</strong></div>
+                </div>
+
+                <div class="order-card order-address-card">
+                    <span class="order-muted">Delivery Address</span>
+                    <p class="order-address-text">{{ order.delivery_address|default:'Not available' }}</p>
+                </div>
+
+                <div class="orders-table-wrap">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>SKU</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Discount</th>
+                                <th>Line Total</th>
+                                <th>Feedback</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order_items %}
+                            <tr>
+                                <td>{{ item.pro_id.pro_name }}</td>
+                                <td>{{ item.pro_id.pro_code }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>&#8377;{{ item.unit_price|floatformat:2 }}</td>
+                                <td>&#8377;{{ item.discount|floatformat:2 }}</td>
+                                <td>&#8377;{{ item.amount|floatformat:2 }}</td>
+                                <td>
+                                    {% if order.status_id.status_name == 'Delivered' or order.status_id.status_name == 'Completed' %}
+                                    <a href="{% url 'feedback' item.pro_id.id %}" class="btn-soft">Review</a>
+                                    {% else %}
+                                    <span class="order-muted">After delivery</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="order-actions mt-3">
+                    <div class="order-actions-left">
+                        <div class="action-group action-group-primary">
+                            <a href="{% url 'track_order' order.order_uid %}" class="action-btn action-btn-primary">
+                                <i class="fas fa-route"></i> Track Order
+                            </a>
+                            <a href="{% url 'order_invoice_pdf' order.order_uid %}" class="action-btn action-btn-primary">
+                                <i class="fas fa-download"></i> Download Invoice (PDF)
+                            </a>
+                        </div>
+                        <div class="action-group action-group-secondary">
+                            <a href="{% url 'order_invoice' order.order_uid %}" class="action-btn action-btn-secondary">
+                                <i class="fas fa-file-invoice"></i> View Invoice
+                            </a>
+                            <a href="{% url 'my_orders' %}" class="action-btn action-btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to My Orders
+                            </a>
+                            {% if order.payment_method|upper == 'ONLINE' %}
+                            <a href="{% url 'order_payment_receipt' order.order_uid %}" class="action-btn action-btn-secondary">
+                                <i class="fas fa-file-lines"></i> View Payment Receipt
+                            </a>
+                            <a href="{% url 'order_payment_receipt_pdf' order.order_uid %}" class="action-btn action-btn-secondary">
+                                <i class="fas fa-receipt"></i> Download Payment Receipt
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if order.status_id.status_name == 'Pending' or order.status_id.status_name == 'Confirmed' %}
+                    <div class="order-actions-right">
+                        <form method="post" action="{% url 'cancel_order' order.order_uid %}">
+                            {% csrf_token %}
+                            <button type="submit" class="action-btn action-btn-danger">
+                                <i class="fas fa-times-circle"></i> Cancel Order
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="btn-row mt-3 return-request-row">
+                    {% if can_request_return %}
+                    <span class="order-muted">Return available until {{ return_deadline|date:'d M Y, h:i A' }} (within 2 days of delivery).</span>
+                    <form method="post" action="{% url 'request_order_return' order.order_uid %}" class="return-request-form">
+                        {% csrf_token %}
+                        <input type="text" name="reason" placeholder="Reason for return (minimum 10 characters)" required class="return-reason-input">
+                        <button type="submit" class="action-btn action-btn-danger return-submit-btn"><i class="fas fa-undo"></i> Request Return</button>
+                    </form>
+                    {% else %}
+                        {% if return_request %}
+                        <span class="order-muted">Return request: {{ return_request.status }}</span>
+                        {% elif return_window_expired %}
+                        <span class="order-muted">Return window closed on {{ return_deadline|date:'d M Y, h:i A' }}</span>
+                        {% else %}
+                        <span class="order-muted">Return available after delivery.</span>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+</body>
+</html>
+
+
+
+

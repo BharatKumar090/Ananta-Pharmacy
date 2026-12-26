@@ -1,0 +1,68 @@
+/* Contact page polish */
+.contact-page .ltn__breadcrumb-area {
+    margin-bottom: 28px;
+    padding-top: 86px;
+    padding-bottom: 74px;
+}
+
+.contact-page .ltn__contact-address-area {
+    margin-bottom: 34px !important;
+}
+
+.contact-page .ltn__contact-message-area {
+    margin-bottom: 56px !important;
+}
+
+.contact-page .google-map {
+    margin-bottom: 56px !important;
+}
+
+.contact-page .ltn__call-to-action-area.call-to-action-6 {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.contact-page .call-to-action-inner-6 {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.contact-page .ltn__footer-area {
+    border-top: 0;
+}
+
+.contact-page .ananta-footer-top {
+    border-top: 0;
+}
+
+.contact-page .ltn__contact-address-item {
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #eef2f7;
+    box-shadow: 0 12px 22px rgba(15, 23, 42, 0.08);
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: center;
+    padding: 26px 20px;
+}
+
+.contact-page .ltn__contact-address-item p {
+    margin: 0;
+    line-height: 1.6;
+    color: #4f6677;
+    word-break: break-word;
+}
+.contact-page .ltn__form-box {
+    border-radius: 18px;
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+}
+.contact-page .ltn__form-box input,
+.contact-page .ltn__form-box textarea {
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+.contact-page .btn.theme-btn-1 {
+    border-radius: 999px;
+}

@@ -1,0 +1,27 @@
+{% extends "delivery_panel/base.html" %}
+
+{% block title %}Pickup Queue{% endblock %}
+{% block page_title %}Pickup Queue{% endblock %}
+
+{% block content %}
+<div class="dp-live-strip" data-live-track="1" data-live-interval="10000" data-live-url="{% url 'delivery_live_status' %}">
+    Live tracking is ON. Status updates sync automatically every 10 seconds.
+</div>
+<div class="dp-page-head">
+    <div>
+        <div class="dp-section-title">Pickup Queue</div>
+        <p class="dp-section-sub">Orders waiting to move from Assigned to Out for Delivery.</p>
+    </div>
+    <span class="dp-status-badge warn">Priority queue</span>
+</div>
+
+{% if orders %}
+<div class="dp-orders-grid">
+    {% for order in orders %}
+        {% include "delivery_panel/partials/order_card.html" with order=order allow_next_step=True %}
+    {% endfor %}
+</div>
+{% else %}
+<div class="dp-empty-card">No pickup-ready orders in queue.</div>
+{% endif %}
+{% endblock %}

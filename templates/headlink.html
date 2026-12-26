@@ -1,0 +1,38 @@
+{% load static %}
+
+<script>
+    (function () {
+        try {
+            var savedTheme = localStorage.getItem("ananta_theme");
+            var theme = savedTheme === "dark" ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+            document.documentElement.setAttribute("data-theme", "light");
+        }
+    })();
+</script>
+
+<!-- Unified brand icon -->
+<link rel="icon" href="{% static 'img/ananta-mark.svg' %}" type="image/svg+xml" />
+<link rel="shortcut icon" href="{% static 'img/ananta-mark.svg' %}" type="image/svg+xml" />
+    
+    <!-- Offline-first: use local bundled styles only -->
+    
+    <!-- Font Icons css -->
+    <link rel="stylesheet" href="{% static 'css/font-icons.css' %}">
+    <!-- plugins css -->
+    <link rel="stylesheet" href="{% static 'css/plugins.css' %}">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Responsive css -->
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <!-- Header CSS -->
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <!-- Global Site CSS -->
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <!-- Toast Notifications -->
+    <link rel="stylesheet" href="{% static 'css/toast.css' %}">
+
+

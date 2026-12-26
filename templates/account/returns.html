@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>My Return Requests | Ananta Pharmacy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/account-panel.css' %}">
+</head>
+<body>
+{% include 'header.html' %}
+<section class="account-panel-shell mb-120">
+    <div class="container">
+        <h2>Return Requests</h2>
+        <p class="sub">Track cancellation and return approvals.</p>
+
+        <div class="account-content-card">
+            {% if return_requests %}
+            <table class="account-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Requested At</th>
+                        <th>Updated At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in return_requests %}
+                    <tr>
+                        <td>{{ req.order.order_uid|default:req.order.id }}</td>
+                        <td>{{ req.reason }}</td>
+                        <td>{{ req.status }}</td>
+                        <td>{{ req.requested_at|date:'d M Y, h:i A' }}</td>
+                        <td>{{ req.updated_at|date:'d M Y, h:i A' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No return requests found.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% include 'footer.html' %}
+</body>
+</html>

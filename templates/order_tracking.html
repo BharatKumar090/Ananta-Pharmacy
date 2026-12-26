@@ -1,0 +1,91 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Track Order | Ananta Pharmacy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/orders.css' %}">
+</head>
+<body class="orders-page">
+    {% include 'header.html' %}
+    <div class="ltn__utilize-overlay"></div>
+
+    <section class="orders-shell mb-120">
+        <div class="container">
+            <div class="order-card">
+                <h3>Order Tracking</h3>
+                <p class="order-muted">Order ID: {{ order.order_uid }}</p>
+
+                <div class="order-grid">
+                    <div class="meta"><span>Current Status</span><strong>{{ current_step|default:order.status_id.status_name }}</strong></div>
+                    <div class="meta"><span>Tracking Number</span><strong>{{ order.tracking_number|default:'Not assigned yet' }}</strong></div>
+                    <div class="meta"><span>Courier Name</span><strong>{{ order.courier_name|default:'Pending assignment' }}</strong></div>
+                    <div class="meta"><span>Order Date</span><strong>{{ order.order_date|date:'d M Y, h:i A' }}</strong></div>
+                    <div class="meta"><span>Estimated Delivery</span><strong>{{ order.estimated_delivery_date|date:'d M Y'|default:'2-3 days' }}</strong></div>
+                    <div class="meta"><span>Payment</span><strong>{{ order.payment_method }} / {{ order.payment_status }}</strong></div>
+                </div>
+
+                <div class="timeline">
+                    {% for step in steps %}
+                    <div class="timeline-item {% if step.is_done %}done{% endif %} {% if step.is_current %}current{% endif %}">
+                        <span class="timeline-dot"></span>
+                        <h5>
+                            {{ step.name }}
+                            {% if step.is_done %}&#10003;{% endif %}
+                            {% if step.is_current %}(Current){% endif %}
+                        </h5>
+                        <p>
+                            {% if step.is_current %}
+                                In progress
+                            {% elif step.is_done %}
+                                Completed
+                            {% else %}
+                                Pending
+                            {% endif %}
+                        </p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <h5 style="margin: 14px 0 8px; color:#113249;">Tracking History</h5>
+                <div class="orders-table-wrap">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Updated By</th>
+                                <th>Updated At</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in tracking_entries %}
+                            <tr>
+                                <td><span class="status-pill">{{ entry.status }}</span></td>
+                                <td>{{ entry.updated_by }}</td>
+                                <td>{{ entry.updated_at|date:'d M Y, h:i A' }}</td>
+                                <td>{{ entry.notes|default:'-' }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center">No tracking updates yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="btn-row">
+                    <a href="{% url 'order_detail' order.order_uid %}" class="btn-soft"><i class="fas fa-file-alt"></i> View Order Details</a>
+                    <a href="{% url 'my_orders' %}" class="btn-main"><i class="fas fa-list"></i> View My Orders</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+</body>
+</html>

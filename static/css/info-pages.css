@@ -1,0 +1,109 @@
+.info-page {
+    background: linear-gradient(180deg, #f4faf7 0%, #ffffff 35%);
+    padding: 40px 0 80px;
+}
+
+.info-page .hero {
+    border: 1px solid #d3e9df;
+    background: #f7fcfa;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.info-page .hero h1 {
+    margin: 0 0 8px;
+    color: #123248;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.info-page .hero p {
+    margin: 0;
+    color: #5c7584;
+}
+
+.info-page .crumb {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #4b6676;
+}
+
+.info-page .crumb a {
+    color: #0a8f67;
+    font-weight: 700;
+}
+
+.info-page .content-card {
+    border: 1px solid #d8e9e3;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 20px;
+}
+
+.info-page .content-card h3 {
+    color: #14364d;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.info-page .content-card p,
+.info-page .content-card li {
+    color: #5b7483;
+    line-height: 1.7;
+}
+
+.info-page .content-card ul {
+    padding-left: 18px;
+}
+
+.info-page .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.info-page .tile {
+    border: 1px solid #d6e9e1;
+    border-radius: 12px;
+    padding: 14px;
+    background: #f9fdfb;
+}
+
+.info-page .tile h4 {
+    margin: 0 0 6px;
+    color: #113147;
+    font-size: 18px;
+}
+
+.info-page .btn-link {
+    display: inline-block;
+    margin-top: 10px;
+    background: #0da074;
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 700;
+}
+
+.info-page .btn-link:hover {
+    color: #fff;
+    background: #0b7f5d;
+}
+
+.info-page .map-embed {
+    width: 100%;
+    min-height: 320px;
+    border: 0;
+    border-radius: 12px;
+}
+
+@media (max-width: 991px) {
+    .info-page .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-page .hero h1 {
+        font-size: 28px;
+    }
+}

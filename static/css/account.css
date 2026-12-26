@@ -1,0 +1,323 @@
+.account-page .account-shell {
+    padding-top: 30px;
+}
+
+.account-page .account-hero {
+    border: 1px solid #d3e6df;
+    background: linear-gradient(135deg, #f3fbf8 0%, #ffffff 70%);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.account-page .account-hero-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.account-page .account-avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 14px;
+    background: #0ea073;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 12px 22px rgba(14, 160, 115, 0.24);
+}
+
+.account-page .account-hero h2 {
+    margin: 0;
+    color: #123148;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.account-page .account-hero p {
+    margin: 2px 0 6px;
+    color: #5f7584;
+}
+
+.account-page .member-chip {
+    display: inline-block;
+    border: 1px solid #b7ddce;
+    background: #ecf8f3;
+    color: #0b815f;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+}
+
+.account-page .account-hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.account-page .btn-soft,
+.account-page .btn-dark,
+.account-page .btn-save,
+.account-page .btn-link-soft,
+.account-page .btn-upload {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.account-page .btn-soft {
+    border: 1px solid #cde3da;
+    background: #f5fbf8;
+    color: #0f3045;
+}
+
+.account-page .btn-dark {
+    border: 0;
+    background: #052f44;
+    color: #fff;
+}
+
+.account-page .account-messages {
+    margin-bottom: 14px;
+}
+
+.account-page .notice {
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.account-page .notice.success {
+    background: #e7f8ef;
+    border: 1px solid #c9ebdb;
+    color: #0a7d58;
+}
+
+.account-page .notice.error {
+    background: #fff1f1;
+    border: 1px solid #f0cece;
+    color: #a23636;
+}
+
+.account-page .account-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.account-page .metric-card {
+    border: 1px solid #d7e8e1;
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.account-page .metric-card span {
+    display: block;
+    color: #647b89;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.account-page .metric-card strong {
+    color: #113148;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.account-page .panel-card {
+    border: 1px solid #dbeae4;
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 14px 28px rgba(18, 44, 58, 0.06);
+}
+
+.account-page .panel-head h4 {
+    margin: 0;
+    color: #113148;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.account-page .panel-head p {
+    margin: 4px 0 14px;
+    color: #607a89;
+    font-size: 14px;
+}
+
+.account-page .field-grid.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.account-page .field-wrap {
+    margin-bottom: 10px;
+}
+
+.account-page .field-wrap label {
+    display: block;
+    margin-bottom: 5px;
+    color: #29475a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.account-page .field-wrap input {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #c9dce6;
+    border-radius: 9px;
+    padding: 10px 12px;
+    color: #14344b;
+}
+
+.account-page .field-wrap input:disabled {
+    background: #f3f6f8;
+    color: #607686;
+}
+
+.account-page .field-wrap input:focus {
+    border-color: #0ea073;
+    outline: none;
+}
+
+.account-page .profile-actions {
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.account-page .btn-save {
+    border: 0;
+    background: #0ea073;
+    color: #fff;
+}
+
+.account-page .btn-link-soft {
+    border: 1px solid #d0e4db;
+    background: #f6fbf9;
+    color: #123048;
+}
+
+.account-page .history-list {
+    border: 1px solid #e0ece7;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.account-page .history-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid #edf4f1;
+}
+
+.account-page .history-row:last-child {
+    border-bottom: 0;
+}
+
+.account-page .history-row strong {
+    display: block;
+    color: #14324a;
+    font-size: 14px;
+}
+
+.account-page .history-row strong a {
+    color: inherit;
+}
+
+.account-page .history-row small {
+    color: #6a8190;
+    font-size: 12px;
+}
+
+.account-page .history-right {
+    text-align: right;
+}
+
+.account-page .history-right span {
+    display: block;
+    color: #0f7f60;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.account-page .history-right em {
+    color: #4a677a;
+    font-style: normal;
+    font-size: 12px;
+}
+
+.account-page .empty-state {
+    margin: 0;
+    padding: 12px;
+    color: #667d8c;
+    font-size: 13px;
+}
+
+.account-page .quick-links {
+    display: grid;
+    gap: 8px;
+}
+
+.account-page .quick-links a {
+    border: 1px solid #d7e8e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #123149;
+    font-weight: 600;
+}
+
+.account-page .quick-links a:hover {
+    background: #f0faf6;
+    color: #0b7f5d;
+}
+
+.account-page .btn-upload {
+    width: 100%;
+    border: 0;
+    margin-top: 12px;
+    background: #092f44;
+    color: #fff;
+}
+
+.account-page .mt-24 {
+    margin-top: 24px;
+}
+
+@media (max-width: 1199px) {
+    .account-page .account-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .account-page .account-hero h2 {
+        font-size: 22px;
+    }
+
+    .account-page .field-grid.two-col,
+    .account-page .account-metrics {
+        grid-template-columns: 1fr;
+    }
+}

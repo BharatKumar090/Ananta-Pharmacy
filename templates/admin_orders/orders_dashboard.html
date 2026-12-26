@@ -1,0 +1,167 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Admin Orders Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/orders.css' %}">
+</head>
+<body class="orders-page">
+<section class="orders-shell mb-120">
+    <div class="container">
+        <div class="order-card">
+            <h3>{{ dashboard_title }}</h3>
+            <p class="order-muted">{{ dashboard_subtitle }}</p>
+            <div class="btn-row mt-2">
+                {% if can_open_reports %}
+                <a href="{% url 'admin_reports_dashboard' %}" class="btn-soft">Reports</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="order-card mt-3">
+            <form method="get">
+                <div class="order-grid grid-5">
+                    <div class="meta">
+                        <span>Search</span>
+                        <input type="text" name="search" class="form-control" value="{{ search }}" placeholder="UID, customer, email">
+                    </div>
+                    <div class="meta">
+                        <span>Status</span>
+                        <select name="status" class="form-control">
+                            <option value="">All</option>
+                            {% for status in status_options %}
+                                <option value="{{ status.status_name }}" {% if selected_status == status.status_name %}selected{% endif %}>{{ status.status_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="meta">
+                        <span>Payment</span>
+                        <select name="payment_method" class="form-control">
+                            <option value="">All</option>
+                            <option value="COD" {% if selected_payment_method == 'COD' %}selected{% endif %}>COD</option>
+                            <option value="Online" {% if selected_payment_method == 'Online' %}selected{% endif %}>Online</option>
+                        </select>
+                    </div>
+                    <div class="meta">
+                        <span>Start Date</span>
+                        <input type="date" name="start_date" class="form-control" value="{{ start_date }}">
+                    </div>
+                    <div class="meta">
+                        <span>End Date</span>
+                        <input type="date" name="end_date" class="form-control" value="{{ end_date }}">
+                    </div>
+                </div>
+                <div class="btn-row mt-2">
+                    <button class="btn-main" type="submit">Apply Filters</button>
+                    <a href="{% url 'admin_orders_dashboard' %}" class="btn-soft">Reset</a>
+                </div>
+            </form>
+        </div>
+
+        {% if low_stock_products %}
+        <div class="order-card mt-3 alert">
+            <h5 class="alert-title">Low Stock Alert</h5>
+            <div class="btn-row">
+                {% for product in low_stock_products %}
+                    <span class="status-pill warn">{{ product.pro_name }} ({{ product.stock_quantity }})</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="orders-table-wrap mt-3">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order UID</th>
+                        <th>Customer Name</th>
+                        <th>Order Date</th>
+                        <th>Subtotal</th>
+                        <th>Final Amount</th>
+                        <th>Payment Method</th>
+                        <th>Payment Status</th>
+                        <th>Order Status</th>
+                        <th>Delivery Person</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.order_uid|default:'-' }}</td>
+                        <td>{{ order.customer_name|default:order.u_id.u_name }}</td>
+                        <td>{{ order.order_date|date:'d M Y, h:i A' }}</td>
+                        <td>&#8377;{{ order.amount|floatformat:2 }}</td>
+                        <td>&#8377;{{ order.final_amount|default:order.amount|floatformat:2 }}</td>
+                        <td>{{ order.payment_method }}</td>
+                        <td>{{ order.payment_status }}</td>
+                        <td>
+                            {% with status=order.status_id.status_name|default_if_none:'' %}
+                            {% if not status and order.payment_status == 'PENDING' %}
+                                {% with status='Pending' %}
+                            <span class="status-pill {% if status == 'Pending' %}status-pending{% elif status == 'Confirmed' %}status-confirmed{% elif status == 'Packed' %}status-packed{% elif status == 'Assigned' %}status-assigned{% elif status == 'Out for Delivery' %}status-out-for-delivery{% elif status == 'Delivered' %}status-delivered{% elif status == 'Cancelled' %}status-cancelled{% elif status == 'Returned' %}status-returned{% elif status == 'Delivery Failed' %}status-failed{% else %}status-default{% endif %}">
+                                {{ status|default:'-' }}
+                            </span>
+                                {% endwith %}
+                            {% else %}
+                            <span class="status-pill {% if status == 'Pending' %}status-pending{% elif status == 'Confirmed' %}status-confirmed{% elif status == 'Packed' %}status-packed{% elif status == 'Assigned' %}status-assigned{% elif status == 'Out for Delivery' %}status-out-for-delivery{% elif status == 'Delivered' %}status-delivered{% elif status == 'Cancelled' %}status-cancelled{% elif status == 'Returned' %}status-returned{% elif status == 'Delivery Failed' %}status-failed{% else %}status-default{% endif %}">
+                                {{ status|default:'-' }}
+                            </span>
+                            {% endif %}
+                            {% endwith %}
+                        </td>
+                        <td>
+                            {% if can_assign_delivery %}
+                                {% if order.order_uid in locked_order_uids %}
+                                    <span class="order-muted">Locked (Cancelled)</span>
+                                {% else %}
+                                    <form method="post" action="{% url 'admin_update_order' order.order_uid %}" class="inline-form">
+                                        {% csrf_token %}
+                                        <select name="delivery_person_id" class="form-control select-min-180">
+                                            <option value="">Not Assigned</option>
+                                            {% for person in delivery_people %}
+                                                <option value="{{ person.id }}" {% if order.delivery_user_id == person.id %}selected{% endif %}>{{ person.u_name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <button type="submit" class="btn-main btn-compact">Assign</button>
+                                    </form>
+                                {% endif %}
+                            {% else %}
+                                {{ order.delivery_user.u_name|default:'Not Assigned' }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-row">
+                                {% if dashboard_role == 'ADMIN' %}
+                                    <a href="{% url 'admin_order_detail' order.order_uid %}" class="btn-soft">View</a>
+                                {% elif dashboard_role == 'DELIVERY' %}
+                                    <a href="{% url 'delivery_order_detail' order.id %}" class="btn-soft">View</a>
+                                {% else %}
+                                    <a href="{% url 'order_detail' order.order_uid %}" class="btn-soft">View</a>
+                                {% endif %}
+                                {% if dashboard_role == 'CUSTOMER' %}
+                                    <a href="{% url 'order_invoice_pdf' order.order_uid %}" class="btn-soft">PDF</a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="10" class="text-center">No orders found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>
+
+
+
+

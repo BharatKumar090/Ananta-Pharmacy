@@ -1,0 +1,320 @@
+/* Professional Jazzmin admin theme: clean, simple, reliable */
+:root {
+  --admin-primary: #0f8c6a;
+  --admin-primary-dark: #0a6f54;
+  --admin-ink: #1b2a3a;
+  --admin-muted: #5f7284;
+  --admin-bg: #f4f7fb;
+  --admin-card: #ffffff;
+  --admin-line: #d8e2ec;
+}
+
+body {
+  background: var(--admin-bg);
+  color: var(--admin-ink);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Top navbar + brand */
+.main-header.navbar,
+.main-header .navbar-nav .nav-link {
+  background: linear-gradient(90deg, var(--admin-primary), var(--admin-primary-dark));
+  color: #ffffff !important;
+}
+
+.brand-link {
+  min-height: 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-text {
+  font-weight: 700 !important;
+  letter-spacing: 0.2px;
+}
+
+/* Sidebar */
+.main-sidebar {
+  background: #1f2a36 !important;
+}
+
+.main-sidebar .nav-sidebar .nav-link {
+  border-radius: 8px;
+  margin: 2px 8px;
+  color: #d7e2ee;
+}
+
+.main-sidebar .nav-sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.main-sidebar .nav-sidebar .nav-item>.nav-link.active {
+  background: #1989f4 !important;
+  color: #ffffff !important;
+  box-shadow: none;
+}
+
+/* Content cards and boxes */
+.content-wrapper,
+.content-header {
+  background: transparent;
+}
+
+.card,
+.box,
+.module,
+.small-box {
+  background: var(--admin-card);
+  border: 1px solid var(--admin-line);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(16, 29, 44, 0.06);
+}
+
+.card-header,
+.box-header {
+  border-bottom: 1px solid var(--admin-line);
+  background: #fbfdff;
+}
+
+/* Tables */
+.table,
+#result_list {
+  border-color: var(--admin-line);
+}
+
+.table thead th,
+#result_list thead th {
+  background: #f3f8fc;
+  border-bottom: 1px solid var(--admin-line);
+  color: #1f3246;
+  font-weight: 700;
+}
+
+.table td,
+.table th,
+#result_list td,
+#result_list th {
+  border-top: 1px solid #e7edf3;
+  vertical-align: middle;
+}
+
+.table tbody tr:hover,
+#result_list tbody tr:hover {
+  background: #f7fbff;
+}
+
+/* Forms */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+textarea,
+select,
+.form-control {
+  border: 1px solid #cdd9e5 !important;
+  border-radius: 8px !important;
+  min-height: 38px;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.form-control:focus {
+  border-color: #93c5fd !important;
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.12) !important;
+}
+
+/* Buttons */
+.btn,
+button,
+input[type="submit"],
+.button,
+.submit-row input[type="submit"] {
+  border-radius: 8px !important;
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+
+.btn-primary,
+input[type="submit"].default,
+.submit-row input.default {
+  background: linear-gradient(180deg, var(--admin-primary), var(--admin-primary-dark)) !important;
+  color: #fff !important;
+  border-color: var(--admin-primary-dark) !important;
+}
+
+/* Breadcrumb and headers */
+.content-header h1,
+.content-header .breadcrumb-item,
+.content-header .breadcrumb-item a {
+  color: #22384f;
+}
+
+/* Login page */
+.jazzmin-login-page,
+.login-page,
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: linear-gradient(180deg, #edf4fb 0%, #f9fcff 100%);
+}
+
+.jazzmin-login-page .login-box,
+.login-box .card,
+.register-box .card {
+  border-radius: 12px;
+  border: 1px solid #d8e2ec;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+}
+
+.jazzmin-login-page .login-box {
+  width: min(100%, 380px);
+  margin: 0 auto;
+}
+
+.jazzmin-login-page .login-logo {
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.jazzmin-login-page .login-logo h1 {
+  margin: 0;
+}
+
+/* Logo sizing */
+.brand-link .brand-image,
+.navbar .brand-image,
+.main-header .brand-image,
+.brand-logo img {
+  max-height: 32px !important;
+  width: auto !important;
+  max-width: 180px !important;
+  object-fit: contain;
+}
+
+.login-logo img,
+.login-box .login-logo img,
+.register-logo img {
+  max-height: 150px !important;
+  max-width: 280px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Reduce noisy animations for professional feel */
+* {
+  animation-duration: 0s !important;
+}
+
+/* Expiry notifications in admin messages */
+.messagelist li {
+  border-radius: 8px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+
+.messagelist li.warning {
+  background: #ffc107;
+  border-color: #e0a800;
+  color: #1f2937;
+}
+
+.messagelist li.info {
+  background: #17a2b8;
+  border-color: #138496;
+  color: #ffffff;
+}
+
+.messagelist li.error {
+  background: #dc3545;
+  border-color: #c82333;
+  color: #ffffff;
+}
+
+.messagelist li a {
+  color: inherit;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* Order changelist row actions */
+.field-row_actions .button,
+.field-row_actions .order-row-save,
+.field-row_actions .prescription-row-save {
+  min-width: 78px;
+  padding: 5px 12px;
+  text-align: center;
+  border-radius: 8px !important;
+  margin-right: 6px;
+  line-height: 1.35;
+  font-weight: 700;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 8px rgba(16, 29, 44, 0.08);
+  transition: all 0.2s ease;
+}
+
+.field-row_actions .button {
+  color: #0f3c61 !important;
+  border-color: #b7d4ea;
+  background: linear-gradient(180deg, #f8fcff, #e9f4fb);
+}
+
+.field-row_actions .order-row-save {
+  color: #ffffff !important;
+  border-color: #0b7f62;
+  background: #0f8a69;
+}
+
+.field-row_actions .prescription-row-save {
+  color: #ffffff !important;
+  border-color: #0b7f62;
+  background: #0f8a69;
+}
+
+.field-row_actions .button:hover,
+.field-row_actions .order-row-save:hover,
+.field-row_actions .prescription-row-save:hover {
+  background: #0c7659;
+  border-color: #0a6d52;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 29, 44, 0.14);
+}
+
+.field-row_actions .button:focus,
+.field-row_actions .order-row-save:focus,
+.field-row_actions .prescription-row-save:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(15, 140, 106, 0.2);
+}
+
+.field-row_actions .order-row-save[disabled],
+.field-row_actions .prescription-row-save[disabled] {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+/* Remove leftover edit icon in Actions column for cleaner row_actions rendering */
+#result_list td.field-row_actions::before,
+#result_list td.field-row_actions a::before {
+  content: none !important;
+  display: none !important;
+}
+
+.field-row_actions .order-row-save-feedback {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field-row_actions .prescription-row-save-feedback {
+  font-size: 12px;
+  font-weight: 600;
+}

@@ -1,0 +1,218 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Stock Report | Ananta Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/admin-reports.css' %}">
+
+</head>
+<body class="reports-page">
+<section class="reports-shell">
+    <div class="container">
+        <div class="rp-hero">
+            <h2>Stock Report</h2>
+            <p class="rp-sub">Inventory management, stock levels and category-wise stock analysis.</p>
+            <div class="rp-actions">
+                <a href="{% url 'admin_reports_dashboard' %}" class="rp-btn">Dashboard</a>
+                <a href="/admin/" class="rp-btn-outline">Admin Home</a>
+            </div>
+        </div>
+
+        <div class="rp-summary">
+            <div class="rp-summary-left">
+                <span class="rp-badge">Total Records: {{ record_counts.total }}</span>
+                <span class="rp-badge secondary">Filtered Records: {{ record_counts.filtered }}</span>
+            </div>
+            <div class="rp-meta">Last generated: {% now "d M Y, h:i A" %}</div>
+        </div>
+
+        <div class="rp-nav rp-nav-spaced">
+            <a href="{% url 'admin_sales_report' %}">Sales</a>
+            <a href="{% url 'admin_orders_report' %}">Orders</a>
+            <a href="{% url 'admin_stock_report' %}" class="is-active">Stock</a>
+            <a href="{% url 'admin_users_report' %}">Users</a>
+            <a href="{% url 'admin_products_report' %}">Products</a>
+            <a href="{% url 'admin_product_expiry_report' %}">Product Status</a>
+            <a href="{% url 'admin_expired_products_report' %}">Expired</a>
+        </div>
+
+        <div class="rp-filter">
+            <form method="get" id="reportFilterForm">
+                <div class="rp-filter-grid">
+                    <div>
+                        <label>Category</label>
+                        <select name="category_id" class="form-select">
+                            <option value="">All Categories</option>
+                            {% for category in category_options %}
+                            <option value="{{ category.id }}" {% if filters.category_id == category.id|stringformat:'s' %}selected{% endif %}>{{ category.cat_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label>Stock Level</label>
+                        <select name="stock_level" class="form-select">
+                            <option value="">All Levels</option>
+                            <option value="low" {% if filters.stock_level == 'low' %}selected{% endif %}>Low Stock</option>
+                            <option value="out" {% if filters.stock_level == 'out' %}selected{% endif %}>Out of Stock</option>
+                            <option value="in" {% if filters.stock_level == 'in' %}selected{% endif %}>In Stock</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="rp-chip-row">
+                    <button type="submit" class="rp-chip rp-chip-primary">Apply Filters</button>
+                    <a href="{% url 'admin_report_export' 'stock' %}?format=csv{% if query_string %}&{{ query_string }}{% endif %}" class="rp-chip rp-chip-link">Download CSV</a>
+                    <a href="{% url 'admin_report_export' 'stock' %}{% if query_string %}?{{ query_string }}{% endif %}" class="rp-chip rp-chip-excel rp-chip-link">Download Excel</a>
+                    <a href="{% url 'admin_stock_report' %}" class="rp-chip rp-chip-link">Reset</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="rp-card-grid">
+            <div class="rp-stat"><span class="k">Total Products</span><span class="v">{{ stock_summary.total_products }}</span></div>
+            <div class="rp-stat"><span class="k">Low Stock</span><span class="v">{{ stock_summary.low_stock_products }}</span></div>
+            <div class="rp-stat"><span class="k">Out of Stock</span><span class="v">{{ stock_summary.out_of_stock_products }}</span></div>
+        </div>
+
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>Stock Distribution</h4>
+            </div>
+            <div class="rp-charts-2">
+                <div class="rp-chart-card"><canvas id="stockDistributionChart"></canvas></div>
+                <div class="rp-chart-card"><canvas id="categoryWiseStockChart"></canvas></div>
+            </div>
+        </section>
+
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>Category-wise Stock Summary</h4>
+            </div>
+            <div class="rp-table-wrap">
+                <table class="rp-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th><th>Total Stock</th><th>Products</th><th>Low Stock</th><th>Out of Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cat_stock in category_stock %}
+                        <tr>
+                            <td>{{ cat_stock.subcat_id__cat_id__cat_name|default:'Uncategorized' }}</td>
+                            <td>{{ cat_stock.total_stock }}</td>
+                            <td>{{ cat_stock.total_products }}</td>
+                            <td><span class="rp-text-warn">{{ cat_stock.low_stock_count }}</span></td>
+                            <td><span class="rp-text-danger">{{ cat_stock.out_of_stock_count }}</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="text-center">No stock data found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>Product Stock Details</h4>
+            </div>
+            <div class="rp-table-wrap">
+                <table class="rp-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th><th>Code</th><th>Stock Qty</th><th>Low Stock Threshold</th><th>Category</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for stock in stock_rows %}
+                        <tr>
+                            <td>{{ stock.pro_name }}</td>
+                            <td>{{ stock.pro_code|default:'-' }}</td>
+                            <td>{{ stock.stock_quantity }}</td>
+                            <td>{{ stock.effective_threshold|default:stock.low_stock_threshold }}</td>
+                            <td>{{ stock.subcat_id__cat_id__cat_name|default:'-' }}</td>
+                            <td>
+                                {% if stock.stock_quantity == 0 %}
+                                <span class="rp-pill danger">Out of Stock</span>
+                                {% elif stock.stock_quantity <= stock.effective_threshold|default:stock.low_stock_threshold %}
+                                <span class="rp-pill warn">Low Stock</span>
+                                {% else %}
+                                <span class="rp-pill">In Stock</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="text-center">No stock records found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartData = {{ charts_json|safe }};
+
+    function baseOptions() {
+        return {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { boxWidth: 14 } }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(16,42,67,0.08)' } },
+                x: { grid: { display: false } }
+            }
+        };
+    }
+
+    function chartBar(id, labels, values, label) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new Chart(el, {
+            type: 'bar',
+            data: { labels, datasets: [{ label, data: values, backgroundColor: '#1f6fb2', borderRadius: 8 }] },
+            options: baseOptions()
+        });
+    }
+
+    function chartPie(id, labels, values) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new Chart(el, {
+            type: 'pie',
+            data: {
+                labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: ['#0f9d8a','#f1a208','#d7263d']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { boxWidth: 14 } }
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (chartData.stock_distribution) {
+            chartPie('stockDistributionChart', chartData.stock_distribution.labels, chartData.stock_distribution.values);
+        }
+        if (chartData.category_wise_stock) {
+            chartBar('categoryWiseStockChart', chartData.category_wise_stock.labels, chartData.category_wise_stock.values, 'Stock Quantity');
+        }
+    });
+</script>
+</body>
+</html>
+

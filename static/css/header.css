@@ -1,0 +1,1125 @@
+:root {
+    --header-primary: #0e9a76;
+    --header-primary-dark: #0a7f60;
+    --header-deep: #066d56;
+    --header-ink: #0f2b3b;
+    --header-muted: #6a808d;
+    --header-border: #c3e2da;
+    --header-bg: #f8fcfb;
+}
+
+.ananta-header-v2 {
+    position: relative;
+    z-index: 99;
+    background: #ffffff;
+    border-top: 3px solid var(--header-primary-dark);
+}
+
+.ananta-header-v2 a {
+    text-decoration: none;
+}
+
+.ananta-topbar {
+    background: linear-gradient(90deg, #0b7e62 0%, #0f9a76 100%);
+    color: #f0fffa;
+}
+
+.ananta-topbar-inner {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.ananta-topbar-left,
+.ananta-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.ananta-topbar-left a,
+.ananta-topbar-left span,
+.ananta-topbar-right a {
+    color: #f3fffb;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.ananta-topbar i {
+    margin-right: 8px;
+    opacity: 0.9;
+}
+
+.ananta-topbar-right a + a {
+    margin-left: 2px;
+}
+
+.ananta-language-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    position: relative;
+}
+
+.ananta-language-switch i {
+    margin-right: 0;
+    font-size: 12px;
+}
+
+.ananta-language-switch select {
+    height: 34px;
+    min-width: 128px;
+    border: 1px solid #bcd9ce;
+    background: #ffffff;
+    color: #113245;
+    -webkit-text-fill-color: #113245;
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 8px;
+    padding: 0 30px 0 12px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.ananta-language-switch select option {
+    color: #153848;
+}
+
+.ananta-language-switch::after {
+    content: "\f107";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 11px;
+    color: #557482;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.ananta-theme-toggle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    background: rgba(255, 255, 255, 0.12);
+    color: #f3fffb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.ananta-theme-toggle i {
+    margin-right: 0;
+    line-height: 1;
+}
+
+.ananta-topbar-right > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.ananta-topbar-right > a i {
+    margin-right: 0;
+}
+
+.ananta-theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.ananta-middle {
+    background: #fbfdfc;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--header-border);
+}
+
+.ananta-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+}
+
+.ananta-brand-logo {
+    display: block;
+    width: auto;
+    height: 84px;
+    object-fit: contain;
+}
+
+.ananta-search {
+    position: relative;
+    border: 1px solid var(--header-border);
+    border-radius: 999px;
+    background: #f6faf8;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 64px 0 18px;
+}
+
+.ananta-search-live {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    background: #fff;
+    border: 1px solid #d8e8e2;
+    border-radius: 14px;
+    box-shadow: 0 16px 30px rgba(9, 31, 44, 0.14);
+    padding: 8px;
+    max-height: 360px;
+    overflow-y: auto;
+    z-index: 120;
+    display: none;
+}
+
+.ananta-search-live.is-open {
+    display: block;
+}
+
+.ananta-header-v2 .ananta-search-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+}
+
+.ananta-header-v2 .ananta-search-row {
+    margin: 0;
+    padding: 0;
+}
+
+.ananta-header-v2 .ananta-search-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 0 !important;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border-radius: 10px;
+    padding: 9px 10px;
+    color: #18384b;
+    text-decoration: none;
+    line-height: 1.3;
+}
+
+.ananta-header-v2 .ananta-search-item:hover,
+.ananta-header-v2 .ananta-search-item.active {
+    background: #eef8f4;
+}
+
+.ananta-header-v2 .ananta-search-thumb {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: #f3f9f7;
+    object-fit: contain;
+    border: 1px solid #e6efeb;
+    flex-shrink: 0;
+}
+
+.ananta-header-v2 .ananta-search-meta {
+    min-width: 0;
+    display: block;
+    flex: 1 1 auto;
+}
+
+.ananta-header-v2 .ananta-search-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #14364a;
+    margin: 0 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ananta-header-v2 .ananta-search-sub {
+    display: block;
+    font-size: 12px;
+    color: #5f7785;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ananta-header-v2 .ananta-search-empty {
+    padding: 9px 10px;
+    font-size: 13px;
+    color: #5e7481;
+}
+
+.ananta-header-v2 .ananta-search-all {
+    display: block;
+    margin-top: 6px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #e9f7f1;
+    color: #0e6e54;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.ananta-header-v2 .ananta-search-all:hover {
+    background: #dff3eb;
+    color: #0d654d;
+}
+
+.ananta-search input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font-size: 16px;
+    color: #2e4a58;
+    font-weight: 500;
+}
+
+.ananta-search input::placeholder {
+    color: #7f96a2;
+}
+
+.ananta-search input:focus {
+    outline: none;
+}
+
+.ananta-search button {
+    position: absolute;
+    right: 8px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--header-primary);
+    color: #fff;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ananta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ananta-pill {
+    border: 1px solid var(--header-border);
+    background: #f4faf7;
+    color: var(--header-ink);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ananta-login-dropdown {
+    position: relative;
+}
+
+.ananta-login-trigger {
+    cursor: pointer;
+}
+
+.ananta-login-trigger i:last-child {
+    font-size: 12px;
+}
+
+.ananta-login-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 2px);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--header-border);
+    border-radius: 12px;
+    box-shadow: 0 12px 26px rgba(12, 45, 36, 0.14);
+    padding: 8px;
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.22s;
+    z-index: 150;
+}
+
+.ananta-login-dropdown:hover .ananta-login-menu,
+.ananta-login-dropdown:focus-within .ananta-login-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+.ananta-login-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: var(--header-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.ananta-login-menu a i {
+    width: 24px;
+    text-align: center;
+    font-size: 16px;
+    opacity: 0.85;
+    color: #334155; /* Professional slate blue for icons */
+}
+
+.ananta-login-menu a:hover,
+.ananta-login-menu a.is-active {
+    background: #10b981; /* Emerald green like the image */
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+.ananta-login-menu a:hover i,
+.ananta-login-menu a.is-active i {
+    color: #ffffff;
+    opacity: 1;
+}
+
+/* Red color for logout to match design */
+.ananta-login-menu a[href*="logout"] i {
+    color: #dc2626;
+}
+.ananta-login-menu a[href*="logout"]:hover {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.ananta-pill-soft {
+    background: #e8f4ef;
+}
+
+.ananta-cart-pill {
+    border: 1px solid var(--header-border);
+    background: #f4faf7;
+    border-radius: 999px;
+    width: 70px;
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--header-ink);
+    font-size: 22px;
+    position: relative;
+}
+
+.ananta-count {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--header-primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+}
+
+.ananta-mobile-menu-btn {
+    border: 1px solid var(--header-border);
+    color: var(--header-ink);
+    border-radius: 14px;
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+}
+
+.ananta-theme-toggle-mobile {
+    border: 1px solid var(--header-border);
+    color: var(--header-ink);
+    background: #f4faf7;
+    margin-right: 8px;
+}
+
+.ananta-nav {
+    border-top: 1px solid var(--header-border);
+    border-bottom: 1px solid var(--header-border);
+    background: #ffffff;
+}
+
+.ananta-category-dropdown {
+    position: relative;
+}
+
+.ananta-category-dropdown > button {
+    width: 100%;
+    border: 1px solid #0f8f6c;
+    background: linear-gradient(135deg, #15a97f 0%, #0f976f 55%, #0c8361 100%);
+    color: #ffffff;
+    height: 62px;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    letter-spacing: 0.2px;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(8, 84, 65, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.ananta-category-dropdown > button::before {
+    content: none;
+}
+
+.ananta-category-dropdown > button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(8, 84, 65, 0.28);
+    filter: saturate(1.05);
+}
+
+.ananta-category-dropdown > button span {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ananta-category-dropdown > button span i {
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+.ananta-category-dropdown > button > i:last-child {
+    font-size: 13px;
+    transition: transform 0.2s ease;
+}
+
+.ananta-category-dropdown.is-open > button > i:last-child {
+    transform: rotate(180deg);
+}
+
+.ananta-category-menu {
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+    position: absolute;
+    left: 0;
+    top: calc(100% + 10px);
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #d9ece5;
+    border-radius: 16px;
+    box-shadow: 0 18px 38px rgba(11, 41, 33, 0.14);
+    display: none;
+    max-height: none;
+    overflow: visible;
+    z-index: 300;
+}
+
+.ananta-category-dropdown:hover .ananta-category-menu,
+.ananta-category-dropdown:focus-within .ananta-category-menu,
+.ananta-category-dropdown.is-open .ananta-category-menu {
+    display: block;
+}
+
+.ananta-category-menu > li {
+    position: relative;
+    margin: 0;
+}
+
+.ananta-category-menu > li > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: #113245;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.25;
+    min-height: 36px;
+    transition: all 0.2s ease;
+}
+
+.ananta-cat-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ananta-cat-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.ananta-cat-fallback {
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+    color: currentColor;
+    opacity: 0.9;
+    line-height: 1;
+    font-size: 12px;
+}
+
+.ananta-cat-text {
+    display: inline-block;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ananta-category-menu > li > a::after {
+    content: "";
+}
+
+.ananta-category-menu > li.has-submenu > a::after {
+    content: "\203A";
+    color: #5f8392;
+    font-size: 14px;
+    line-height: 1;
+    opacity: 0.8;
+}
+
+.ananta-category-menu > li > a:hover {
+    background: #eef8f4;
+    color: #0a7459;
+    transform: translateX(2px);
+}
+
+.ananta-category-menu > li:first-child > a {
+    background: linear-gradient(135deg, #11a97d 0%, #0e966f 100%);
+    color: #ffffff;
+    border: 1px solid rgba(11, 123, 93, 0.45);
+}
+
+.ananta-category-menu > li:first-child > a .ananta-cat-fallback {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.ananta-category-menu > li:first-child > a::after {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.ananta-category-menu > li > a:hover::after {
+    color: #0a906d;
+    opacity: 1;
+}
+
+.ananta-submenu {
+    list-style: none;
+    padding: 6px;
+    margin: 0;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    width: 228px;
+    background: #ffffff;
+    border: 1px solid #d9ece5;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(12, 45, 36, 0.14);
+    display: none;
+    z-index: 320;
+}
+
+.ananta-category-menu > li:hover > .ananta-submenu,
+.ananta-category-menu > li.is-open > .ananta-submenu {
+    display: block;
+}
+
+.ananta-submenu li {
+    margin: 0;
+}
+
+.ananta-submenu a {
+    display: block;
+    padding: 6px 9px;
+    border-radius: 6px;
+    color: #2f5466;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.25;
+    min-height: 32px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.2s ease;
+}
+
+.ananta-submenu a:hover {
+    background: #edf8f3;
+    color: #0a7459;
+    padding-left: 12px;
+}
+
+.ananta-main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
+.ananta-main-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--header-ink);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 999px;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ananta-main-nav a::after {
+    content: none;
+}
+
+.ananta-main-nav a:hover {
+    color: var(--header-primary-dark);
+    background: rgba(14, 154, 118, 0.14);
+}
+
+.ananta-main-nav a.is-active {
+    color: #ffffff;
+    background: var(--header-primary);
+    box-shadow: 0 10px 22px rgba(14, 154, 118, 0.33);
+}
+
+.ananta-main-nav a.is-active::before {
+    content: none;
+}
+
+.ananta-main-nav a.is-active::after {
+    content: none;
+}
+
+.ananta-phone {
+    color: #102b3d;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ananta-phone i {
+    color: var(--header-primary);
+    margin-right: 10px;
+}
+
+.ananta-mobile-nav {
+    border-top: 1px solid var(--header-border);
+    border-bottom: 1px solid var(--header-border);
+    background: #ffffff;
+}
+
+.ananta-mobile-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 12px 0;
+}
+
+.ananta-mobile-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--header-ink);
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 8px 12px;
+    border-radius: 999px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.ananta-mobile-links a.is-active {
+    color: #ffffff;
+    background: var(--header-primary);
+}
+
+.ananta-mobile-links a.is-active::before {
+    content: none;
+}
+
+.ananta-mobile-lang-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 6px;
+    padding-right: 8px;
+    border-right: 1px solid #d9ece5;
+}
+
+.ananta-mobile-lang-wrap label {
+    margin: 0;
+    font-size: 12px;
+    color: #526f7f;
+    font-weight: 700;
+}
+
+.ananta-mobile-language-select {
+    border: 1px solid #d0e6de;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #173a4b;
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 34px;
+    padding: 0 12px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.ananta-auth-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+}
+
+.ananta-auth-overlay.is-open {
+    display: block;
+}
+
+.ananta-auth-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+}
+
+.ananta-auth-modal-wrap {
+    position: relative;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.ananta-auth-modal {
+    width: min(420px, 94vw);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    box-shadow: 0 26px 46px rgba(8, 29, 44, 0.22);
+    padding: 22px;
+    position: relative;
+    display: none;
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.ananta-auth-modal.is-active {
+    display: block;
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.ananta-auth-close {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    color: #113248;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.ananta-auth-modal h3 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    color: #113248;
+    line-height: 1.15;
+}
+
+.ananta-auth-subtitle {
+    margin: 0 0 14px;
+    color: #476172;
+    font-size: 14px;
+}
+
+.ananta-auth-form {
+    display: grid;
+    gap: 4px;
+}
+
+.ananta-auth-form label {
+    margin-top: 8px;
+    color: #1f4256;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+}
+
+.ananta-auth-form input {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #b5ccda;
+    background: rgba(255, 255, 255, 0.75);
+    color: #1a3c50;
+    min-height: 46px;
+    padding: 0 13px;
+    font-size: 14px;
+}
+
+.ananta-auth-form input:focus {
+    outline: none;
+    border-color: #0da174;
+    box-shadow: 0 0 0 3px rgba(13, 161, 116, 0.16);
+}
+
+.ananta-auth-form input.is-invalid {
+    border-color: #d95050;
+    box-shadow: 0 0 0 3px rgba(217, 80, 80, 0.12);
+}
+
+.ananta-field-error {
+    min-height: 16px;
+    font-size: 12px;
+    color: #c62828;
+    margin: 2px 2px 0;
+}
+
+.ananta-auth-btn {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 0;
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ananta-auth-btn-primary {
+    background: #0ea172;
+    color: #fff;
+}
+
+.ananta-auth-btn-primary:hover {
+    background: #0b885f;
+}
+
+.ananta-auth-btn[disabled] {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.ananta-auth-foot {
+    margin: 12px 0 0;
+    color: #436073;
+    font-size: 13px;
+}
+
+.ananta-auth-prompt {
+    text-align: center;
+}
+
+.ananta-auth-actions {
+    display: grid;
+    gap: 10px;
+    margin: 8px 0 10px;
+}
+
+.ananta-link-btn {
+    border: 0;
+    background: transparent;
+    color: #0b8f67;
+    font-weight: 700;
+    padding: 0;
+    cursor: pointer;
+}
+
+.ananta-auth-alert {
+    text-align: center;
+}
+
+.ananta-auth-alert-success .ananta-alert-title {
+    color: #0a7f60;
+}
+
+.ananta-auth-alert-error .ananta-alert-title {
+    color: #b3262d;
+}
+
+.ananta-alert-title {
+    margin: 2px 0 6px;
+    font-size: 23px;
+    color: #12354a;
+}
+
+.ananta-alert-message {
+    margin: 0 0 14px;
+    color: #4b6576;
+}
+
+.ananta-alert-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ananta-alert-actions .ananta-auth-btn {
+    margin-top: 0;
+    width: auto;
+    min-width: 132px;
+    padding: 0 16px;
+}
+
+.ananta-auth-btn-secondary {
+    background: #062b3d;
+    color: #fff;
+}
+
+.ananta-auth-btn-secondary:hover {
+    background: #041f2d;
+}
+
+body.ananta-modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 575px) {
+    .ananta-auth-modal {
+        padding: 18px;
+    }
+
+    .ananta-auth-modal h3 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 1399px) {
+    .ananta-brand-logo {
+        height: 72px;
+    }
+
+    .ananta-search {
+        height: 54px;
+    }
+
+    .ananta-search input {
+        font-size: 15px;
+    }
+
+    .ananta-category-dropdown > button {
+        font-size: 17px;
+        height: 62px;
+    }
+
+    .ananta-main-nav a,
+    .ananta-phone {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 991px) {
+    .ananta-middle {
+        padding: 12px 0;
+    }
+
+    .ananta-brand-logo {
+        height: 58px;
+    }
+
+    .ananta-search {
+        height: 54px;
+        padding: 0 62px 0 16px;
+    }
+
+    .ananta-search input {
+        font-size: 14px;
+    }
+
+    .ananta-search button {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .ananta-cart-pill {
+        width: 60px;
+        height: 46px;
+        font-size: 22px;
+    }
+
+    .ananta-count {
+        width: 22px;
+        height: 22px;
+        top: 3px;
+        right: 4px;
+        font-size: 12px;
+    }
+
+    .ananta-mobile-links {
+        gap: 12px;
+    }
+}

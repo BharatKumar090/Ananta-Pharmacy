@@ -1,0 +1,209 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Product Status Report | Ananta Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/admin-reports.css' %}">
+</head>
+<body class="reports-page">
+<section class="reports-shell">
+    <div class="container">
+        <div class="rp-hero">
+            <h2>Product Status Report</h2>
+            <p class="rp-sub">Monitor manufacture and expiry ranges to keep inventory healthy and compliant.</p>
+            <div class="rp-actions">
+                <a href="{% url 'admin_reports_dashboard' %}" class="rp-btn">Dashboard</a>
+                <a href="/admin/" class="rp-btn-outline">Admin Home</a>
+            </div>
+        </div>
+
+        <div class="rp-summary">
+            <div class="rp-summary-left">
+                <span class="rp-badge">Total Records: {{ record_counts.total }}</span>
+                <span class="rp-badge secondary">Filtered Records: {{ record_counts.filtered }}</span>
+            </div>
+            <div class="rp-meta">Last generated: {% now "d M Y, h:i A" %}</div>
+        </div>
+
+        <div class="rp-nav rp-nav-spaced">
+            <a href="{% url 'admin_sales_report' %}">Sales</a>
+            <a href="{% url 'admin_orders_report' %}">Orders</a>
+            <a href="{% url 'admin_stock_report' %}">Stock</a>
+            <a href="{% url 'admin_users_report' %}">Users</a>
+            <a href="{% url 'admin_products_report' %}">Products</a>
+            <a href="{% url 'admin_product_expiry_report' %}" class="is-active">Product Status</a>
+            <a href="{% url 'admin_expired_products_report' %}">Expired</a>
+        </div>
+
+        <div class="rp-filter">
+            <form method="get" id="expiryReportForm">
+                <div class="rp-filter-grid">
+                    <div>
+                        <label>Manufactured From</label>
+                        <input type="date" name="mfg_start" class="form-control" value="{{ filters.mfg_start }}">
+                    </div>
+                    <div>
+                        <label>Manufactured To</label>
+                        <input type="date" name="mfg_end" class="form-control" value="{{ filters.mfg_end }}">
+                    </div>
+                    <div>
+                        <label>Expiry From</label>
+                        <input type="date" name="exp_start" class="form-control" value="{{ filters.exp_start }}">
+                    </div>
+                    <div>
+                        <label>Expiry To</label>
+                        <input type="date" name="exp_end" class="form-control" value="{{ filters.exp_end }}">
+                    </div>
+                </div>
+                <div class="rp-chip-row">
+                    <button type="button" class="rp-chip" data-quick-range="7">Last 7 days</button>
+                    <button type="button" class="rp-chip" data-quick-range="30">Last 30 days</button>
+                    <button type="button" class="rp-chip" data-quick-range="90">Last 90 days</button>
+                    <button type="submit" class="rp-chip rp-chip-primary">Apply Filters</button>
+                    <a href="{% url 'admin_report_export' 'product-expiry' %}?format=csv{% if query_string %}&{{ query_string }}{% endif %}" class="rp-chip rp-chip-link">Download CSV</a>
+                    <a href="{% url 'admin_report_export' 'product-expiry' %}{% if query_string %}?{{ query_string }}{% endif %}" class="rp-chip rp-chip-excel rp-chip-link">Download Excel</a>
+                    <a href="{% url 'admin_product_expiry_report' %}" class="rp-chip rp-chip-link">Reset</a>
+                </div>
+            </form>
+        </div>
+
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>Product Status Charts</h4>
+            </div>
+            <div class="rp-charts-2">
+                <div class="rp-chart-card"><canvas id="productStatusChart"></canvas></div>
+                <div class="rp-chart-card"><canvas id="expiryBucketChart"></canvas></div>
+            </div>
+        </section>
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>Products by Manufacture & Expiry Range</h4>
+            </div>
+            <div class="rp-table-wrap">
+                <table class="rp-table">
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Manufacture Date</th>
+                            <th>Expiry Date</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                        <tr>
+                            <td>{{ row.product.pro_name }}</td>
+                            <td>{{ row.category|default:'-' }}</td>
+                            <td>{{ row.product.stock_quantity }}</td>
+                            <td>{{ row.product.manufacture_date|default:'-' }}</td>
+                            <td>{{ row.product.expiry_date|default:'-' }}</td>
+                            <td>&#8377;{{ row.product.pro_price|floatformat:2 }}</td>
+                            <td>
+                                {% with s=row.status|default:''|lower %}
+                                    {% if s == 'safe' or s == 'active' %}
+                                        <span class="rp-pill success">{{ row.status }}</span>
+                                    {% elif s == 'expiring soon' or s == 'expiring' %}
+                                        <span class="rp-pill warn">{{ row.status }}</span>
+                                    {% elif s == 'expired' %}
+                                        <span class="rp-pill danger">{{ row.status }}</span>
+                                    {% else %}
+                                        <span class="rp-pill neutral">{{ row.status|default:'-' }}</span>
+                                    {% endif %}
+                                {% endwith %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="7" class="text-center">No products found for the selected ranges.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartData = {{ charts_json|safe }};
+
+    function baseOptions() {
+        return {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { boxWidth: 14 } }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(16,42,67,0.08)' } },
+                x: { grid: { display: false } }
+            }
+        };
+    }
+
+    function chartBar(id, labels, values, label) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new Chart(el, {
+            type: 'bar',
+            data: { labels, datasets: [{ label, data: values, backgroundColor: '#1f6fb2', borderRadius: 8 }] },
+            options: baseOptions()
+        });
+    }
+
+    function chartPie(id, labels, values) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new Chart(el, {
+            type: 'pie',
+            data: {
+                labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: ['#0f9d8a','#d7263d','#1f6fb2','#f1a208','#6c5ce7']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { boxWidth: 14 } }
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (chartData.product_status) {
+            chartPie('productStatusChart', chartData.product_status.labels, chartData.product_status.values);
+        }
+        if (chartData.expiry_buckets) {
+            chartBar('expiryBucketChart', chartData.expiry_buckets.labels, chartData.expiry_buckets.values, 'Expiry Buckets');
+        }
+    });
+
+    document.querySelectorAll('[data-quick-range]').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const days = parseInt(this.dataset.quickRange);
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() - days);
+            const startValue = startDate.toISOString().split('T')[0];
+            const endValue = new Date().toISOString().split('T')[0];
+            const startInput = document.querySelector('[name="exp_start"]');
+            const endInput = document.querySelector('[name="exp_end"]');
+            if (startInput) startInput.value = startValue;
+            if (endInput) endInput.value = endValue;
+            document.getElementById('expiryReportForm').submit();
+        });
+    });
+</script>
+</body>
+</html>
+

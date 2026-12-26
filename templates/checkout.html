@@ -1,0 +1,587 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Checkout | Ananta Pharmacy</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="Checkout at Ananta Pharmacy">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/form-advanced.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .checkout-page {
+            background: radial-gradient(circle at top left, rgba(46, 204, 152, 0.08), transparent 55%),
+                        radial-gradient(circle at top right, rgba(46, 143, 204, 0.10), transparent 60%),
+                        #f8fbfb;
+        }
+        .checkout-modern {
+            font-family: "DM Sans", "Outfit", sans-serif;
+            color: #0f172a;
+        }
+        .checkout-card {
+            background: #ffffff;
+            border: 1px solid #cfe7df;
+            border-radius: 16px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        }
+        .checkout-card + .checkout-card { margin-top: 20px; }
+        .checkout-card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e2f0eb;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checkout-card-body { padding: 16px 20px; }
+        .checkout-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: #e7f7f0;
+            color: #0f5132;
+        }
+        .checkout-section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 4px !important;
+            margin-top: 12px !important;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .checkout-section-title:first-child { margin-top: 0 !important; }
+        .checkout-modern .input-item input,
+        .checkout-modern .input-item select,
+        .checkout-modern .input-item textarea {
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            height: 42px;
+        }
+        .checkout-modern .input-item textarea {
+            height: auto;
+            min-height: 80px;
+        }
+        .checkout-modern .input-item input:focus,
+        .checkout-modern .input-item select:focus,
+        .checkout-modern .input-item textarea:focus {
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+        }
+        .checkout-modern .input-item { 
+            margin-bottom: 0 !important; 
+            padding-bottom: 8px !important;
+        }
+        .checkout-modern .row {
+            margin-bottom: 0 !important;
+        }
+        .checkout-modern .checkout-action-bar .btn {
+            border-radius: 10px;
+        }
+        .checkout-total-table td {
+            padding: 10px 0;
+        }
+        .checkout-total-table tr + tr td {
+            border-top: 1px dashed #e5ecec;
+        }
+        .checkout-payment-option {
+            border: 1px solid #d6ebe2;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkout-note {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        .checkout-coupon {
+            background: #f5f9ff;
+            border: 1px solid #d8e6ff;
+            color: #1d4ed8;
+        }
+        .checkout-login {
+            background: #f2fbf6;
+            border: 1px solid #cfe9db;
+            color: #0f5132;
+        }
+        .checkout-modern .theme-btn-1 {
+            background: linear-gradient(120deg, #1aa260, #1c7d57);
+            border-color: transparent;
+        }
+        .checkout-modern .theme-btn-2 {
+            border-radius: 10px;
+        }
+
+        /* match contact-style CTA + footer transition */
+        .checkout-page .ltn__checkout-area {
+            margin-bottom: 56px !important;
+        }
+        .checkout-page .ltn__call-to-action-area.call-to-action-6 {
+            margin-top: 0;
+            margin-bottom: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .checkout-page .call-to-action-inner-6 {
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        .checkout-page .ltn__footer-area,
+        .checkout-page .ananta-footer-top {
+            border-top: 0 !important;
+        }
+    </style>
+</head>
+<body class="checkout-page">
+    {% include 'header.html' %}
+
+    <div class="ltn__utilize-overlay"></div>
+
+    <!-- BREADCRUMB AREA START -->
+    <div class="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image" data-bs-bg="{% static 'img/bg/14.jpg' %}" style="margin-bottom: 40px !important;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="ltn__breadcrumb-inner">
+                        <h1 class="page-title">Checkout</h1>
+                        <div class="ltn__breadcrumb-list">
+                            <ul>
+                                <li><a href="{% url 'home' %}"><span class="ltn__secondary-color"><i class="fas fa-home"></i></span> Home</a></li>
+                                <li>Checkout</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- BREADCRUMB AREA END -->
+
+    <!-- CHECKOUT AREA START -->
+    <div class="ltn__checkout-area mb-105 checkout-modern">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="ltn__checkout-inner">
+                        {% if messages %}
+                            <div class="message-stack">
+                                {% for message in messages %}
+                                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if not is_logged_in %}
+                        <div class="checkout-card checkout-login mb-20">
+                            <div class="checkout-card-body">
+                                <h5 class="mb-0" style="background:none; padding:0;">
+                                    Returning customer?
+                                    <a class="ltn__secondary-color" href="{% url 'login' %}?next={{ request.path }}">Click here to login</a>
+                                </h5>
+                            </div>
+                        </div>
+                        {% endif %}
+                        <div class="checkout-card checkout-coupon mb-20">
+                            <div class="checkout-card-body">
+                                <h5 class="mb-0" style="background:none; padding:0;">
+                                    Have a any special Offer code?
+                                    <a class="ltn__secondary-color" href="#ltn__coupon-code" data-bs-toggle="collapse">Click here to enter your code</a>
+                                </h5>
+                            </div>
+                            <div id="ltn__coupon-code" class="collapse" style="padding: 10px 20px 20px;">
+                                <div class="ltn__coupon-code-form">
+                                    <p>If you have a coupon code, please apply it below.</p>
+                                    <form method="get" action="{% url 'checkout' %}">
+                                        <input type="text" name="coupon-code" placeholder="Offer code" value="{{ applied_offer_code }}">
+                                        <button class="btn theme-btn-2 btn-effect-2 text-uppercase" type="submit">Apply Offer</button>
+                                    </form>
+                                    {% if applied_offer_code %}
+                                    <form method="post" action="{% url 'remove_offer_code' %}" style="margin-top:10px;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="next" value="{% url 'checkout' %}">
+                                        <button class="btn theme-btn-2 btn-effect-2 text-uppercase" type="submit">Remove Offer</button>
+                                    </form>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="ltn__checkout-single-content mt-10 checkout-card">
+                        <div class="checkout-card-header">
+                            <span>Billing Details</span>
+                            <span class="checkout-pill"><i class="fas fa-shield-alt"></i> Secure</span>
+                        </div>
+                        <div class="checkout-card-body">
+                            <form id="checkout-form" method="post" action="{% url 'checkout' %}" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <input type="hidden" name="checkout_mode" value="{{ checkout_mode|default:'cart' }}">
+                                {% if saved_addresses %}
+                                <div class="checkout-section-title">Saved Addresses</div>
+                                <div class="input-item">
+                                    <select name="address_id">
+                                        <option value="">Use manual address entry</option>
+                                        {% for addr in saved_addresses %}
+                                        <option value="{{ addr.id }}" {% if form_data.address_id|default:'' == addr.id|stringformat:"s" %}selected{% elif not form_data.address_id and addr.is_default %}selected{% endif %}>
+                                            {{ addr.label }} - {{ addr.one_line|truncatechars:70 }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <p class="small text-muted">
+                                    Manage your address book from <a href="{% url 'account_address' %}">My Addresses</a>.
+                                </p>
+                                {% endif %}
+                                <div class="checkout-section-title">Personal Information</div>
+                                <div class="row g-2" style="margin-bottom: 0;">
+                                    <div class="col-md-6">
+                                        <div class="input-item input-item-name ltn__custom-icon">
+                                            <input type="text" name="first_name" placeholder="First name" value="{{ form_data.first_name|default:prefill.first_name|default:'' }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="input-item input-item-name ltn__custom-icon">
+                                            <input type="text" name="last_name" placeholder="Last name" value="{{ form_data.last_name|default:prefill.last_name|default:'' }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="input-item input-item-email ltn__custom-icon">
+                                            <input type="email" name="email" placeholder="Email address" value="{{ form_data.email|default:prefill.email|default:checkout_user.email|default:'' }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="input-item input-item-phone ltn__custom-icon">
+                                            <input type="text" name="phone" placeholder="Phone number" value="{{ form_data.phone|default:prefill.phone|default:checkout_user.contact_no|default:'' }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-2" style="margin-bottom: 0;">
+                                    <div class="col-lg-12 col-md-12">
+                                        <div class="checkout-section-title">Address</div>
+                                        <div class="row g-2" style="margin-bottom: 0;">
+                                            <div class="col-md-6">
+                                                <div class="input-item">
+                                                    <input type="text" name="address1" placeholder="House number and street name" value="{{ form_data.address1|default:prefill.address1|default:checkout_user.address|default:'' }}">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="input-item">
+                                                    <input type="text" name="address2" placeholder="Apartment, suite, unit etc. (optional)" value="{{ form_data.address2|default:prefill.address2|default:'' }}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="row g-2" style="margin-bottom: 0;">
+                                            <div class="col-md-4">
+                                                <div class="checkout-section-title">Town / City</div>
+                                                <div class="input-item">
+                                                    <input type="text" name="city" placeholder="City" value="{{ form_data.city|default:prefill.city|default:'' }}">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="checkout-section-title">State</div>
+                                                <div class="input-item">
+                                                    <input type="text" name="state" placeholder="State" value="{{ form_data.state|default:prefill.state|default:'' }}">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="checkout-section-title">Pincode</div>
+                                                <div class="input-item">
+                                                    <input type="text" name="zip" placeholder="Pincode" value="{{ form_data.zip|default:prefill.zip|default:'' }}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="checkout-section-title">Order Notes (optional)</div>
+                                <div class="input-item input-item-textarea ltn__custom-icon">
+                                    <textarea name="order_notes" placeholder="Notes about your order, e.g. special notes for delivery.">{{ form_data.order_notes|default:'' }}</textarea>
+                                </div>
+
+                                <div class="checkout-section-title" style="margin-top: 5px;">Prescription (for Rx medicines)</div>
+                                {% if has_rx_items %}
+                                <div class="alert alert-info mb-10" style="border-radius:10px; padding: 10px 14px; font-size: 0.85rem;">
+                                    One or more products in your cart require prescription verification. Order status will remain <strong>Waiting for Prescription</strong> until verified.
+                                </div>
+                                {% endif %}
+                                <div class="row g-1">
+                                    <div class="col-md-6">
+                                        <div class="input-item">
+                                            <select name="prescription_option">
+                                                {% with pres_opt=form_data.prescription_option|default:'no' %}
+                                                <option value="no" {% if pres_opt == 'no' %}selected{% endif %}>No prescription to upload</option>
+                                                <option value="yes" {% if pres_opt == 'yes' %}selected{% endif %}>Yes, I want to upload prescription</option>
+                                                {% endwith %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="input-item">
+                                            <input type="text" name="doctor_name" placeholder="Doctor name (optional)" value="{{ form_data.doctor_name|default:'' }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="input-item">
+                                            <input type="file" name="prescription_file" accept=".jpg,.jpeg,.png,.pdf">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ltn__checkout-payment-method mt-40">
+                                    <div class="checkout-section-title">Payment Method</div>
+                                    {% with pay_method=form_data.payment_method|default:'COD' %}
+                                    <label class="checkout-payment-option">
+                                        <input type="radio" name="payment_method" value="Online" {% if pay_method|lower != 'cod' %}checked{% endif %}>
+                                        Online Payment
+                                    </label>
+                                    <label class="checkout-payment-option">
+                                        <input type="radio" name="payment_method" value="COD" {% if pay_method|lower == 'cod' %}checked{% endif %}>
+                                        Cash on delivery
+                                    </label>
+                                    {% endwith %}
+                                    <div class="checkout-note mt-15 mb-20">
+                                        <i class="fas fa-info-circle" style="margin-right: 5px; opacity: 0.7;"></i>
+                                        Your personal data will be used to process your order and support your experience.
+                                    </div>
+                                    {% if is_logged_in %}
+                                        <div class="checkout-action-bar">
+                                            <button class="btn theme-btn-1 btn-effect-1 text-uppercase" type="submit" {% if not cart_items %}disabled{% endif %}>Place order</button>
+                                        </div>
+                                    {% else %}
+                                        <div class="checkout-login-note">
+                                            <p class="text-muted mb-10">Please log in to place your order.</p>
+                                        </div>
+                                        <div class="checkout-action-bar">
+                                            <a class="btn theme-btn-1 btn-effect-1 text-uppercase" href="{% url 'login' %}?next={{ request.path }}">Login to place order</a>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="shoping-cart-total mt-10 checkout-card">
+                        <div class="checkout-card-header">
+                            <span>Cart Totals</span>
+                            <span class="checkout-pill"><i class="fas fa-receipt"></i> Summary</span>
+                        </div>
+                        <div class="checkout-card-body">
+                        {% if cart_items %}
+                        <table class="table checkout-total-table">
+                            <tbody>
+                                {% for item in cart_items %}
+                                <tr>
+                                    <td>{{ item.product.pro_name }} <strong>x {{ item.quantity }}</strong></td>
+                                    <td>&#8377;{{ item.line_total|floatformat:2 }}</td>
+                                </tr>
+                                {% endfor %}
+                                <tr>
+                                    <td>Shipping and Handling</td>
+                                    <td>&#8377;{{ cart_shipping|floatformat:2 }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Offer Discount{% if applied_offer_code %} ({{ applied_offer_code }}){% endif %}</td>
+                                    <td>{% if cart_discount and cart_discount > 0 %}-{% endif %}&#8377;{{ cart_discount|default:0|floatformat:2 }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Taxable Amount (incl. shipping)</td>
+                                    <td>&#8377;{{ cart_taxable_amount|default:cart_subtotal|floatformat:2 }}</td>
+                                </tr>
+                                <tr>
+                                    <td>CGST (2.5%)</td>
+                                    <td>&#8377;{{ cart_cgst|default:0|floatformat:2 }}</td>
+                                </tr>
+                                <tr>
+                                    <td>SGST (2.5%)</td>
+                                    <td>&#8377;{{ cart_sgst|default:0|floatformat:2 }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Total GST (5%)</td>
+                                    <td>&#8377;{{ cart_tax|default:0|floatformat:2 }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Order Total</strong></td>
+                                    <td><strong>&#8377;{{ cart_total|floatformat:2 }}</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        {% else %}
+                        <div class="text-center" style="padding:24px 0;">
+                            <p>Your cart is empty.</p>
+                            <a href="{% url 'product' %}" class="theme-btn-1 btn btn-effect-1">Start Shopping</a>
+                        </div>
+                        {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CHECKOUT AREA END -->
+
+    <!-- CALL TO ACTION START (call-to-action-6) -->
+    <div class="ltn__call-to-action-area call-to-action-6 before-bg-bottom" data-bs-bg="{% static 'img/1.jpg--' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="call-to-action-inner call-to-action-inner-6 ltn__secondary-bg position-relative text-center---">
+                        <div class="coll-to-info text-color-white">
+                            <h1>Buy medical disposable face mask <br> to protect your loved ones</h1>
+                        </div>
+                        <div class="btn-wrapper">
+                            <a class="btn btn-effect-3 btn-white" href="{% url 'product' %}">Explore Products <i class="icon-next"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CALL TO ACTION END -->
+
+    {% include 'footer.html' %}
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        (function () {
+            const form = document.getElementById('checkout-form');
+            if (!form) {
+                return;
+            }
+
+            const csrfTokenInput = form.querySelector('input[name=csrfmiddlewaretoken]');
+            const submitButton = form.querySelector('button[type="submit"]');
+
+            function showAlert(message) {
+                alert(message);
+            }
+
+            function isOnlineSelected() {
+                const selected = form.querySelector('input[name="payment_method"]:checked');
+                return selected && selected.value.toLowerCase() !== 'cod';
+            }
+
+            function handleRazorpay(orderData) {
+                const options = {
+                    key: orderData.key_id,
+                    amount: orderData.amount,
+                    currency: orderData.currency || 'INR',
+                    name: 'Ananta Pharmacy',
+                    description: 'Online payment',
+                    image: "{% static 'img/ananta-mark.svg' %}",
+                    order_id: orderData.razorpay_order_id,
+                    theme: {
+                        color: '#0f9d66'
+                    },
+                    retry: {
+                        enabled: true,
+                        max_count: 2
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            if (submitButton) {
+                                submitButton.disabled = false;
+                            }
+                        }
+                    },
+                    prefill: {
+                        name: orderData.customer && orderData.customer.name ? orderData.customer.name : '',
+                        email: orderData.customer && orderData.customer.email ? orderData.customer.email : '',
+                        contact: orderData.customer && orderData.customer.contact ? orderData.customer.contact : ''
+                    },
+                    handler: function (response) {
+                        const verifyData = new FormData();
+                        verifyData.append('razorpay_payment_id', response.razorpay_payment_id);
+                        verifyData.append('razorpay_order_id', response.razorpay_order_id);
+                        verifyData.append('razorpay_signature', response.razorpay_signature);
+
+                        fetch("{% url 'verify_razorpay_payment' %}", {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRFToken': csrfTokenInput ? csrfTokenInput.value : '',
+                                'X-Requested-With': 'XMLHttpRequest'
+                            },
+                            body: verifyData
+                        }).then(function (verifyResponse) {
+                            return verifyResponse.json();
+                        }).then(function (verifyResult) {
+                            if (verifyResult.ok && verifyResult.redirect_url) {
+                                window.location.href = verifyResult.redirect_url;
+                            } else {
+                                showAlert(verifyResult.message || 'Payment verification failed.');
+                            }
+                        }).catch(function () {
+                            showAlert('Payment verification failed.');
+                        });
+                    }
+                };
+
+                const razorpay = new Razorpay(options);
+                razorpay.on('payment.failed', function () {
+                    showAlert('Payment failed. Please try again.');
+                });
+                razorpay.open();
+            }
+
+            form.addEventListener('submit', function (event) {
+                if (!isOnlineSelected()) {
+                    return;
+                }
+
+                event.preventDefault();
+                if (submitButton) {
+                    submitButton.disabled = true;
+                }
+
+                const formData = new FormData(form);
+                fetch("{% url 'create_razorpay_order' %}", {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrfTokenInput ? csrfTokenInput.value : '',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: formData
+                }).then(function (response) {
+                    return response.json();
+                }).then(function (result) {
+                    if (submitButton) {
+                        submitButton.disabled = false;
+                    }
+                    if (result.ok) {
+                        handleRazorpay(result);
+                    } else {
+                        showAlert(result.message || 'Unable to start payment.');
+                    }
+                }).catch(function () {
+                    if (submitButton) {
+                        submitButton.disabled = false;
+                    }
+                    showAlert('Unable to start payment.');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>My Account | Ananta Pharmacy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/account.css' %}">
+</head>
+<body class="account-page">
+    {% include 'header.html' %}
+    <div class="ltn__utilize-overlay"></div>
+
+    <div class="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image" data-bs-bg="{% static 'img/bg/14.jpg' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="ltn__breadcrumb-inner">
+                        <h1 class="page-title">My Account</h1>
+                        <div class="ltn__breadcrumb-list">
+                            <ul>
+                                <li><a href="{% url 'home' %}"><span class="ltn__secondary-color"><i class="fas fa-home"></i></span> Home</a></li>
+                                <li>Account</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="account-shell mb-120">
+        <div class="container">
+            <div class="account-hero">
+                <div class="account-hero-main">
+                    <div class="account-avatar"><i class="fas fa-user"></i></div>
+                    <div>
+                        <h2>{{ account_user.u_name }}</h2>
+                        <p>{{ account_user.email }}</p>
+                        <span class="member-chip">Member Dashboard</span>
+                    </div>
+                </div>
+                <div class="account-hero-actions">
+                    <a href="{% url 'product' %}" class="btn-soft"><i class="fas fa-capsules"></i> Shop Medicines</a>
+                    <a href="{% url 'my_orders' %}" class="btn-soft"><i class="fas fa-box-open"></i> My Orders</a>
+                    <a href="{% url 'logout' %}" class="btn-dark"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+
+            {% if messages %}
+            <div class="account-messages">
+                {% for message in messages %}
+                    <div class="notice {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="account-metrics">
+                <article class="metric-card">
+                    <span>Total Orders</span>
+                    <strong>{{ total_orders|default:0 }}</strong>
+                </article>
+                <article class="metric-card">
+                    <span>Pending Orders</span>
+                    <strong>{{ pending_orders|default:0 }}</strong>
+                </article>
+                <article class="metric-card">
+                    <span>Prescriptions</span>
+                    <strong>{{ total_prescriptions|default:0 }}</strong>
+                </article>
+                <article class="metric-card">
+                    <span>Pending Review</span>
+                    <strong>{{ pending_prescriptions|default:0 }}</strong>
+                </article>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="panel-card">
+                        <div class="panel-head">
+                            <h4>Profile Settings</h4>
+                            <p>Update your contact and delivery information for smoother checkout.</p>
+                        </div>
+
+                        <form method="post" class="profile-form">
+                            {% csrf_token %}
+                            <div class="field-grid two-col">
+                                <div class="field-wrap">
+                                    <label for="u_name">Full Name</label>
+                                    <input type="text" id="u_name" name="u_name" value="{{ account_user.u_name }}" required>
+                                </div>
+                                <div class="field-wrap">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" value="{{ account_user.email }}" disabled>
+                                </div>
+                            </div>
+
+                            <div class="field-grid two-col">
+                                <div class="field-wrap">
+                                    <label for="contact_no">Contact Number</label>
+                                    <input type="tel" id="contact_no" name="contact_no" value="{{ account_user.contact_no|default:'' }}" inputmode="numeric" maxlength="15" placeholder="Enter phone number">
+                                </div>
+                                <div class="field-wrap">
+                                    <label for="address">Delivery Address</label>
+                                    <input type="text" id="address" name="address" value="{{ account_user.address|default:'' }}" placeholder="Street, city, state">
+                                </div>
+                            </div>
+
+                            <div class="profile-actions">
+                                <button type="submit" class="btn-save"><i class="fas fa-save"></i> Save Changes</button>
+                                <a href="{% url 'reset_password' %}" class="btn-link-soft"><i class="fas fa-key"></i> Change Password</a>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel-card mt-24">
+                        <div class="panel-head">
+                            <h4>Recent Orders</h4>
+                            <p>Your latest purchase activity.</p>
+                        </div>
+                        <div class="history-list">
+                            {% for order in recent_orders %}
+                            <div class="history-row">
+                                <div>
+                                    {% if order.order_uid %}
+                                        <strong><a href="{% url 'order_detail' order.order_uid %}">{{ order.order_uid }}</a></strong>
+                                    {% else %}
+                                        <strong>Order #{{ order.id }}</strong>
+                                    {% endif %}
+                                    <small>{{ order.order_date|date:'d M Y, h:i A' }}</small>
+                                </div>
+                                <div class="history-right">
+                                    <span>&#8377;{{ order.amount|floatformat:2 }}</span>
+                                    <em>{{ order.status_id.status_name }}</em>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <p class="empty-state">No recent orders found.</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="panel-card side-card">
+                        <div class="panel-head">
+                            <h4>Prescription Activity</h4>
+                            <p>Track uploaded prescriptions and review status.</p>
+                        </div>
+                        <div class="history-list compact">
+                            {% for rx in recent_prescriptions %}
+                            <div class="history-row">
+                                <div>
+                                    <strong>PR-{{ rx.id }}</strong>
+                                    <small>{{ rx.created_at|date:'d M Y' }}</small>
+                                </div>
+                                <div class="history-right">
+                                    <em>{{ rx.get_status_display }}</em>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <p class="empty-state">No prescriptions uploaded yet.</p>
+                            {% endfor %}
+                        </div>
+                        <a href="{% url 'prescription' %}" class="btn-upload"><i class="fas fa-upload"></i> Upload Prescription</a>
+                    </div>
+
+                    <div class="panel-card side-card mt-24">
+                        <div class="panel-head">
+                            <h4>Quick Support</h4>
+                            <p>Need help with order, payment, or medicine details?</p>
+                        </div>
+                        <div class="quick-links">
+                            <a href="{% url 'contact' %}"><i class="fas fa-headset"></i> Contact Support</a>
+                            <a href="{% url 'faq' %}"><i class="fas fa-question-circle"></i> FAQs</a>
+                            <a href="{% url 'wishlist' %}"><i class="fas fa-heart"></i> Wishlist</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+</body>
+</html>
+
+
+
+

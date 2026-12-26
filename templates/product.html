@@ -1,0 +1,335 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<!-- Mirrored from tunatheme.com/tf/html/vicodin-preview/vicodin/contact.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 24 Jan 2026 14:31:02 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Medicine Catalog | Ananta Pharmacy</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="Ananta Pharmacy - Your trusted medical and pharmaceutical store">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/product.css' %}">
+</head>
+<body class="product-page">
+    {% include 'header.html' %}
+       <div class="ltn__utilize-overlay"></div>
+
+    <!-- BREADCRUMB AREA START -->
+    <div class="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image "  data-bs-bg="{% static 'img/bg/14.jpg' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="ltn__breadcrumb-inner">
+                        <h1 class="page-title">Medicine Catalog</h1>
+                        <div class="ltn__breadcrumb-list">
+                            <ul>
+                                <li><a href="{% url 'home' %}"><span class="ltn__secondary-color"><i class="fas fa-home"></i></span> Home</a></li>
+                                <li>Product</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- BREADCRUMB AREA END -->
+    
+    <section class="catalog-shell mb-120">
+        <div class="container">
+            <div class="catalog-top-note">
+                <div>
+                    <h2>Trusted Online Pharmacy</h2>
+                    <p>Order medicines, wellness essentials, and healthcare products with quality assurance.</p>
+                </div>
+                <div class="catalog-tags">
+                    <span>Licensed Pharmacy</span>
+                    <span>Genuine Products</span>
+                    <span>Fast Delivery</span>
+                </div>
+            </div>
+
+            <div class="catalog-content-layout">
+                <aside class="catalog-sidebar">
+                    <div class="catalog-filter-panel">
+                        <div class="catalog-section-head catalog-section-head-compact">
+                            <div>
+                                <span class="catalog-overline">Smart Filters</span>
+                                <h3>Refine Products</h3>
+                            </div>
+                            <p>Left-side smart filter for category, stock, prescription, offer, and sorting.</p>
+                        </div>
+
+                        <form method="get" action="{% url 'product' %}" class="catalog-filter-grid catalog-filter-form" id="catalogSmartFilterForm">
+                            <div class="catalog-field catalog-field-wide">
+                                <label for="id_q">Search</label>
+                                <input id="id_q" type="text" name="q" value="{{ search_query|default:'' }}" placeholder="Medicine, brand, SKU...">
+                            </div>
+
+                            <div class="catalog-field">
+                                <label for="id_category">Category</label>
+                                <select id="id_category" name="category">
+                                    <option value="">All Categories</option>
+                                    {% for cat in catalog_categories %}
+                                        <option value="{{ cat.id }}" {% if selected_category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.cat_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="catalog-field">
+                                <label for="id_subcategory">Subcategory</label>
+                                <select id="id_subcategory" name="subcategory">
+                                    <option value="">All Subcategories</option>
+                                    {% for cat in catalog_categories %}
+                                        {% for subcat in cat.subcategory_set.all %}
+                                            <option value="{{ subcat.id }}" data-cat="{{ cat.id }}" {% if selected_subcategory == subcat.id|stringformat:"s" %}selected{% endif %}>{{ cat.cat_name }} - {{ subcat.subcat_name }}</option>
+                                        {% endfor %}
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="catalog-field">
+                                <label for="id_prescription">Prescription</label>
+                                <select id="id_prescription" name="prescription">
+                                    <option value="all" {% if selected_prescription|default:'all' == 'all' %}selected{% endif %}>All</option>
+                                    <option value="required" {% if selected_prescription == 'required' %}selected{% endif %}>Rx Required</option>
+                                    <option value="not_required" {% if selected_prescription == 'not_required' %}selected{% endif %}>OTC</option>
+                                </select>
+                            </div>
+
+                            <div class="catalog-field">
+                                <label for="id_stock">Stock</label>
+                                <select id="id_stock" name="stock">
+                                    <option value="any" {% if selected_stock|default:'any' == 'any' %}selected{% endif %}>Any</option>
+                                    <option value="in_stock" {% if selected_stock == 'in_stock' %}selected{% endif %}>In Stock</option>
+                                    <option value="out_of_stock" {% if selected_stock == 'out_of_stock' %}selected{% endif %}>Out of Stock</option>
+                                </select>
+                            </div>
+
+                            <div class="catalog-field">
+                                <label for="id_sort">Sort</label>
+                                <select id="id_sort" name="sort">
+                                    <option value="featured" {% if selected_sort|default:'featured' == 'featured' %}selected{% endif %}>Featured</option>
+                                    <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest</option>
+                                    <option value="price_asc" {% if selected_sort == 'price_asc' %}selected{% endif %}>Price Low to High</option>
+                                    <option value="price_desc" {% if selected_sort == 'price_desc' %}selected{% endif %}>Price High to Low</option>
+                                </select>
+                            </div>
+
+                            <div class="catalog-field">
+                                <label for="id_offer">Offers</label>
+                                <select id="id_offer" name="offer">
+                                    <option value="all" {% if selected_offer|default:'all' == 'all' %}selected{% endif %}>All Products</option>
+                                    <option value="active" {% if selected_offer == 'active' %}selected{% endif %}>On Offer Today</option>
+                                </select>
+                            </div>
+
+                            <div class="catalog-filter-actions">
+                                <button type="submit" class="catalog-apply">Apply Filters</button>
+                                <a href="{% url 'product' %}" class="catalog-reset">Reset</a>
+                            </div>
+                        </form>
+
+                        <p class="catalog-filter-hint"><i class="fas fa-bolt"></i> Smart mode: filters auto-apply while you type/select.</p>
+                    </div>
+
+                </aside>
+
+                <div class="catalog-results">
+                    <div class="catalog-toolbar">
+                        {% if search_query %}
+                            <p>Showing {{ result_count }} result{{ result_count|pluralize }} for "{{ search_query }}"</p>
+                        {% else %}
+                            <p>Showing {{ result_count }} product{{ result_count|pluralize }}</p>
+                        {% endif %}
+                        <div class="view-icons">
+                            <span><i class="fas fa-th-large"></i></span>
+                            <span><i class="fas fa-list"></i></span>
+                        </div>
+                    </div>
+
+                    {% if search_query %}
+                        <div class="search-name-strip mb-3">
+                            {% if Products %}
+                                <p class="search-name-title">Available products for "{{ search_query }}":</p>
+                                <div class="search-name-list">
+                                    {% for product in Products %}
+                                        <a href="{% url 'product_detail' product.id %}" class="search-name-chip">{{ product.pro_name }}</a>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <p class="search-name-title mb-0">No product names matched "{{ search_query }}".</p>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <div class="catalog-grid">
+                        {% for product in Products %}
+                            {% include 'partials/catalog_product_card.html' with product=product %}
+                        {% empty %}
+                            <div class="catalog-empty-state">
+                                <i class="fas fa-prescription-bottle-alt"></i>
+                                <h3>No products found</h3>
+                                <p>No products found{% if search_query %} for "{{ search_query }}"{% endif %}. Try changing the filters or browsing another category.</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION START (call-to-action-6) -->
+    <div class="ltn__call-to-action-area call-to-action-6 before-bg-bottom" data-bs-bg="{% static 'img/1.jpg--' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="call-to-action-inner call-to-action-inner-6 ltn__secondary-bg position-relative text-center---">
+                        <div class="coll-to-info text-color-white">
+                            <h1>Buy medical disposable face mask <br> to protect your loved ones</h1>
+                        </div>
+                        <div class="btn-wrapper">
+                            <a class="btn btn-effect-3 btn-white" href="{% url 'product' %}">Explore Products <i class="icon-next"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CALL TO ACTION END -->
+
+
+
+    {% include 'footer.html' %}
+
+    <!-- quantity picker logic for home/shop cards + smart sidebar filter -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.qty-control').forEach(function (control) {
+                var qtyInput = control.querySelector('.qty-input');
+                var hiddenFields = control.closest('article').querySelectorAll('.qty-hidden');
+                var maxQty = parseInt(control.getAttribute('data-max') || qtyInput.getAttribute('max') || '25', 10);
+                if (!Number.isFinite(maxQty) || maxQty < 1) maxQty = 25;
+                var decBtn = control.querySelector('.qty-btn[data-action="decrease"]');
+                var incBtn = control.querySelector('.qty-btn[data-action="increase"]');
+
+                function syncQty() {
+                    var val = parseInt(qtyInput.value, 10);
+                    if (!Number.isFinite(val) || val < 1) val = 1;
+                    if (val > maxQty) val = maxQty;
+                    qtyInput.value = val;
+                    hiddenFields.forEach(function (h) { h.value = val; });
+                    if (decBtn) decBtn.disabled = val <= 1;
+                    if (incBtn) incBtn.disabled = val >= maxQty;
+                }
+
+                control.querySelectorAll('.qty-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var current = parseInt(qtyInput.value, 10) || 1;
+                        if (btn.getAttribute('data-action') === 'increase') {
+                            current += 1;
+                        } else {
+                            current = Math.max(1, current - 1);
+                        }
+                        qtyInput.value = current;
+                        syncQty();
+                    });
+                });
+
+                qtyInput.addEventListener('input', syncQty);
+                syncQty();
+            });
+
+            var smartForm = document.getElementById('catalogSmartFilterForm');
+            if (!smartForm) {
+                return;
+            }
+
+            var searchInput = smartForm.querySelector('#id_q');
+            var categorySelect = smartForm.querySelector('#id_category');
+            var subcategorySelect = smartForm.querySelector('#id_subcategory');
+            var selectFields = smartForm.querySelectorAll('select');
+            var searchTimer;
+            var selectTimer;
+            var allSubcategoryOptions = [];
+            var defaultSubcategoryOption = null;
+
+            function updateNiceSelect(selectNode) {
+                if (!selectNode || !window.jQuery || !window.jQuery.fn || !window.jQuery.fn.niceSelect) {
+                    return;
+                }
+                var jqNode = window.jQuery(selectNode);
+                if (jqNode.next('.nice-select').length) {
+                    jqNode.niceSelect('update');
+                }
+            }
+
+            if (subcategorySelect) {
+                defaultSubcategoryOption = subcategorySelect.querySelector('option[value=""]');
+                allSubcategoryOptions = Array.prototype.slice.call(subcategorySelect.querySelectorAll('option[data-cat]')).map(function (option) {
+                    return option.cloneNode(true);
+                });
+            }
+
+            function syncSubcategoryOptions() {
+                if (!subcategorySelect || !categorySelect) {
+                    return;
+                }
+
+                var selectedCategory = categorySelect.value;
+                var selectedSubcategory = subcategorySelect.value;
+
+                while (subcategorySelect.options.length > 0) {
+                    subcategorySelect.remove(0);
+                }
+
+                if (defaultSubcategoryOption) {
+                    subcategorySelect.appendChild(defaultSubcategoryOption.cloneNode(true));
+                }
+
+                allSubcategoryOptions.forEach(function (option) {
+                    var optionCategory = option.getAttribute('data-cat');
+                    if (!selectedCategory || optionCategory === selectedCategory) {
+                        subcategorySelect.appendChild(option.cloneNode(true));
+                    }
+                });
+
+                if (selectedSubcategory && subcategorySelect.querySelector('option[value="' + selectedSubcategory + '"]')) {
+                    subcategorySelect.value = selectedSubcategory;
+                } else {
+                    subcategorySelect.value = '';
+                }
+
+                updateNiceSelect(subcategorySelect);
+            }
+
+            syncSubcategoryOptions();
+
+            selectFields.forEach(function (field) {
+                field.addEventListener('change', function () {
+                    if (field === categorySelect) {
+                        syncSubcategoryOptions();
+                    }
+                    clearTimeout(selectTimer);
+                    selectTimer = setTimeout(function () {
+                        smartForm.submit();
+                    }, 130);
+                });
+            });
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    clearTimeout(searchTimer);
+                    searchTimer = setTimeout(function () {
+                        smartForm.submit();
+                    }, 550);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

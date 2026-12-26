@@ -1,0 +1,98 @@
+{% extends "delivery_panel/base.html" %}
+
+{% block title %}Delivery Dashboard{% endblock %}
+{% block page_title %}Dashboard Home{% endblock %}
+
+{% block content %}
+<div class="dp-page-head">
+    <div>
+        <div class="dp-section-title">Today's Delivery Command Center</div>
+        <p class="dp-section-sub">Live routing view with quick actions and progress insights.</p>
+    </div>
+    <div class="dp-page-head-actions">
+        {% if actionable_orders %}
+        <a href="{% url 'delivery_order_detail' actionable_orders.0.id %}" class="dp-btn dp-btn-primary">Start Next Delivery</a>
+        {% endif %}
+        <a href="{% url 'delivery_orders' %}" class="dp-btn dp-btn-soft">Open Assigned Orders</a>
+    </div>
+</div>
+
+<section class="dp-summary-grid">
+    <div class="dp-summary-card">
+        <p class="dp-summary-label">Assigned</p>
+        <p class="dp-summary-value">{{ total_assigned }}</p>
+        <span class="dp-status-badge primary">Live queue</span>
+    </div>
+    <div class="dp-summary-card">
+        <p class="dp-summary-label">Pending Pickup</p>
+        <p class="dp-summary-value warning">{{ pending_pickup_count }}</p>
+        <span class="dp-status-badge warn">Needs action</span>
+    </div>
+    <div class="dp-summary-card">
+        <p class="dp-summary-label">Out For Delivery</p>
+        <p class="dp-summary-value primary">{{ out_for_delivery_count }}</p>
+        <span class="dp-status-badge primary">On route</span>
+    </div>
+    <div class="dp-summary-card">
+        <p class="dp-summary-label">Delivered Today</p>
+        <p class="dp-summary-value success">{{ delivered_today_count }}</p>
+        <span class="dp-status-badge success">Completed</span>
+    </div>
+</section>
+
+<section class="dp-progress-panel">
+    <div>
+        <h4>Today's Completion Progress</h4>
+        <p>{{ delivered_today_count }} of {{ daily_target }} target deliveries done</p>
+        <div class="dp-progress-track">
+            <div class="dp-progress-fill" style="width: {{ progress_pct }}%;"></div>
+        </div>
+        <small>{{ progress_pct }}% completed</small>
+    </div>
+    <div class="dp-progress-side">
+        <p class="label">COD Earnings</p>
+        <p class="value">&#8377;{{ cod_earnings|floatformat:2 }}</p>
+        {% if failed_deliveries_count %}
+        <div class="dp-alert-inline danger">Alert: {{ failed_deliveries_count }} failed deliveries need attention.</div>
+        {% else %}
+        <div class="dp-alert-inline success">No failed deliveries today.</div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="dp-section">
+    <div class="dp-section-head">
+        <h4>Recent Assigned Orders</h4>
+        <a href="{% url 'delivery_orders' %}" class="dp-btn dp-btn-soft">View All</a>
+    </div>
+    {% if recent_orders %}
+    <div class="dp-orders-grid">
+        {% for order in recent_orders %}
+            {% include "delivery_panel/partials/order_card.html" with order=order allow_next_step=True %}
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="dp-empty-card">No assigned orders yet.</div>
+    {% endif %}
+</section>
+
+<section class="dp-section">
+    <div class="dp-section-head">
+        <h4>Quick Actions</h4>
+    </div>
+    <div class="dp-quick-grid">
+        <a class="dp-quick-tile" href="{% url 'delivery_pickup_orders' %}">
+            <h5>Start Pickup</h5>
+            <p>Move assigned orders into active delivery.</p>
+        </a>
+        <a class="dp-quick-tile" href="{% url 'delivery_out_for_delivery' %}">
+            <h5>Manage Route</h5>
+            <p>Finish in-transit orders with proof/OTP.</p>
+        </a>
+        <a class="dp-quick-tile" href="{% url 'delivery_history' %}">
+            <h5>Review Failures</h5>
+            <p>Audit delivery history and retry plans.</p>
+        </a>
+    </div>
+</section>
+{% endblock %}

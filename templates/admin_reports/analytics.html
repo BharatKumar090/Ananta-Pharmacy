@@ -1,0 +1,66 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Admin Analytics | Ananta Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/admin-reports.css' %}">
+</head>
+<body class="reports-page">
+<section class="reports-shell">
+    <div class="container">
+        <div class="rp-hero">
+            <h2>Operational Analytics</h2>
+            <p class="rp-sub">Additive dashboard for orders, revenue, delivery and stock signals.</p>
+            <div class="rp-actions">
+                <a href="{% url 'admin_reports_dashboard' %}" class="rp-btn">Reports Home</a>
+                <a href="/admin/" class="rp-btn-outline">Admin Home</a>
+            </div>
+        </div>
+
+        <div class="rp-card-grid">
+            <div class="rp-stat"><span class="k">Total Orders</span><span class="v">{{ summary.total_orders }}</span></div>
+            <div class="rp-stat"><span class="k">Total Revenue</span><span class="v">&#8377;{{ summary.total_revenue|floatformat:2 }}</span></div>
+            <div class="rp-stat"><span class="k">Pending Deliveries</span><span class="v">{{ summary.pending_deliveries }}</span></div>
+            <div class="rp-stat"><span class="k">Delivered Orders</span><span class="v">{{ summary.delivered_orders }}</span></div>
+            <div class="rp-stat"><span class="k">Low Stock Products</span><span class="v">{{ summary.low_stock_products }}</span></div>
+        </div>
+
+        <section class="rp-section">
+            <h3>Low Stock Alerts</h3>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Stock</th>
+                            <th>Threshold</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for alert in latest_low_stock %}
+                        <tr>
+                            <td>{{ alert.product.pro_name }}</td>
+                            <td>{{ alert.stock_quantity }}</td>
+                            <td>{{ alert.threshold }}</td>
+                            <td>{% if alert.is_resolved %}Resolved{% else %}Open{% endif %}</td>
+                            <td>{{ alert.created_at|date:'d M Y, h:i A' }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">No low stock alerts available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</section>
+</body>
+</html>

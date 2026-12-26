@@ -1,0 +1,4 @@
+/* Hide the "Save and continue editing" button */
+input[name="_continue"] {
+    display: none !important;
+}

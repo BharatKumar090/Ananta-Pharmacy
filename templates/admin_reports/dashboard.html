@@ -1,0 +1,62 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Reports | Ananta Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/admin-reports.css' %}">
+</head>
+<body class="reports-page">
+<section class="reports-shell">
+    <div class="container">
+        <div class="rp-hero">
+            <h2>Reports and Analytics Dashboard</h2>
+            <p class="rp-sub">Access detailed category-wise reports for sales, orders, stock, users, and products.</p>
+            <div class="rp-actions">
+                <a href="{% url 'admin_orders_dashboard' %}" class="rp-btn">Order Management</a>
+                <a href="/admin/" class="rp-btn-outline">Admin Home</a>
+            </div>
+        </div>
+
+        <div class="rp-grid-nav">
+            <a href="{% url 'admin_sales_report' %}" class="rp-grid-link sales">Sales Report</a>
+            <a href="{% url 'admin_orders_report' %}" class="rp-grid-link orders">Orders Report</a>
+            <a href="{% url 'admin_stock_report' %}" class="rp-grid-link stock">Stock Report</a>
+            <a href="{% url 'admin_users_report' %}" class="rp-grid-link users">Users Report</a>
+            <a href="{% url 'admin_products_report' %}" class="rp-grid-link products">Products Report</a>
+            <a href="{% url 'admin_product_expiry_report' %}" class="rp-grid-link product-status">Product Status Report</a>
+            <a href="{% url 'admin_expired_products_report' %}" class="rp-grid-link expired">Expired Products</a>
+        </div>
+
+        <div class="rp-filter">
+            <p class="rp-help"><strong>Tip:</strong> Open any report category above for detailed analytics, breakdowns, and filters.</p>
+        </div>
+
+        <div class="rp-card-grid">
+            <div class="rp-stat"><span class="k">Total Revenue</span><span class="v">&#8377;{{ cards.total_revenue|floatformat:2 }}</span></div>
+            <div class="rp-stat"><span class="k">Total Orders</span><span class="v">{{ cards.total_orders }}</span></div>
+            <div class="rp-stat"><span class="k">Total Users</span><span class="v">{{ cards.total_users }}</span></div>
+            <div class="rp-stat"><span class="k">Total Products</span><span class="v">{{ cards.total_products }}</span></div>
+            <div class="rp-stat"><span class="k">Low Stock Products</span><span class="v">{{ cards.low_stock_products }}</span></div>
+        </div>
+
+        <section class="rp-section">
+            <h3>Quick Access to Detailed Reports</h3>
+            <p class="rp-help">Use these shortcuts for fast navigation to each report module.</p>
+            <div class="rp-quick-links">
+                <a href="{% url 'admin_sales_report' %}" class="rp-btn">View Sales Report</a>
+                <a href="{% url 'admin_orders_report' %}" class="rp-btn">View Orders Report</a>
+                <a href="{% url 'admin_stock_report' %}" class="rp-btn">View Stock Report</a>
+                <a href="{% url 'admin_users_report' %}" class="rp-btn">View Users Report</a>
+                <a href="{% url 'admin_products_report' %}" class="rp-btn">View Products Report</a>
+                <a href="{% url 'admin_product_expiry_report' %}" class="rp-btn">View Product Status Report</a>
+                <a href="{% url 'admin_expired_products_report' %}" class="rp-btn">View Expired Products</a>
+            </div>
+        </section>
+    </div>
+</section>
+</body>
+</html>

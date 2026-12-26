@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Location | Ananta Pharmacy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/info-pages.css' %}">
+</head>
+<body>
+    {% include 'header.html' %}
+    <div class="ltn__utilize-overlay"></div>
+
+    <section class="info-page">
+        <div class="container">
+            <div class="hero">
+                <h1>Our Location</h1>
+                <p>Visit Ananta Pharmacy in Ahmedabad for medicines and healthcare support.</p>
+                <div class="crumb"><a href="{% url 'home' %}">Home</a> / Location</div>
+            </div>
+
+            <div class="content-card">
+                <h3>Ahmedabad Branch</h3>
+                <p>416/418 Center Point, Vandematram Road, Gota, Ahmedabad - 382481</p>
+                <p>Phone: <a href="tel:+919978857290">+91 99788-57290</a></p>
+                <iframe class="map-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=23.1005,72.5449&z=14&output=embed"></iframe>
+                <a href="{% url 'contact' %}" class="btn-link">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+</body>
+</html>

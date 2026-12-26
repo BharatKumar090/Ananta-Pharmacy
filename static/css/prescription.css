@@ -1,0 +1,131 @@
+.prescription-page {
+    background: linear-gradient(180deg, #f3f9f6 0%, #ffffff 35%);
+    padding: 42px 0 80px;
+}
+
+.prescription-hero {
+    margin-bottom: 20px;
+}
+
+.prescription-hero .tag {
+    display: inline-block;
+    background: #e8f6f0;
+    border: 1px solid #c8e9dc;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #097d5e;
+    margin-bottom: 10px;
+}
+
+.prescription-hero h1 {
+    color: #113047;
+    font-size: 2.1rem;
+    margin-bottom: 8px;
+}
+
+.prescription-hero p {
+    color: #546e80;
+    margin: 0;
+}
+
+.prescription-card {
+    border: 1px solid #d6eae2;
+    border-radius: 14px;
+    background: #fff;
+    padding: 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    color: #26455b;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    border: 1px solid #c9dee7;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #26485f;
+    background: #fff;
+}
+
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: #0da174;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.actions button,
+.actions a {
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 700;
+}
+
+.actions button {
+    background: #0da174;
+    color: #fff;
+}
+
+.actions button:hover {
+    background: #0a855f;
+}
+
+.actions a {
+    background: #f2f8f5;
+    border: 1px solid #cae6db;
+    color: #0d3550;
+}
+
+.prescription-messages {
+    margin-bottom: 14px;
+}
+
+.prescription-messages .msg {
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.prescription-messages .msg.success {
+    background: #e9f8f1;
+    color: #0a7a59;
+    border: 1px solid #ccebdd;
+}
+
+.prescription-messages .msg.error {
+    background: #fff0f0;
+    color: #9f2f2f;
+    border: 1px solid #f0c6c6;
+}
+
+@media (max-width: 767px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

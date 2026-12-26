@@ -1,0 +1,235 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Users Report | Ananta Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/admin-reports.css' %}">
+
+</head>
+<body class="reports-page">
+<section class="reports-shell">
+    <div class="container">
+        <div class="rp-hero">
+            <h2>Users Report</h2>
+            <p class="rp-sub">User analytics, growth trends and user engagement analysis.</p>
+            <div class="rp-actions">
+                <a href="{% url 'admin_reports_dashboard' %}" class="rp-btn">Dashboard</a>
+                <a href="/admin/" class="rp-btn-outline">Admin Home</a>
+            </div>
+        </div>
+
+        <div class="rp-summary">
+            <div class="rp-summary-left">
+                <span class="rp-badge">Total Records: {{ record_counts.total }}</span>
+                <span class="rp-badge secondary">Filtered Records: {{ record_counts.filtered }}</span>
+            </div>
+            <div class="rp-meta">Last generated: {% now "d M Y, h:i A" %}</div>
+        </div>
+
+        <div class="rp-nav rp-nav-spaced">
+            <a href="{% url 'admin_sales_report' %}">Sales</a>
+            <a href="{% url 'admin_orders_report' %}">Orders</a>
+            <a href="{% url 'admin_stock_report' %}">Stock</a>
+            <a href="{% url 'admin_users_report' %}" class="is-active">Users</a>
+            <a href="{% url 'admin_products_report' %}">Products</a>
+            <a href="{% url 'admin_product_expiry_report' %}">Product Status</a>
+            <a href="{% url 'admin_expired_products_report' %}">Expired</a>
+        </div>
+
+        <div class="rp-filter">
+            <form method="get" id="reportFilterForm">
+                <div class="rp-filter-grid">
+                    <div>
+                        <label>Start Date</label>
+                        <input type="date" name="start_date" class="form-control" value="{{ filters.start_date }}">
+                    </div>
+                    <div>
+                        <label>End Date</label>
+                        <input type="date" name="end_date" class="form-control" value="{{ filters.end_date }}">
+                    </div>
+                    <div>
+                        <label>User Type</label>
+                        <select name="user_type" class="form-select">
+                            <option value="">All</option>
+                            {% for role in user_type_options %}
+                            <option value="{{ role.role_name }}" {% if filters.user_type == role.role_name %}selected{% endif %}>{{ role.role_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="rp-chip-row">
+                    <button type="button" class="rp-chip" data-quick-range="7">Last 7 days</button>
+                    <button type="button" class="rp-chip" data-quick-range="30">Last 30 days</button>
+                    <button type="button" class="rp-chip" data-quick-range="90">Last 90 days</button>
+                    <button type="submit" class="rp-chip rp-chip-primary">Apply Filters</button>
+                    <a href="{% url 'admin_report_export' 'users' %}?format=csv{% if query_string %}&{{ query_string }}{% endif %}" class="rp-chip rp-chip-link">Download CSV</a>
+                    <a href="{% url 'admin_report_export' 'users' %}{% if query_string %}?{{ query_string }}{% endif %}" class="rp-chip rp-chip-excel rp-chip-link">Download Excel</a>
+                    <a href="{% url 'admin_users_report' %}" class="rp-chip rp-chip-link">Reset</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="rp-card-grid">
+            <div class="rp-stat"><span class="k">Total Users</span><span class="v">{{ user_summary.total_users }}</span></div>
+            <div class="rp-stat"><span class="k">Active Users</span><span class="v">{{ user_summary.active_users }}</span></div>
+            <div class="rp-stat"><span class="k">Inactive Users</span><span class="v">{{ user_summary.inactive_users }}</span></div>
+            <div class="rp-stat"><span class="k">New This Month</span><span class="v">{{ user_summary.new_users_this_month }}</span></div>
+        </div>
+
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>User Growth & Analytics</h4>
+            </div>
+            <div class="rp-charts-3">
+                <div class="rp-chart-card"><canvas id="userRegistrationsChart"></canvas></div>
+                <div class="rp-chart-card"><canvas id="userGrowthChart"></canvas></div>
+                <div class="rp-chart-card"><canvas id="userRoleDistributionChart"></canvas></div>
+            </div>
+        </section>
+
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>Most Active Users</h4>
+            </div>
+            <div class="rp-table-wrap">
+                <table class="rp-table">
+                    <thead>
+                        <tr>
+                            <th>User Name</th><th>Email</th><th>Orders</th><th>Total Spent</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in most_active_users %}
+                        <tr>
+                            <td>{{ user.u_id__u_name }}</td>
+                            <td>{{ user.u_id__email }}</td>
+                            <td>{{ user.order_count }}</td>
+                            <td>&#8377;{{ user.total_spent|floatformat:2 }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center">No user activity data found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>All Users</h4>
+            </div>
+            <div class="rp-table-wrap">
+                <table class="rp-table">
+                    <thead>
+                        <tr>
+                            <th>User Name</th><th>Email</th><th>Contact</th><th>Registration Date</th><th>Role</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in user_rows %}
+                        <tr>
+                            <td>{{ user.u_name }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.contact_no|default:'-' }}</td>
+                            <td>{{ user.created_at|date:'d M Y, h:i A' }}</td>
+                            <td><span class="rp-pill">{{ user.role_id__role_name|default:'-' }}</span></td>
+                            <td>
+                                {% if user.is_active %}
+                                <span class="rp-pill">Active</span>
+                                {% else %}
+                                <span class="rp-pill neutral">Inactive</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="text-center">No users found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartData = {{ charts_json|safe }};
+
+    function baseOptions() {
+        return {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { boxWidth: 14 } }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(16,42,67,0.08)' } },
+                x: { grid: { display: false } }
+            }
+        };
+    }
+
+    function chartLine(id, labels, values, label) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new Chart(el, {
+            type: 'line',
+            data: { labels, datasets: [{ label, data: values, borderColor: '#0f9d8a', backgroundColor: 'rgba(15,157,138,0.14)', tension: 0.28, fill: true }] },
+            options: baseOptions()
+        });
+    }
+
+    function chartPie(id, labels, values) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new Chart(el, {
+            type: 'pie',
+            data: {
+                labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: ['#0f9d8a','#1f6fb2','#f1a208','#d7263d','#6c5ce7','#4caf50']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { boxWidth: 14 } }
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (chartData.user_registrations) {
+            chartLine('userRegistrationsChart', chartData.user_registrations.labels, chartData.user_registrations.values, 'Registrations');
+        }
+        if (chartData.user_growth) {
+            chartLine('userGrowthChart', chartData.user_growth.labels, chartData.user_growth.values, 'Growth');
+        }
+        if (chartData.user_role_distribution) {
+            chartPie('userRoleDistributionChart', chartData.user_role_distribution.labels, chartData.user_role_distribution.values);
+        }
+    });
+
+    // Quick date range
+    document.querySelectorAll('[data-quick-range]').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const days = parseInt(this.dataset.quickRange);
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() - days);
+            document.querySelector('[name="start_date"]').value = startDate.toISOString().split('T')[0];
+            document.querySelector('[name="end_date"]').value = new Date().toISOString().split('T')[0];
+            document.getElementById('reportFilterForm').submit();
+        });
+    });
+</script>
+</body>
+</html>
+

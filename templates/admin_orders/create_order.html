@@ -1,0 +1,123 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Create Manual Order</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/orders.css' %}">
+</head>
+<body class="orders-page">
+<section class="orders-shell mb-120">
+    <div class="container">
+        <div class="order-card">
+            <h3>Create Manual Order</h3>
+            <p class="order-muted">Create phone-call/WhatsApp/manual orders from admin panel.</p>
+            <div class="btn-row mt-2">
+                <a href="{% url 'admin_orders_dashboard' %}" class="btn-soft">Back to Orders</a>
+            </div>
+        </div>
+
+        <div class="order-card mt-3">
+            <form method="post" id="manualOrderForm">
+                {% csrf_token %}
+                <div class="order-grid grid-3">
+                    <div class="meta">
+                        <span>Customer</span>
+                        <select name="customer_id" class="form-control" required>
+                            <option value="">Select Customer</option>
+                            {% for customer in customers %}
+                            <option value="{{ customer.id }}">{{ customer.u_name }} ({{ customer.email }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="meta">
+                        <span>Payment Method</span>
+                        <select name="payment_method" class="form-control" required>
+                            {% for method in payment_methods %}
+                            <option value="{{ method }}">{{ method }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="meta">
+                        <span>Delivery Contact</span>
+                        <input type="text" name="delivery_contact_no" class="form-control" placeholder="Phone number">
+                    </div>
+                    <div class="meta span-3">
+                        <span>Delivery Address</span>
+                        <textarea name="delivery_address" class="form-control" rows="2" placeholder="Full address"></textarea>
+                    </div>
+                </div>
+
+                <h5 class="section-title">Order Items</h5>
+                <div id="itemsWrap">
+                    <div class="order-grid item-row item-grid">
+                        <div class="meta">
+                            <span>Product</span>
+                            <select name="product_id" class="form-control" required>
+                                <option value="">Select Product</option>
+                                {% for product in products %}
+                                <option value="{{ product.id }}">{{ product.pro_name }} (Stock: {{ product.stock_quantity }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="meta">
+                            <span>Quantity</span>
+                            <input type="number" name="quantity" class="form-control" min="1" value="1" required>
+                        </div>
+                        <div class="meta">
+                            <span>Item Discount</span>
+                            <input type="number" step="0.01" name="item_discount" class="form-control" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-row mt-2">
+                    <button type="button" id="addItemBtn" class="btn-soft">+ Add Product</button>
+                </div>
+
+                <h5 class="section-title">Order Charges</h5>
+                <div class="order-grid grid-3">
+                    <div class="meta">
+                        <span>Order Discount</span>
+                        <input type="number" step="0.01" name="discount_amount" class="form-control" min="0" value="0">
+                    </div>
+                    <div class="meta">
+                        <span>Delivery Charges</span>
+                        <input type="number" step="0.01" name="delivery_fee" class="form-control" min="0" value="0">
+                    </div>
+                    <div class="meta">
+                        <span>GST</span>
+                        <input type="text" class="form-control" value="Auto: CGST 2.5% + SGST 2.5% (Total 5%)" readonly>
+                    </div>
+                </div>
+
+                <div class="btn-row mt-3">
+                    <button type="submit" class="btn-main">Create Order</button>
+                    <a href="{% url 'admin_orders_dashboard' %}" class="btn-soft">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+(function() {
+    const addBtn = document.getElementById('addItemBtn');
+    const wrap = document.getElementById('itemsWrap');
+    addBtn.addEventListener('click', function() {
+        const first = wrap.querySelector('.item-row');
+        const clone = first.cloneNode(true);
+        clone.querySelectorAll('input').forEach((el) => {
+            if (el.name === 'quantity') el.value = '1';
+            if (el.name === 'item_discount') el.value = '0';
+        });
+        clone.querySelectorAll('select').forEach((el) => el.value = '');
+        wrap.appendChild(clone);
+    });
+})();
+</script>
+</body>
+</html>

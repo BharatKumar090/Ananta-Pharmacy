@@ -1,0 +1,182 @@
+:root {
+    --fmx-bg: #f2f9f6;
+    --fmx-surface: #ffffff;
+    --fmx-ink: #132f45;
+    --fmx-muted: #607b8a;
+    --fmx-border: #cfe5dd;
+    --fmx-primary: #0ea173;
+    --fmx-primary-dark: #0b815c;
+    --fmx-deep: #073246;
+}
+
+.contact-page,
+.checkout-page,
+.prescription-page,
+.auth-page:not(.login-page):not(.register-page) {
+    background: radial-gradient(circle at 10% 0%, #e7f8f2 0%, transparent 34%), radial-gradient(circle at 92% 18%, #eaf7f3 0%, transparent 30%), linear-gradient(180deg, var(--fmx-bg) 0%, #ffffff 45%);
+}
+
+.contact-page .ltn__contact-message-area,
+.checkout-page .ltn__checkout-area,
+.prescription-page,
+.auth-page:not(.login-page):not(.register-page) .ltn__login-area {
+    position: relative;
+}
+
+.contact-page .ltn__form-box.contact-form-box,
+.prescription-page .prescription-card,
+.checkout-page .ltn__checkout-single-content-info,
+.checkout-page .shoping-cart-total,
+.auth-page:not(.login-page):not(.register-page) .auth-panel {
+    background: linear-gradient(180deg, #ffffff 0%, #fbfefc 100%) !important;
+    border: 1px solid var(--fmx-border) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 16px 32px rgba(11, 41, 58, 0.09) !important;
+}
+
+.contact-page .ltn__contact-address-item,
+.checkout-page .ltn__checkout-single-content,
+.checkout-page .shoping-cart-total {
+    border: 1px solid var(--fmx-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 14px 28px rgba(11, 41, 58, 0.07) !important;
+    background: #fff !important;
+}
+
+.contact-page .ltn__contact-address-item h3,
+.checkout-page .title-2,
+.prescription-page .prescription-hero h1,
+.auth-page:not(.login-page):not(.register-page) .section-title {
+    color: var(--fmx-ink) !important;
+    font-weight: 800 !important;
+}
+
+.contact-page .ltn__contact-address-item p,
+.checkout-page .ltn__payment-note p,
+.prescription-page .prescription-hero p,
+.auth-page:not(.login-page):not(.register-page) .section-title-area p {
+    color: var(--fmx-muted) !important;
+}
+
+.contact-page .ltn__form-box input,
+.contact-page .ltn__form-box textarea,
+.prescription-page .field input,
+.prescription-page .field textarea,
+.checkout-page .input-item input,
+.checkout-page .input-item textarea,
+.checkout-page .input-item select,
+.auth-page:not(.login-page):not(.register-page) .ltn__form-box input {
+    border: 1px solid #c8dde6 !important;
+    border-radius: 11px !important;
+    background: #fff !important;
+    color: #17394f !important;
+    min-height: 46px;
+}
+
+.contact-page .ltn__form-box input::placeholder,
+.contact-page .ltn__form-box textarea::placeholder,
+.prescription-page .field input::placeholder,
+.prescription-page .field textarea::placeholder,
+.checkout-page .input-item input::placeholder,
+.checkout-page .input-item textarea::placeholder,
+.auth-page:not(.login-page):not(.register-page) .ltn__form-box input::placeholder {
+    color: #8097a5 !important;
+}
+
+.contact-page .ltn__form-box input:focus,
+.contact-page .ltn__form-box textarea:focus,
+.prescription-page .field input:focus,
+.prescription-page .field textarea:focus,
+.checkout-page .input-item input:focus,
+.checkout-page .input-item textarea:focus,
+.checkout-page .input-item select:focus,
+.auth-page:not(.login-page):not(.register-page) .ltn__form-box input:focus {
+    outline: none !important;
+    border-color: var(--fmx-primary) !important;
+    box-shadow: 0 0 0 4px rgba(14, 161, 115, 0.13) !important;
+}
+
+.contact-page .btn.theme-btn-1,
+.checkout-page .btn.theme-btn-1,
+.prescription-page .actions button,
+.auth-page:not(.login-page):not(.register-page) .theme-btn-1.btn {
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: var(--fmx-primary) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    padding: 12px 18px !important;
+    box-shadow: 0 10px 20px rgba(14, 161, 115, 0.28);
+}
+
+.contact-page .btn.theme-btn-1:hover,
+.checkout-page .btn.theme-btn-1:hover,
+.prescription-page .actions button:hover,
+.auth-page:not(.login-page):not(.register-page) .theme-btn-1.btn:hover {
+    background: var(--fmx-primary-dark) !important;
+}
+
+.prescription-page .actions a,
+.checkout-page .checkout-action-bar a,
+.auth-page:not(.login-page):not(.register-page) .black-btn {
+    border-radius: 10px !important;
+    border: 0 !important;
+    background: var(--fmx-deep) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+
+.checkout-page .payment-option label {
+    background: #f5fcf9;
+    border: 1px solid var(--fmx-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.checkout-page .shoping-cart-total table td {
+    color: #224459;
+    border-color: #e7f1ed;
+}
+
+.message-stack,
+.prescription-page .prescription-messages,
+.auth-page:not(.login-page):not(.register-page) .message-stack {
+    margin-bottom: 14px;
+}
+
+.message-stack .alert,
+.prescription-page .prescription-messages .msg {
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.alert-success,
+.msg.success {
+    background: #e8f8ef;
+    border: 1px solid #c8ebd9;
+    color: #0a7a58;
+}
+
+.alert-error,
+.alert-danger,
+.msg.error {
+    background: #fff1f1;
+    border: 1px solid #f0d0d0;
+    color: #9f3333;
+}
+
+.alert-warning {
+    background: #fff9ec;
+    border: 1px solid #f5e6bc;
+    color: #88680f;
+}
+
+@media (max-width: 991px) {
+    .contact-page .ltn__contact-message-area,
+    .checkout-page .ltn__checkout-area,
+    .auth-page:not(.login-page):not(.register-page) .ltn__login-area {
+        padding-top: 26px;
+    }
+}

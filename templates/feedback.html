@@ -1,0 +1,128 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Feedback | {{ product.pro_name }}</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="Product feedback for {{ product.pro_name }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/feedback.css' %}">
+</head>
+<body class="feedback-page">
+    {% include 'header.html' %}
+
+    <div class="ltn__utilize-overlay"></div>
+
+    <!-- BREADCRUMB AREA START -->
+    <div class="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image" data-bs-bg="{% static 'img/bg/14.jpg' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="ltn__breadcrumb-inner">
+                        <h1 class="page-title">Product Feedback</h1>
+                        <div class="ltn__breadcrumb-list">
+                            <ul>
+                                <li><a href="{% url 'home' %}"><span class="ltn__secondary-color"><i class="fas fa-home"></i></span> Home</a></li>
+                                <li><a href="{% url 'product_detail' product.id %}">{{ product.pro_name }}</a></li>
+                                <li>Feedback</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- BREADCRUMB AREA END -->
+
+    <div class="ltn__contact-message-area mb-120 feedback-shell">
+        <div class="container">
+            <div class="feedback-product-head">
+                <div class="feedback-product-media">
+                    {% if product.pro_image %}
+                        <img src="{{ product.pro_image.url }}" alt="{{ product.pro_name }}">
+                    {% else %}
+                        <img src="{% static 'img/product/placeholder.png' %}" alt="{{ product.pro_name }}">
+                    {% endif %}
+                </div>
+                <div class="feedback-product-meta">
+                    <p class="feedback-label">Reviewing Product</p>
+                    <h3>{{ product.pro_name }}</h3>
+                    {% if review_count %}
+                        <p class="feedback-summary">Average rating: <strong>{{ avg_rating|floatformat:1 }}/5</strong> from {{ review_count }} review{{ review_count|pluralize }}</p>
+                    {% else %}
+                        <p class="feedback-summary">No ratings yet. Be the first to review this product.</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="ltn__form-box contact-form-box box-shadow-white feedback-panel">
+                        <h4 class="title-2">Leave Feedback</h4>
+                        {% if not can_submit_feedback %}
+                        <div class="alert alert-warning">You can submit feedback after purchasing and receiving this product.</div>
+                        {% endif %}
+                        <form method="post" action="{% url 'feedback' product.id %}">
+                            {% csrf_token %}
+                            <div class="input-item feedback-rating-wrap">
+                                <label class="d-block mb-10">Rating</label>
+                                <div class="feedback-stars-input">
+                                    <input type="radio" id="rating-5" name="rating" value="5" {% if user_feedback and user_feedback.rating == 5 %}checked{% endif %} {% if not can_submit_feedback %}disabled{% endif %}>
+                                    <label for="rating-5" title="Excellent"><i class="fas fa-star"></i></label>
+                                    <input type="radio" id="rating-4" name="rating" value="4" {% if user_feedback and user_feedback.rating == 4 %}checked{% endif %} {% if not can_submit_feedback %}disabled{% endif %}>
+                                    <label for="rating-4" title="Very Good"><i class="fas fa-star"></i></label>
+                                    <input type="radio" id="rating-3" name="rating" value="3" {% if user_feedback and user_feedback.rating == 3 %}checked{% endif %} {% if not can_submit_feedback %}disabled{% endif %}>
+                                    <label for="rating-3" title="Good"><i class="fas fa-star"></i></label>
+                                    <input type="radio" id="rating-2" name="rating" value="2" {% if user_feedback and user_feedback.rating == 2 %}checked{% endif %} {% if not can_submit_feedback %}disabled{% endif %}>
+                                    <label for="rating-2" title="Fair"><i class="fas fa-star"></i></label>
+                                    <input type="radio" id="rating-1" name="rating" value="1" {% if user_feedback and user_feedback.rating == 1 %}checked{% endif %} {% if not can_submit_feedback %}disabled{% endif %}>
+                                    <label for="rating-1" title="Poor"><i class="fas fa-star"></i></label>
+                                </div>
+                                <p class="feedback-rating-hint">Tap a star to rate this product.</p>
+                            </div>
+                            <div class="input-item input-item-textarea ltn__custom-icon">
+                                <textarea name="feedback_detail" placeholder="Write your feedback..." required {% if not can_submit_feedback %}disabled{% endif %}>{{ user_feedback.feedback_detail|default:'' }}</textarea>
+                            </div>
+                            <div class="btn-wrapper mt-20">
+                                <button class="theme-btn-1 btn btn-effect-1" type="submit" {% if not can_submit_feedback %}disabled{% endif %}>{% if user_feedback %}Update Feedback{% else %}Submit Feedback{% endif %}</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="ltn__form-box contact-form-box box-shadow-white feedback-panel">
+                        <h4 class="title-2">Recent Feedback</h4>
+                        {% if feedback_list %}
+                            <ul class="list-unstyled feedback-feed-list">
+                                {% for fb in feedback_list %}
+                                    <li class="feedback-feed-item">
+                                        <div class="feedback-feed-head">
+                                            <strong>{{ fb.u_id.u_name }}</strong>
+                                            {% if fb.rating %}
+                                                <span class="feedback-stars-readonly">
+                                                    {% for _ in "12345" %}
+                                                        <i class="{% if forloop.counter <= fb.rating %}fas{% else %}far{% endif %} fa-star"></i>
+                                                    {% endfor %}
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                        <div class="text-muted feedback-feed-date">{{ fb.feedback_date }}</div>
+                                        <p class="feedback-feed-text">{{ fb.feedback_detail }}</p>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="text-muted">No feedback yet. Be the first to review this product.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'footer.html' %}
+</body>
+</html>

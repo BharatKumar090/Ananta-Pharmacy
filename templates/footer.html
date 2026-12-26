@@ -1,0 +1,129 @@
+{% load static %}
+<!-- FOOTER AREA START -->
+<footer class="ltn__footer-area ananta-footer">
+    <div class="ananta-footer-top">
+        <div class="container-fluid">
+            <div class="row g-4">
+                <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+                    <div class="ananta-footer-brand">
+                        <a href="{% url 'home' %}" class="ananta-footer-logo" aria-label="Ananta Pharmacy Home">
+                            <img src="{% static 'img/ananta-logo-dark.svg' %}" alt="Ananta Pharmacy" class="ananta-footer-logo-img">
+                        </a>
+                        <p class="ananta-footer-desc">
+                            Your trusted online pharmacy for genuine medicines, wellness products, and healthcare essentials.
+                            We deliver quality care to your doorstep.
+                        </p>
+                        <div class="ananta-footer-social" aria-label="Social links">
+                            <a class="ananta-social-btn" href="{% url 'social_page' %}" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a class="ananta-social-btn" href="{% url 'social_page' %}" aria-label="Twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a class="ananta-social-btn" href="{% url 'social_page' %}" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a class="ananta-social-btn" href="{% url 'social_page' %}" aria-label="YouTube" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-2 col-lg-4 col-md-6 col-12">
+                    <h4 class="ananta-footer-title">Quick Links</h4>
+                    <ul class="ananta-footer-links">
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                        <li><a href="{% url 'product' %}">Shop Now</a></li>
+                        <li><a href="{% url 'prescription' %}">Upload Prescription</a></li>
+                        <li><a href="{% url 'news' %}">Health News</a></li>
+                        <li><a href="{% url 'faq' %}">FAQ</a></li>
+                        <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-xl-2 col-lg-4 col-md-6 col-12">
+                    <h4 class="ananta-footer-title">Customer Service</h4>
+                    <ul class="ananta-footer-links">
+                        <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+                        <li><a href="{% url 'account' %}">My Account</a></li>
+                        <li><a href="{% url 'cart' %}">Shopping Cart</a></li>
+                        <li><a href="{% url 'location' %}">Store Location</a></li>
+                        <li><a href="{% url 'my_orders' %}">Track Order</a></li>
+                        <li><a href="{% url 'delivery_login' %}">Delivery Login</a></li>
+                        <li><a href="{% url 'delivery_register' %}">Delivery Register</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-xl-3 col-lg-6 col-md-6 col-12">
+                    <h4 class="ananta-footer-title">Contact Info</h4>
+                    <div class="ananta-contact-stack">
+                        <a class="ananta-contact-card" href="{% url 'location' %}">
+                            <span class="ananta-contact-icon" aria-hidden="true"><i class="fas fa-location-dot"></i></span>
+                            <span class="ananta-contact-text">
+                                <span class="ananta-contact-main">416/418 Center point,</span>
+                                <span class="ananta-contact-sub">Vande matram, Gota</span>
+                            </span>
+                        </a>
+                        <a class="ananta-contact-card" href="tel:+919974894244">
+                            <span class="ananta-contact-icon" aria-hidden="true"><i class="fas fa-phone"></i></span>
+                            <span class="ananta-contact-text">
+                                <span class="ananta-contact-main">+91 99748-94244</span>
+                                <span class="ananta-contact-sub">Call for help & support</span>
+                            </span>
+                        </a>
+                        <a class="ananta-contact-card" href="mailto:anantapharma454@gmail.com">
+                            <span class="ananta-contact-icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+                            <span class="ananta-contact-text">
+                                <span class="ananta-contact-main">anantapharma454@gmail.com</span>
+                                <span class="ananta-contact-sub">Email us anytime</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-xl-2 col-lg-6 col-md-6 col-12">
+                    <div class="ananta-footer-newsletter">
+                        <h4 class="ananta-footer-title">Newsletter</h4>
+                        <p class="ananta-footer-desc">
+                            Our newsletter sign-ups are currently closed. Follow us on our social channels for updates and offers.
+                        </p>
+                        <div class="ananta-footer-divider" role="separator"></div>
+                        <div class="ananta-footer-badges">
+                            <span class="ananta-badge"><i class="fas fa-shield-halved" aria-hidden="true"></i> Secure Payment</span>
+                            <span class="ananta-badge"><i class="fas fa-truck-fast" aria-hidden="true"></i> Fast Delivery</span>
+                            <span class="ananta-badge"><i class="fas fa-circle-check" aria-hidden="true"></i> Verified Products</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ananta-footer-bottom">
+        <div class="container-fluid">
+            <div class="ananta-footer-bottom-inner">
+                <p class="ananta-footer-copy">© {% now "Y" %} Ananta Pharmacy. All rights reserved.</p>
+                <ul class="ananta-footer-bottom-links">
+                    <li><a href="{% url 'terms_conditions' %}">Terms & Conditions</a></li>
+                    <li><a href="{% url 'privacy_policy' %}">Privacy Policy</a></li>
+                    <li><a href="{% url 'return_refund_policy' %}">Return & Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- FOOTER AREA END -->
+
+    <!-- jQuery Library -->
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+
+    <!-- Popper JS (required for Bootstrap) -->
+    <script src="{% static 'js/popper.min.js' %}"></script>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+    <!-- All JS Plugins -->
+    <script src="{% static 'js/plugins.js' %}"></script>
+
+    <!-- Toast Notifications -->
+    <script src="{% static 'js/toast.js' %}"></script>
+    <!-- Custom App JavaScript -->
+    <script src="{% static 'js/custom-app.js' %}"></script>
+    <script src="{% static 'js/wishlist.js' %}"></script>
+
+    <!-- Main JS -->
+    <script src="{% static 'js/main.js' %}"></script>

@@ -1,0 +1,160 @@
+{% extends "delivery_panel/base.html" %}
+
+{% block title %}Delivery Order Detail{% endblock %}
+{% block page_title %}Delivery Order Detail{% endblock %}
+
+{% block content %}
+<div class="card dp-card mb-3">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+            <div>
+                <h5 class="mb-1">{{ order.order_uid|default:order.id }}</h5>
+                <span class="dp-pill {% if order.status_id.status_name == 'Delivered' %}success{% elif order.status_id.status_name == 'Out for Delivery' %}primary{% elif order.status_id.status_name == 'Delivery Failed' or order.status_id.status_name == 'Cancelled' %}danger{% else %}warn{% endif %}">
+                    {{ order.status_id.status_name }}
+                </span>
+            </div>
+            <div class="d-flex gap-2">
+                {% if order.delivery_contact_no %}
+                    <a class="btn btn-sm dp-btn-primary" href="tel:{{ order.delivery_contact_no }}">Call Customer</a>
+                {% endif %}
+                {% if google_maps_url %}
+                    <a class="btn btn-sm dp-ghost" href="{{ google_maps_url }}" target="_blank" rel="noopener">Open in Google Maps</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card dp-card mb-3">
+            <div class="card-header"><strong>Customer Details</strong></div>
+            <div class="card-body">
+                <p class="mb-2"><strong>Name:</strong> {{ order.customer_name|default:order.u_id.u_name }}</p>
+                <p class="mb-2"><strong>Phone:</strong> {{ order.delivery_contact_no|default:"-" }}</p>
+                <p class="mb-2"><strong>Address:</strong> {{ order.delivery_address|default:"-" }}</p>
+                <p class="mb-0"><strong>Payment:</strong> {{ order.payment_method }} / {{ order.payment_status }}</p>
+            </div>
+        </div>
+
+        <div class="card dp-card">
+            <div class="card-header"><strong>Product List</strong></div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 dp-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order_items %}
+                            <tr>
+                                <td>{{ item.pro_id.pro_name }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>&#8377;{{ item.unit_price|floatformat:2 }}</td>
+                                <td>&#8377;{{ item.amount|floatformat:2 }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr><td colspan="4" class="text-center text-muted py-4">No products found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card dp-card mb-3">
+            <div class="card-header"><strong>Prescription</strong></div>
+            <div class="card-body">
+                {% if prescription and prescription.prescription_file %}
+                    <p class="mb-2"><strong>Status:</strong> {{ prescription.get_status_display }}</p>
+                    <a class="btn btn-sm dp-ghost" href="{{ prescription.prescription_file.url }}" target="_blank" rel="noopener">View Prescription</a>
+                {% else %}
+                    <p class="mb-0 text-muted">No prescription uploaded.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card dp-card">
+            <div class="card-header"><strong>Tracking Timeline</strong></div>
+            <ul class="list-group list-group-flush">
+                {% for entry in tracking_entries %}
+                    <li class="list-group-item">
+                        <div class="fw-semibold">{{ entry.status }}</div>
+                        <div class="small text-muted">{{ entry.updated_at|date:"d M Y, h:i A" }} by {{ entry.updated_by }}</div>
+                        {% if entry.notes %}<div class="small mt-1">{{ entry.notes }}</div>{% endif %}
+                    </li>
+                {% empty %}
+                    <li class="list-group-item text-muted">No tracking events yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card dp-card mt-3" data-live-track="1" data-live-interval="30000">
+            <div class="card-header"><strong>Update Order Status</strong></div>
+            <div class="card-body">
+                <div class="dp-step-row mb-3">
+                    <div class="dp-step-label {% if order.flow_step == 'Assigned' %}current{% elif order.flow_step == 'Pickup' or order.flow_step == 'Out For Delivery' or order.flow_step == 'Delivered' %}done{% endif %}">Assigned</div>
+                    <div class="dp-step-arrow"></div>
+                    <div class="dp-step-label {% if order.flow_step == 'Pickup' %}current{% elif order.flow_step == 'Out For Delivery' or order.flow_step == 'Delivered' %}done{% endif %}">Pickup</div>
+                    <div class="dp-step-arrow"></div>
+                    <div class="dp-step-label {% if order.flow_step == 'Out For Delivery' %}current{% elif order.flow_step == 'Delivered' %}done{% endif %}">Out For Delivery</div>
+                    <div class="dp-step-arrow"></div>
+                    <div class="dp-step-label {% if order.flow_step == 'Delivered' %}current{% endif %}">Delivered</div>
+                </div>
+                {% if order.flow_terminal %}
+                <p class="dp-inline-hint danger">Terminal Status: {{ order.flow_terminal }}</p>
+                {% endif %}
+                {% if order.can_update_status %}
+                <form method="post" action="{% url 'delivery_update_order_status' order.id %}" enctype="multipart/form-data" class="dp-form">
+                    {% csrf_token %}
+                    <div class="mb-2">
+                        <label class="form-label">Status</label>
+                        <select name="status_name" class="form-select">
+                            <option value="{{ order.current_status_display|default:order.status_name }}" selected>Current: {{ order.current_status_display|default:order.status_name }}</option>
+                            {% for status_value in order.allowed_status_values %}
+                            {% if status_value != order.current_status_display %}
+                            <option value="{{ status_value }}">{{ status_value }}</option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% if order.can_update_payment_status %}
+                    <div class="mb-2">
+                        <label class="form-label">Payment Status (COD)</label>
+                        <select name="payment_status" class="form-select">
+                            <option value="">Keep current: {{ order.payment_status }}</option>
+                            {% for pay_status in order.allowed_payment_status_values %}
+                            {% if pay_status != order.payment_status %}
+                            <option value="{{ pay_status }}">{{ pay_status }}</option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% endif %}
+                    <div class="mb-2">
+                        <label class="form-label">Customer OTP (required for Delivered/Cancelled)</label>
+                        <input type="text" name="delivery_otp" maxlength="6" class="form-control" placeholder="Enter customer OTP">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Delivery Note</label>
+                        <textarea name="delivery_notes" rows="2" class="form-control" placeholder="Add a note (optional)"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Delivery Photo (optional)</label>
+                        <input type="file" name="delivery_photo" class="form-control" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn dp-btn-primary">Update Status</button>
+                </form>
+                {% else %}
+                <p class="mb-0 text-muted">Order completed. Status change permission is locked.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

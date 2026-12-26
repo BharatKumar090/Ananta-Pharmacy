@@ -1,0 +1,136 @@
+{% extends 'account/base.html' %}
+{% load static %}
+{% block panel_content %}
+<section class="space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Welcome back, {{ account_user.u_name|default:'Customer' }} 👋</h2>
+            <p class="mt-1 text-slate-600 dark:text-slate-300">Track orders, manage prescriptions, and shop medicines faster from one place.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-brand/10 px-4 py-2 text-sm font-semibold text-brand">
+            <i class="fas fa-bolt"></i>
+            Quick access enabled
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <article class="rounded-xl3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-card transition hover:-translate-y-1 hover:shadow-soft">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-600 dark:text-slate-300">Total Orders</span>
+                <span class="h-10 w-10 rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 inline-flex items-center justify-center"><i class="fas fa-box-open"></i></span>
+            </div>
+            <div class="mt-3 text-3xl font-bold">{{ total_orders|default:0 }}</div>
+        </article>
+        <article class="rounded-xl3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-card transition hover:-translate-y-1 hover:shadow-soft">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-600 dark:text-slate-300">Pending Orders</span>
+                <span class="h-10 w-10 rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 inline-flex items-center justify-center"><i class="fas fa-hourglass-half"></i></span>
+            </div>
+            <div class="mt-3 text-3xl font-bold">{{ pending_orders|default:0 }}</div>
+        </article>
+        <article class="rounded-xl3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-card transition hover:-translate-y-1 hover:shadow-soft">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-600 dark:text-slate-300">Prescriptions</span>
+                <span class="h-10 w-10 rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300 inline-flex items-center justify-center"><i class="fas fa-file-medical"></i></span>
+            </div>
+            <div class="mt-3 text-3xl font-bold">{{ total_prescriptions|default:0 }}</div>
+        </article>
+        <article class="rounded-xl3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-card transition hover:-translate-y-1 hover:shadow-soft">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-600 dark:text-slate-300">Notifications</span>
+                <span class="h-10 w-10 rounded-xl bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300 inline-flex items-center justify-center"><i class="fas fa-bell"></i></span>
+            </div>
+            <div class="mt-3 text-3xl font-bold">{{ unread_notification_count|default:0 }}</div>
+        </article>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+        <section class="xl:col-span-2 rounded-xl3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-card">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 px-5 py-4">
+                <h3 class="text-lg font-bold">Recent Orders</h3>
+                <a href="{% url 'account_orders' %}" data-account-ajax-link class="text-sm font-semibold text-brand hover:text-branddark">View all</a>
+            </div>
+            <div class="overflow-x-auto account-scrollbar">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
+                        <tr>
+                            <th class="px-4 py-3 text-left font-semibold">Order ID</th>
+                            <th class="px-4 py-3 text-left font-semibold">Date</th>
+                            <th class="px-4 py-3 text-left font-semibold">Status</th>
+                            <th class="px-4 py-3 text-left font-semibold">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr class="border-t border-slate-100 dark:border-slate-700/70 hover:bg-slate-50/80 dark:hover:bg-slate-800/60 transition">
+                            <td class="px-4 py-3 font-semibold">
+                                {% if order.order_uid %}
+                                    <a href="{% url 'order_detail' order.order_uid %}" class="hover:text-brand">{{ order.order_uid }}</a>
+                                {% else %}
+                                    #{{ order.id }}
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3 text-slate-600 dark:text-slate-300">{{ order.order_date|date:'d M Y, h:i A' }}</td>
+                            <td class="px-4 py-3">
+                                {% with status=order.status_id.status_name|lower %}
+                                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold {% if 'cancel' in status or 'failed' in status or 'return' in status %}bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300{% elif 'pending' in status or 'processing' in status or 'out for' in status or 'confirm' in status %}bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300{% else %}bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300{% endif %}">
+                                    {{ order.status_id.status_name }}
+                                </span>
+                                {% endwith %}
+                            </td>
+                            <td class="px-4 py-3 font-bold">&#8377;{{ order.final_amount|default:order.amount|floatformat:2 }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="px-4 py-8 text-center text-slate-500">No recent orders yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-quick-actions rounded-xl3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-card">
+            <h3 class="text-lg font-bold">Quick Actions</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Complete your most common tasks in one click.</p>
+            <div class="mt-4 space-y-3">
+                <a href="{% url 'product' %}" class="quick-action-btn quick-action-btn-primary">
+                    <i class="fas fa-pills"></i> Shop Medicines
+                </a>
+                <a href="{% url 'prescription' %}" class="quick-action-btn">
+                    <i class="fas fa-upload"></i> Upload Prescription
+                </a>
+                <a href="{% url 'account_prescriptions' %}" data-account-ajax-link class="quick-action-btn">
+                    <i class="fas fa-history"></i> Track Prescriptions
+                </a>
+                <a href="{% url 'account_notifications' %}" data-account-ajax-link class="quick-action-btn">
+                    <i class="fas fa-bell"></i> View Notifications
+                </a>
+                <a href="{% url 'my_return_requests' %}" class="quick-action-btn">
+                    <i class="fas fa-undo-alt"></i> Return Requests
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <section class="rounded-xl3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-card">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 px-5 py-4">
+            <h3 class="text-lg font-bold">Latest Notifications</h3>
+            <a href="{% url 'account_notifications' %}" data-account-ajax-link class="text-sm font-semibold text-brand hover:text-branddark">View all</a>
+        </div>
+        <div class="divide-y divide-slate-100 dark:divide-slate-700/70">
+            {% for notice in recent_notifications %}
+            <div class="px-5 py-4">
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-semibold">{{ notice.title }}</h4>
+                    <span class="text-xs text-slate-500">{{ notice.created_at|date:'d M Y, h:i A' }}</span>
+                </div>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line">{{ notice.message }}</p>
+            </div>
+            {% empty %}
+            <div class="px-5 py-6 text-sm text-slate-500">No notifications yet.</div>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

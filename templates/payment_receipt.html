@@ -1,0 +1,91 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Payment Receipt | Ananta Pharmacy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/payment-receipt.css' %}">
+</head>
+<body class="receipt-page">
+    {% include 'header.html' %}
+    <div class="ltn__utilize-overlay"></div>
+
+    <section class="receipt-shell mb-120">
+        <div class="container">
+            <div class="receipt-card">
+                <div class="receipt-header">
+                    <div class="brand-wrap">
+                        <img src="{% static 'img/favicon.png' %}" alt="Ananta Pharmacy" class="brand-logo">
+                        <div>
+                            <h1 class="brand-title">Ananta Pharmacy</h1>
+                            <p class="brand-subtitle">Payment Receipt</p>
+                        </div>
+                    </div>
+                    <span class="status-badge {{ payment_status_class }}">{{ payment_status_label }}</span>
+                </div>
+
+                <div class="receipt-section">
+                    <h2>Payment Information</h2>
+                    <div class="receipt-grid">
+                        <div class="item">
+                            <span>Payment ID</span>
+                            <strong class="emphasis">{{ payment_reference }}</strong>
+                        </div>
+                        <div class="item">
+                            <span>Payment Method</span>
+                            <strong>Razorpay (ONLINE)</strong>
+                        </div>
+                        <div class="item">
+                            <span>Paid Amount</span>
+                            <strong class="amount">&#8377;{{ paid_amount|floatformat:2 }}</strong>
+                        </div>
+                        <div class="item">
+                            <span>Date &amp; Time</span>
+                            <strong>{{ payment_datetime|date:'d M Y, h:i A' }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="receipt-section">
+                    <h2>Order Information</h2>
+                    <div class="receipt-grid one-col">
+                        <div class="item">
+                            <span>Order ID</span>
+                            <strong>{{ order.order_uid }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="receipt-section">
+                    <h2>Customer Details</h2>
+                    <div class="receipt-grid">
+                        <div class="item">
+                            <span>Customer Name</span>
+                            <strong>{{ order.customer_name|default:order.u_id.u_name|default:'-' }}</strong>
+                        </div>
+                        <div class="item">
+                            <span>Email</span>
+                            <strong>{{ order.customer_email|default:order.u_id.email|default:'-' }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="receipt-footer">
+                    <p>Thank you for shopping with Ananta Pharmacy.</p>
+                    <p>Need help? Contact us at <a href="mailto:support@anantapharmacy.com">support@anantapharmacy.com</a></p>
+                </div>
+
+                <div class="receipt-actions">
+                    <a href="{% url 'order_payment_receipt_pdf' order.order_uid %}" class="btn-main"><i class="fas fa-download"></i> Download Receipt</a>
+                    <a href="{% url 'order_detail' order.order_uid %}" class="btn-soft"><i class="fas fa-arrow-left"></i> Back to Order Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+</body>
+</html>

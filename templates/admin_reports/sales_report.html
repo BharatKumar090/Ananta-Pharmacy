@@ -1,0 +1,237 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Sales Report | Ananta Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/admin-reports.css' %}">
+
+</head>
+<body class="reports-page">
+<section class="reports-shell">
+    <div class="container">
+        <div class="rp-hero">
+            <h2>Sales Report</h2>
+            <p class="rp-sub">Revenue analysis, sales trends and category-wise breakdown.</p>
+            <div class="rp-actions">
+                <a href="{% url 'admin_reports_dashboard' %}" class="rp-btn">Dashboard</a>
+                <a href="/admin/" class="rp-btn-outline">Admin Home</a>
+            </div>
+        </div>
+
+        <div class="rp-summary">
+            <div class="rp-summary-left">
+                <span class="rp-badge">Total Records: {{ record_counts.total }}</span>
+                <span class="rp-badge secondary">Filtered Records: {{ record_counts.filtered }}</span>
+            </div>
+            <div class="rp-meta">Last generated: {% now "d M Y, h:i A" %}</div>
+        </div>
+
+        <div class="rp-nav rp-nav-spaced">
+            <a href="{% url 'admin_sales_report' %}" class="is-active">Sales</a>
+            <a href="{% url 'admin_orders_report' %}">Orders</a>
+            <a href="{% url 'admin_stock_report' %}">Stock</a>
+            <a href="{% url 'admin_users_report' %}">Users</a>
+            <a href="{% url 'admin_products_report' %}">Products</a>
+            <a href="{% url 'admin_product_expiry_report' %}">Product Status</a>
+            <a href="{% url 'admin_expired_products_report' %}">Expired</a>
+        </div>
+
+        <div class="rp-filter">
+            <form method="get" id="reportFilterForm">
+                <div class="rp-filter-grid">
+                    <div>
+                        <label>Start Date</label>
+                        <input type="date" name="start_date" class="form-control" value="{{ filters.start_date }}">
+                    </div>
+                    <div>
+                        <label>End Date</label>
+                        <input type="date" name="end_date" class="form-control" value="{{ filters.end_date }}">
+                    </div>
+                    <div>
+                        <label>Order Status</label>
+                        <select name="order_status" class="form-select">
+                            <option value="">All</option>
+                            <option value="Pending" {% if filters.order_status == 'Pending' %}selected{% endif %}>Pending</option>
+                            <option value="Confirmed" {% if filters.order_status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                            <option value="Processing" {% if filters.order_status == 'Processing' %}selected{% endif %}>Processing</option>
+                            <option value="Delivered" {% if filters.order_status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Category</label>
+                        <select name="category_id" class="form-select">
+                            <option value="">All Categories</option>
+                            {% for category in category_options %}
+                            <option value="{{ category.id }}" {% if filters.category_id == category.id|stringformat:'s' %}selected{% endif %}>{{ category.cat_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="rp-chip-row">
+                    <button type="button" class="rp-chip" data-quick-range="7">Last 7 days</button>
+                    <button type="button" class="rp-chip" data-quick-range="30">Last 30 days</button>
+                    <button type="button" class="rp-chip" data-quick-range="90">Last 90 days</button>
+                    <button type="submit" class="rp-chip rp-chip-primary">Apply Filters</button>
+                    <a href="{% url 'admin_report_export' 'sales' %}?format=csv{% if query_string %}&{{ query_string }}{% endif %}" class="rp-chip rp-chip-link">Download CSV</a>
+                    <a href="{% url 'admin_report_export' 'sales' %}{% if query_string %}?{{ query_string }}{% endif %}" class="rp-chip rp-chip-excel rp-chip-link">Download Excel</a>
+                    <a href="{% url 'admin_sales_report' %}" class="rp-chip rp-chip-link">Reset</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="rp-card-grid">
+            <div class="rp-stat"><span class="k">Total Revenue</span><span class="v">&#8377;{{ sales_summary.total_revenue|floatformat:2 }}</span></div>
+            <div class="rp-stat"><span class="k">Total Orders</span><span class="v">{{ sales_summary.total_orders }}</span></div>
+            <div class="rp-stat"><span class="k">Average Order Value</span><span class="v">&#8377;{{ sales_summary.average_order_value|floatformat:2 }}</span></div>
+        </div>
+
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>Sales Trends</h4>
+            </div>
+            <div class="rp-charts-2">
+                <div class="rp-chart-card"><canvas id="salesPerDayChart"></canvas></div>
+                <div class="rp-chart-card"><canvas id="salesPerMonthChart"></canvas></div>
+            </div>
+        </section>
+
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>Category-wise Sales Breakdown</h4>
+            </div>
+            <div class="rp-table-wrap">
+                <table class="rp-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th><th>Revenue</th><th>Units Sold</th><th>Orders</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cat_sale in category_sales %}
+                        <tr>
+                            <td>{{ cat_sale.pro_id__subcat_id__cat_id__cat_name|default:'Uncategorized' }}</td>
+                            <td>&#8377;{{ cat_sale.total_revenue|floatformat:2 }}</td>
+                            <td>{{ cat_sale.units_sold }}</td>
+                            <td>{{ cat_sale.orders_count }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center">No sales data found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="rp-section">
+            <div class="rp-head">
+                <h4>Recent Orders</h4>
+            </div>
+            <div class="rp-table-wrap">
+                <table class="rp-table">
+                    <thead>
+                        <tr>
+                            <th>Order UID</th><th>Customer</th><th>Date</th><th>Amount</th><th>Final Amount</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in order_rows %}
+                        <tr>
+                            <td>{{ order.order_uid }}</td>
+                            <td>{{ order.customer_name }}</td>
+                            <td>{{ order.order_date|date:'d M Y, h:i A' }}</td>
+                            <td>&#8377;{{ order.amount|floatformat:2 }}</td>
+                            <td>&#8377;{{ order.final_amount|floatformat:2 }}</td>
+                            <td>
+                                {% with s=order.status_id__status_name|default:''|lower %}
+                                    {% if s == 'delivered' or s == 'completed' or s == 'confirmed' %}
+                                        <span class="rp-pill success">{{ order.status_id__status_name }}</span>
+                                    {% elif s == 'processing' or s == 'shipped' or s == 'out for delivery' %}
+                                        <span class="rp-pill info">{{ order.status_id__status_name }}</span>
+                                    {% elif s == 'pending' or s == 'picked up' or s == 'waiting for prescription' %}
+                                        <span class="rp-pill warn">{{ order.status_id__status_name }}</span>
+                                    {% elif s == 'cancelled' or s == 'returned' or s == 'delivery failed' %}
+                                        <span class="rp-pill danger">{{ order.status_id__status_name }}</span>
+                                    {% else %}
+                                        <span class="rp-pill neutral">{{ order.status_id__status_name|default:'-' }}</span>
+                                    {% endif %}
+                                {% endwith %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="text-center">No orders found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartData = {{ charts_json|safe }};
+
+    function baseOptions() {
+        return {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { boxWidth: 14 } }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(16,42,67,0.08)' } },
+                x: { grid: { display: false } }
+            }
+        };
+    }
+
+    function chartLine(id, labels, values, label) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new Chart(el, {
+            type: 'line',
+            data: { labels, datasets: [{ label, data: values, borderColor: '#0f9d8a', backgroundColor: 'rgba(15,157,138,0.14)', tension: 0.28, fill: true }] },
+            options: baseOptions()
+        });
+    }
+
+    function chartBar(id, labels, values, label) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new Chart(el, {
+            type: 'bar',
+            data: { labels, datasets: [{ label, data: values, backgroundColor: '#1f6fb2', borderRadius: 8 }] },
+            options: baseOptions()
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (chartData.sales_per_day) {
+            chartLine('salesPerDayChart', chartData.sales_per_day.labels, chartData.sales_per_day.values, 'Daily Sales');
+        }
+        if (chartData.sales_per_month) {
+            chartLine('salesPerMonthChart', chartData.sales_per_month.labels, chartData.sales_per_month.values, 'Monthly Sales');
+        }
+    });
+
+    // Quick date range
+    document.querySelectorAll('[data-quick-range]').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const days = parseInt(this.dataset.quickRange);
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() - days);
+            document.querySelector('[name="start_date"]').value = startDate.toISOString().split('T')[0];
+            document.querySelector('[name="end_date"]').value = new Date().toISOString().split('T')[0];
+            document.getElementById('reportFilterForm').submit();
+        });
+    });
+</script>
+</body>
+</html>
+
+

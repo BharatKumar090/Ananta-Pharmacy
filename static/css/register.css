@@ -1,0 +1,201 @@
+/* Advanced transparent auth UI shared by login/register */
+.auth-page .ltn__login-area {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 70px 0;
+}
+
+.auth-page .ltn__login-area::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transform: scale(1.05);
+    filter: saturate(1.08) contrast(1.08);
+    z-index: -3;
+}
+
+.auth-page .ltn__login-area::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 12% 12%, rgba(33, 211, 146, 0.22) 0%, transparent 36%),
+        radial-gradient(circle at 90% 78%, rgba(12, 132, 105, 0.20) 0%, transparent 42%),
+        linear-gradient(140deg, rgba(4, 22, 32, 0.68) 0%, rgba(5, 37, 48, 0.58) 45%, rgba(8, 20, 35, 0.78) 100%);
+    z-index: -2;
+}
+
+.auth-page .ltn__login-area .container {
+    position: relative;
+    z-index: 2;
+}
+
+.auth-page .section-title-area {
+    margin-bottom: 26px;
+}
+
+.auth-page .section-title-area .section-title {
+    color: #f4fffb;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+}
+
+.auth-page .section-title-area p {
+    color: rgba(235, 255, 250, 0.86);
+    max-width: 680px;
+    margin: 10px auto 0;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.auth-page .auth-panel {
+    position: relative;
+    height: 100%;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%);
+    box-shadow: 0 26px 72px rgba(1, 13, 23, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    padding: 34px;
+    color: #f7fffb;
+}
+
+.auth-page .auth-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.18) 0%, transparent 36%);
+}
+
+.auth-page .auth-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-page .auth-side h4 {
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.auth-page .auth-side p {
+    color: rgba(236, 255, 248, 0.9);
+    line-height: 1.7;
+}
+
+.auth-page .ltn__form-box .form-group label {
+    color: #effff8;
+    font-weight: 700;
+}
+
+.auth-page .ltn__form-box input[type="text"],
+.auth-page .ltn__form-box input[type="email"],
+.auth-page .ltn__form-box input[type="password"],
+.auth-page .ltn__form-box input[type="tel"] {
+    width: 100%;
+    margin-bottom: 0;
+    border-radius: 14px;
+    border: 1px solid rgba(236, 255, 248, 0.45);
+    background: rgba(255, 255, 255, 0.16);
+    color: #f7fffb;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.auth-page .ltn__form-box input::placeholder {
+    color: rgba(230, 255, 245, 0.8);
+    font-style: normal;
+}
+
+.auth-page .ltn__form-box input:focus {
+    outline: none;
+    border-color: rgba(146, 255, 213, 0.92);
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 0 0 4px rgba(82, 218, 166, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+}
+
+.auth-page .password-input-wrapper {
+    position: relative;
+}
+
+.auth-page .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    color: rgba(234, 255, 248, 0.95);
+    cursor: pointer;
+}
+
+.auth-page .theme-btn-1.btn {
+    border-radius: 999px;
+    border: 0;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #0bd08b 0%, #0a8565 100%);
+    color: #ffffff;
+    box-shadow: 0 18px 34px rgba(4, 105, 83, 0.42);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.auth-page .theme-btn-1.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.03);
+    box-shadow: 0 24px 38px rgba(4, 105, 83, 0.5);
+}
+
+.auth-page .black-btn {
+    border: 1px solid rgba(226, 255, 245, 0.6);
+    background: rgba(6, 45, 56, 0.38);
+}
+
+.auth-page .go-to-btn a,
+.auth-page .by-agree a {
+    color: #e8fff4;
+}
+
+.auth-page .error-message,
+.auth-page small[id$="_error"] {
+    color: #ffd1d7 !important;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.auth-page .required::after {
+    content: " *";
+    color: #ffd1d7;
+}
+
+@media (max-width: 991px) {
+    .auth-page .ltn__login-area {
+        min-height: auto;
+        padding: 46px 0 56px;
+    }
+
+    .auth-page .ltn__login-area::before {
+        background-attachment: scroll;
+    }
+
+    .auth-page .auth-panel {
+        padding: 24px 20px;
+        border-radius: 18px;
+    }
+
+    .auth-page .auth-side {
+        margin-top: 20px;
+    }
+}

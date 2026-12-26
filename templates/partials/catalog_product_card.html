@@ -1,0 +1,87 @@
+{% load static %}
+<article class="catalog-card">
+    <div class="catalog-card-media">
+        {% if product.is_prescription_required %}
+            <span class="catalog-badge rx">Rx</span>
+        {% else %}
+            <span class="catalog-badge otc">OTC</span>
+        {% endif %}
+        {% if product.active_offer and product.offer_label %}
+            <span class="catalog-badge offer">{{ product.offer_label }}</span>
+        {% elif product.active_offer %}
+            <span class="catalog-badge offer">Offer</span>
+        {% endif %}
+        <a href="{% url 'product_detail' product.id %}">
+            {% if product.pro_image %}
+                <img src="{{ product.pro_image.url }}" alt="{{ product.pro_name }}">
+            {% else %}
+                <img src="{% static 'img/product/placeholder.png' %}" alt="{{ product.pro_name }}">
+            {% endif %}
+        </a>
+        <div class="catalog-hover-tools {% if product.active_offer %}has-offer{% endif %}">
+            <a href="{% url 'product_detail' product.id %}" title="View Product" aria-label="View Product">
+                <i class="far fa-eye"></i>
+            </a>
+            <form method="post" action="{% url 'add_to_wishlist' product.id %}" data-wishlist-form="1" data-product-id="{{ product.id }}">
+                {% csrf_token %}
+                <input type="hidden" name="mode" value="toggle">
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                {% with product_key=product.id|stringformat:"s" %}
+                    <button type="submit" class="wishlist-btn {% if request.session.wishlist and product_key in request.session.wishlist %}is-active{% endif %}" title="{% if request.session.wishlist and product_key in request.session.wishlist %}Remove from Wishlist{% else %}Add to Wishlist{% endif %}" aria-label="{% if request.session.wishlist and product_key in request.session.wishlist %}Remove from Wishlist{% else %}Add to Wishlist{% endif %}">
+                        <i class="{% if request.session.wishlist and product_key in request.session.wishlist %}fas{% else %}far{% endif %} fa-heart"></i>
+                    </button>
+                {% endwith %}
+            </form>
+        </div>
+    </div>
+    <div class="catalog-card-info">
+        <small class="catalog-card-category">{{ product.subcat_id.cat_id.cat_name }}</small>
+        <h3><a href="{% url 'product_detail' product.id %}">{{ product.pro_name }}</a></h3>
+        <p class="catalog-card-meta">
+            {{ product.display_pack_size|default:"1 pack" }} |
+            {{ product.brand_name|default:product.manufacturer_name|default:"Ananta" }}
+        </p>
+
+        <div class="catalog-card-price">
+            {% if product.active_offer and product.discounted_price %}
+                <strong>&#8377;{{ product.discounted_price|floatformat:2 }}</strong>
+                <span>&#8377;{{ product.pro_price|floatformat:2 }}</span>
+            {% else %}
+                <strong>&#8377;{{ product.pro_price|floatformat:2 }}</strong>
+            {% endif %}
+        </div>
+
+        <div class="catalog-card-actions">
+            <div class="qty-control" data-max="{% if product.stock_quantity > 0 %}{% if product.stock_quantity < 25 %}{{ product.stock_quantity }}{% else %}25{% endif %}{% else %}1{% endif %}">
+                <button type="button" class="qty-btn" data-action="decrease" aria-label="Decrease quantity" {% if product.is_out_of_stock or product.stock_quantity <= 0 %}disabled{% endif %}>-</button>
+                <input
+                    type="number"
+                    min="1"
+                    max="{% if product.stock_quantity > 0 %}{% if product.stock_quantity < 25 %}{{ product.stock_quantity }}{% else %}25{% endif %}{% else %}1{% endif %}"
+                    value="1"
+                    class="qty-input"
+                    {% if product.is_out_of_stock or product.stock_quantity <= 0 %}disabled{% endif %}
+                >
+                <button type="button" class="qty-btn" data-action="increase" aria-label="Increase quantity" {% if product.is_out_of_stock or product.stock_quantity <= 0 %}disabled{% endif %}>+</button>
+            </div>
+            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="force_cart" value="1">
+                <input type="hidden" name="quantity" value="1" class="qty-hidden">
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" class="add-btn" {% if product.is_out_of_stock or product.stock_quantity <= 0 %}disabled{% endif %}>
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </form>
+            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="buy_now" value="1">
+                <input type="hidden" name="quantity" value="1" class="qty-hidden">
+                <input type="hidden" name="next" value="{% url 'checkout' %}">
+                <button type="submit" class="buy-btn" {% if product.is_out_of_stock or product.stock_quantity <= 0 %}disabled{% endif %}>
+                    <i class="fas fa-credit-card"></i> Buy Now
+                </button>
+            </form>
+        </div>
+    </div>
+</article>

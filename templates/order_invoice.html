@@ -1,0 +1,116 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Invoice {{ order.order_uid }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include 'headlink.html' %}
+    <link rel="stylesheet" href="{% static 'css/orders.css' %}">
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff !important; }
+        }
+    </style>
+</head>
+<body class="orders-page">
+    {% if not is_admin_user %}
+        {% include 'header.html' %}
+    {% endif %}
+
+    <section class="orders-shell mb-120">
+        <div class="container">
+            <div class="order-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h3>GST Invoice</h3>
+                        <p class="order-muted mb-0">Ananta Pharmacy</p>
+                    </div>
+                    <div class="no-print">
+                        <button onclick="window.print()" class="btn-main"><i class="fas fa-print"></i> Print</button>
+                    </div>
+                </div>
+
+                <div class="order-grid">
+                    <div class="meta"><span>Invoice Number</span><strong>{{ order.invoice_number|default:order.order_uid }}</strong></div>
+                    <div class="meta"><span>Order UID</span><strong>{{ order.order_uid }}</strong></div>
+                    <div class="meta"><span>Order Date</span><strong>{{ order.order_date|date:'d M Y, h:i A' }}</strong></div>
+                    <div class="meta"><span>Customer</span><strong>{{ order.customer_name|default:order.u_id.u_name }}</strong></div>
+                    <div class="meta"><span>Email</span><strong>{{ order.customer_email|default:order.u_id.email }}</strong></div>
+                    <div class="meta"><span>Payment Method</span><strong>{{ order.payment_method }}</strong></div>
+                    <div class="meta"><span>Payment Status</span><strong>{{ order.payment_status }}</strong></div>
+                </div>
+
+                <div class="order-card" style="padding:12px; margin-bottom: 12px;">
+                    <span class="order-muted">Delivery Address</span>
+                    <p style="margin: 6px 0 0; color:#14334a;">{{ order.delivery_address|default:'Not available' }}</p>
+                </div>
+
+                <div class="orders-table-wrap">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>SKU</th>
+                                <th>Qty</th>
+                                <th>Unit Price</th>
+                                <th>Discount</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order_items %}
+                            <tr>
+                                <td>{{ item.pro_id.pro_name }}</td>
+                                <td>{{ item.pro_id.pro_code }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>&#8377;{{ item.unit_price|floatformat:2 }}</td>
+                                <td>&#8377;{{ item.discount|floatformat:2 }}</td>
+                                <td>&#8377;{{ item.amount|floatformat:2 }}</td>
+                            </tr>
+                            {% endfor %}
+                            <tr>
+                                <td colspan="5" class="text-end"><strong>Subtotal</strong></td>
+                                <td><strong>&#8377;{{ order.amount|floatformat:2 }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" class="text-end"><strong>Discount</strong></td>
+                                <td><strong>&#8377;{{ order.discount_amount|floatformat:2 }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" class="text-end"><strong>Total GST (5%)</strong></td>
+                                <td><strong>&#8377;{{ order.tax_amount|floatformat:2 }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" class="text-end"><strong>CGST (2.5%)</strong></td>
+                                <td><strong>&#8377;{{ cgst_amount|default:0|floatformat:2 }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" class="text-end"><strong>SGST (2.5%)</strong></td>
+                                <td><strong>&#8377;{{ sgst_amount|default:0|floatformat:2 }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" class="text-end"><strong>Delivery Fee</strong></td>
+                                <td><strong>&#8377;{{ order.delivery_fee|floatformat:2 }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" class="text-end"><strong>Final Amount</strong></td>
+                                <td><strong>&#8377;{{ order.final_amount|floatformat:2 }}</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if not is_admin_user %}
+        {% include 'footer.html' %}
+    {% endif %}
+</body>
+</html>
+
+
+
+

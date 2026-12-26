@@ -1,0 +1,27 @@
+{% extends "delivery_panel/base.html" %}
+
+{% block title %}Out For Delivery{% endblock %}
+{% block page_title %}Out For Delivery{% endblock %}
+
+{% block content %}
+<div class="dp-live-strip" data-live-track="1" data-live-interval="10000" data-live-url="{% url 'delivery_live_status' %}">
+    Live tracking is ON. Status updates sync automatically every 10 seconds.
+</div>
+<div class="dp-page-head">
+    <div>
+        <div class="dp-section-title">Out For Delivery</div>
+        <p class="dp-section-sub">Complete active trips with OTP/photo verification and instant status sync.</p>
+    </div>
+    <span class="dp-status-badge primary">On route</span>
+</div>
+
+{% if orders %}
+<div class="dp-orders-grid">
+    {% for order in orders %}
+        {% include "delivery_panel/partials/order_card.html" with order=order allow_next_step=True %}
+    {% endfor %}
+</div>
+{% else %}
+<div class="dp-empty-card">No orders currently out for delivery.</div>
+{% endif %}
+{% endblock %}
