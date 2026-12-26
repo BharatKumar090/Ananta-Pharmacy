@@ -3,7 +3,7 @@ services:
     name: ananta-pharmacy
     runtime: python
     plan: free
-    region: singapore
+    region: oregon
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py seed_catalog
     startCommand: gunicorn Ananta.wsgi:application
     healthCheckPath: /
@@ -39,5 +39,6 @@ services:
 databases:
   - name: ananta-pharmacy-db
     plan: free
+    region: oregon
     databaseName: ananta_pharmacy
     user: ananta
