@@ -1,1435 +1,1427 @@
 [
-{
-  "model": "anantaapp.category",
-  "pk": 17,
-  "fields": {
-    "cat_name": "Tablets",
-    "cat_image": "",
-    "is_active": false
-  }
-},
-{
-  "model": "anantaapp.category",
-  "pk": 18,
-  "fields": {
-    "cat_name": "Capsules",
-    "cat_image": "",
-    "is_active": false
-  }
-},
-{
-  "model": "anantaapp.category",
-  "pk": 19,
-  "fields": {
-    "cat_name": "Syrups",
-    "cat_image": "category/medicine_FLXYuPF.gif",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.category",
-  "pk": 20,
-  "fields": {
-    "cat_name": "Injections",
-    "cat_image": "category/syringe.gif",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.category",
-  "pk": 21,
-  "fields": {
-    "cat_name": "Drops",
-    "cat_image": "category/eye-drops.gif",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.category",
-  "pk": 22,
-  "fields": {
-    "cat_name": "Creame & Ointments",
-    "cat_image": "category/cream-and-tube.gif",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.category",
-  "pk": 23,
-  "fields": {
-    "cat_name": "Medicines",
-    "cat_image": "category/medicine_2.gif",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.category",
-  "pk": 24,
-  "fields": {
-    "cat_name": "Surgical Items",
-    "cat_image": "category/face-mask_1.gif",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.category",
-  "pk": 25,
-  "fields": {
-    "cat_name": "Medical Supplies",
-    "cat_image": "category/medicine_3.gif",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 42,
-  "fields": {
-    "cat_id": 19,
-    "subcat_name": "General Syp",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 44,
-  "fields": {
-    "cat_id": 19,
-    "subcat_name": "Digestive",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 46,
-  "fields": {
-    "cat_id": 19,
-    "subcat_name": "Kids Syp",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 53,
-  "fields": {
-    "cat_id": 20,
-    "subcat_name": "Iv Fludes",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 56,
-  "fields": {
-    "cat_id": 21,
-    "subcat_name": "Eye",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 57,
-  "fields": {
-    "cat_id": 21,
-    "subcat_name": "Ear",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 59,
-  "fields": {
-    "cat_id": 21,
-    "subcat_name": "Kids Drop",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 61,
-  "fields": {
-    "cat_id": 17,
-    "subcat_name": "Pain Relief",
-    "is_active": false
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 66,
-  "fields": {
-    "cat_id": 17,
-    "subcat_name": "Diabetes",
-    "is_active": false
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 69,
-  "fields": {
-    "cat_id": 24,
-    "subcat_name": "Stitchless",
-    "is_active": false
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 71,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "Gloves",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 72,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "Face Mask",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 73,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "Cotton & Gauze",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 74,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "Bandages & Tapes",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 75,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "BP Monitor",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 76,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "First Aid Kit",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 77,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "IV Set",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 78,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "Cannula",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 80,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "First Aid",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 81,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "Protection",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 82,
-  "fields": {
-    "cat_id": 24,
-    "subcat_name": "Surgical",
-    "is_active": false
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 84,
-  "fields": {
-    "cat_id": 20,
-    "subcat_name": "Normal Inj",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 86,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "Devices",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 87,
-  "fields": {
-    "cat_id": 17,
-    "subcat_name": "Cold",
-    "is_active": false
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 89,
-  "fields": {
-    "cat_id": 22,
-    "subcat_name": "Skin & Derma",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 90,
-  "fields": {
-    "cat_id": 22,
-    "subcat_name": "Fungal Infection",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 94,
-  "fields": {
-    "cat_id": 17,
-    "subcat_name": "General",
-    "is_active": false
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 95,
-  "fields": {
-    "cat_id": 18,
-    "subcat_name": "General",
-    "is_active": false
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 97,
-  "fields": {
-    "cat_id": 21,
-    "subcat_name": "Nasal",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 126,
-  "fields": {
-    "cat_id": 25,
-    "subcat_name": "General",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 144,
-  "fields": {
-    "cat_id": 24,
-    "subcat_name": "Surgical Blades",
-    "is_active": false
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 145,
-  "fields": {
-    "cat_id": 23,
-    "subcat_name": "Vitamins",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 158,
-  "fields": {
-    "cat_id": 22,
-    "subcat_name": "Pain Killer Tube",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 159,
-  "fields": {
-    "cat_id": 22,
-    "subcat_name": "Antibiotic Tube",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 160,
-  "fields": {
-    "cat_id": 24,
-    "subcat_name": "Gloves & Mask",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 161,
-  "fields": {
-    "cat_id": 24,
-    "subcat_name": "Syringe & Needles",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 162,
-  "fields": {
-    "cat_id": 24,
-    "subcat_name": "Suture",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 163,
-  "fields": {
-    "cat_id": 24,
-    "subcat_name": "Ortho All Belts",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 164,
-  "fields": {
-    "cat_id": 20,
-    "subcat_name": "Antibiotics inj",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 165,
-  "fields": {
-    "cat_id": 20,
-    "subcat_name": "Pain Killer Inj",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 166,
-  "fields": {
-    "cat_id": 20,
-    "subcat_name": "Vitamins Inj",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 167,
-  "fields": {
-    "cat_id": 20,
-    "subcat_name": "Insulin Inj",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 168,
-  "fields": {
-    "cat_id": 20,
-    "subcat_name": "Vaccine",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 169,
-  "fields": {
-    "cat_id": 20,
-    "subcat_name": "Emergency Inj",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 170,
-  "fields": {
-    "cat_id": 21,
-    "subcat_name": "Vitamins Drop",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 171,
-  "fields": {
-    "cat_id": 19,
-    "subcat_name": "Liver Tonic",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 172,
-  "fields": {
-    "cat_id": 19,
-    "subcat_name": "Ayurvedic and Herbal",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 173,
-  "fields": {
-    "cat_id": 19,
-    "subcat_name": "Multivitamins",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 174,
-  "fields": {
-    "cat_id": 19,
-    "subcat_name": "Allergic syp",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 175,
-  "fields": {
-    "cat_id": 23,
-    "subcat_name": "Antibiotics",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 176,
-  "fields": {
-    "cat_id": 23,
-    "subcat_name": "Allergic",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 177,
-  "fields": {
-    "cat_id": 23,
-    "subcat_name": "Diabetes",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 178,
-  "fields": {
-    "cat_id": 23,
-    "subcat_name": "Heart & BP",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.subcategory",
-  "pk": 179,
-  "fields": {
-    "cat_id": 23,
-    "subcat_name": "General",
-    "is_active": true
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 19,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 179,
-    "pro_code": "PCM650",
-    "pro_name": "Paracetamol 650mg Tablet",
-    "pro_desc": "Used for relief from fever and mild to moderate pain such as headache, body ache, and toothache. Safe when taken as prescribed.",
-    "pro_price": "35.00",
-    "pro_unit": "Strip of 15 tablets",
-    "pro_image": "images/PCM650.png",
-    "brand_name": "Paracetamol 650mg",
-    "manufacturer_name": "Paracetamol 650mg",
-    "salt_composition": "Paracetamol 650 mg",
-    "pack_size": "1 strip of 15 tablets",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Paracetamol 650mg Tablet is listed under Medicines / General for easy discovery and comparison.\r\nPack size: 1 strip of 15 tablets.\r\nUse as directed on the label or by a healthcare professional.",
-    "uses": "Paracetamol 650mg Tablet is intended for general support as per medical advice and label instructions.\r\nPlease verify indication and suitability before purchase and use.",
-    "key_benefits": "Provides a clear tablet-format option for general needs.\r\nPack information (1 strip of 15 tablets) helps customers compare suitable variants quickly.",
-    "how_to_use": "Use Paracetamol 650mg Tablet exactly as per doctor advice or pack instructions.\r\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Paracetamol 650mg Tablet.\r\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\r\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\r\nIf unusual symptoms appear after using Paracetamol 650mg Tablet, seek medical advice.",
-    "storage_info": "Store Paracetamol 650mg Tablet in a cool, dry place away from direct sunlight.\r\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 40,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-05-07",
-    "expiry_date": "2027-05-07"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 20,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 179,
-    "pro_code": "BRF400",
-    "pro_name": "Brufen 400 Tablet",
-    "pro_desc": "Non-steroidal anti-inflammatory drug (NSAID) used to reduce pain, swelling, and inflammation.",
-    "pro_price": "28.00",
-    "pro_unit": "Strip of 10 tablets",
-    "pro_image": "images/Brufen 400 Tablet.png",
-    "brand_name": "Brufen",
-    "manufacturer_name": "Brufen",
-    "salt_composition": "Ibuprofen 400 mg",
-    "pack_size": "1 strip of 10 tablets",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Brufen 400 Tablet is listed under Medicines / General for easy discovery and comparison.\r\nPack size: 1 strip of 10 tablets.\r\nUse as directed on the label or by a healthcare professional.",
-    "uses": "Brufen 400 Tablet is intended for general support as per medical advice and label instructions.\r\nPlease verify indication and suitability before purchase and use.",
-    "key_benefits": "Provides a clear tablet-format option for general needs.\r\nPack information (1 strip of 10 tablets) helps customers compare suitable variants quickly.",
-    "how_to_use": "Use Brufen 400 Tablet exactly as per doctor advice or pack instructions.\r\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Brufen 400 Tablet.\r\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\r\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\r\nIf unusual symptoms appear after using Brufen 400 Tablet, seek medical advice.",
-    "storage_info": "Store Brufen 400 Tablet in a cool, dry place away from direct sunlight.\r\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 18,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-08-27",
-    "expiry_date": "2027-09-26"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 21,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 179,
-    "pro_code": "CBF200",
-    "pro_name": "Combiflam Tablet",
-    "pro_desc": "Combination medicine used for pain relief, inflammation, and fever.",
-    "pro_price": "30.00",
-    "pro_unit": "Strip of 20 tablets",
-    "pro_image": "images/Combiflam Tablet.png",
-    "brand_name": "Combiflam",
-    "manufacturer_name": "Combiflam",
-    "salt_composition": "Ibuprofen + Paracetamol",
-    "pack_size": "1 strip of 20 tablets",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Combiflam Tablet is listed under Medicines / General for easy discovery and comparison.\nPack size: 1 strip of 20 tablets.\nUse as directed on the label or by a healthcare professional.",
-    "uses": "Combiflam Tablet is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
-    "key_benefits": "Provides a clear tablet-format option for general needs.\nPack information (1 strip of 20 tablets) helps customers compare suitable variants quickly.",
-    "how_to_use": "Use Combiflam Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Combiflam Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Combiflam Tablet, seek medical advice.",
-    "storage_info": "Store Combiflam Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 100,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": false,
-    "manufacture_date": "2025-01-05",
-    "expiry_date": "2026-07-04"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 22,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 145,
-    "pro_code": "BEC001",
-    "pro_name": "Becosules Z Capsule with Vitamin B Complex, Vitamin C & Zinc",
-    "pro_desc": "Vitamin B-complex supplement used to prevent vitamin deficiency and improve energy levels.",
-    "pro_price": "60.00",
-    "pro_unit": "Strip of 20 capsules",
-    "pro_image": "images/Becosules Capsule.png",
-    "brand_name": "Becosules",
-    "manufacturer_name": "Becosules",
-    "salt_composition": "Vitamin B complex + Vitamin C + Zinc",
-    "pack_size": "1 strip of 20 capsules",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Capsule format packed for routine pharmacy dispensing and easy shelf organization.\nListed under Medicines / Vitamins for quicker comparison and discovery.\nPack size: 1 strip of 10 capsules.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for nutritional supplementation support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Vitamins segment.\nPresented in a 1 strip of 10 capsules format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Becosules Z Capsule with Vitamin B Complex, Vitamin C & Zinc as directed by label or healthcare professional. Take only as directed on the label or by your doctor. Swallow the capsule whole unless specifically instructed otherwise. Follow the recommended timing for best routine use.",
-    "safety_advice": "Safety guidance for Becosules Z Capsule with Vitamin B Complex, Vitamin C & Zinc: Check suitability before use if you are pregnant, nursing, or under treatment. Do not use more than the advised amount. Keep out of reach of children.",
-    "side_effects": "For Becosules Z Capsule with Vitamin B Complex, Vitamin C & Zinc, effects can vary by formulation and individual sensitivity. Tolerance can differ from person to person. Discontinue and contact a doctor if you notice any unusual reaction.",
-    "storage_info": "Storage guidance for Becosules Z Capsule with Vitamin B Complex, Vitamin C & Zinc: Store in a cool, dry cabinet away from heat and humidity. Keep the blister pack intact until needed.",
-    "stock_quantity": 98,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": false,
-    "manufacture_date": "2025-06-24",
-    "expiry_date": "2026-06-24"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 23,
-  "fields": {
-    "cat_id": 19,
-    "subcat_id": 174,
-    "pro_code": "BEN100",
-    "pro_name": "Benadryl Cough Syrup",
-    "pro_desc": "Provides relief from cough, cold, throat irritation, and sneezing.",
-    "pro_price": "130.00",
-    "pro_unit": "Bottle of 100 ml",
-    "pro_image": "images/Benadryl_Cough_Syrup.png",
-    "brand_name": "Benadryl",
-    "manufacturer_name": "Benadryl",
-    "salt_composition": "Refer to product pack label.",
-    "pack_size": "1 bottle of 100 ml",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Liquid oral formulation designed for easy measuring and daily pharmacy use.\r\nListed under Syrups / Allergic syp for quicker comparison and discovery.\r\nPack size: 1 bottle of 100 ml.\r\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for liquid allergy and cough-care support as advised by a qualified healthcare professional or product label.\r\nCheck the product label and match the selection to the intended use before purchase.\r\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Allergic syp segment.\r\nPresented in a 1 bottle of 100 ml format for simple pharmacy browsing.\r\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Benadryl Cough Syrup exactly as per doctor advice or pack instructions.\r\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Benadryl Cough Syrup.\r\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\r\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\r\nIf unusual symptoms appear after using Benadryl Cough Syrup, seek medical advice.",
-    "storage_info": "Store Benadryl Cough Syrup in a cool, dry place away from direct sunlight.\r\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 98,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-09-12",
-    "expiry_date": "2027-10-12"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 25,
-  "fields": {
-    "cat_id": 19,
-    "subcat_id": 42,
-    "pro_code": "ZDP60",
-    "pro_name": "Zerodol-P Syrup",
-    "pro_desc": "Used in children for fever and pain relief. Gentle on the stomach.",
-    "pro_price": "60.00",
-    "pro_unit": "Bottle of 60 ml",
-    "pro_image": "images/Zerodol-P Syrup.png",
-    "brand_name": "Zerodol-P",
-    "manufacturer_name": "Zerodol-P",
-    "salt_composition": "Refer to product pack label.",
-    "pack_size": "1 bottle of 60 ml",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Liquid oral formulation designed for easy measuring and daily pharmacy use.\nListed under Syrups / General Syp for quicker comparison and discovery.\nPack size: 1 bottle of 100 ml.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for general syrup-based symptom support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the General Syp segment.\nPresented in a 1 bottle of 100 ml format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Zerodol-P Syrup exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Zerodol-P Syrup.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Zerodol-P Syrup, seek medical advice.",
-    "storage_info": "Store Zerodol-P Syrup in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 100,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-12-26",
-    "expiry_date": "2028-12-25"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 26,
-  "fields": {
-    "cat_id": 20,
-    "subcat_id": 167,
-    "pro_code": "HUM3070",
-    "pro_name": "Huminsulin 30/70 Injection",
-    "pro_desc": "Used to control blood sugar levels in patients with diabetes mellitus.",
-    "pro_price": "165.00",
-    "pro_unit": "Vial of 10 ml",
-    "pro_image": "images/Huminsulin Injection.png",
-    "brand_name": "Huminsulin",
-    "manufacturer_name": "Huminsulin",
-    "salt_composition": "Human insulin biphasic suspension",
-    "pack_size": "1 vial of 10 ml",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Injection format listed for clinically supervised use and fast category discovery.\nListed under Injections / Insulin Inj for quicker comparison and discovery.\nPack size: 1 ampoule / vial.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for insulin-based diabetes care as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Insulin Inj segment.\nPresented in a 1 ampoule / vial format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Huminsulin 30/70 Injection exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Huminsulin 30/70 Injection.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Huminsulin 30/70 Injection, seek medical advice.",
-    "storage_info": "Store Huminsulin 30/70 Injection in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 100,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-12-26",
-    "expiry_date": "2028-12-25"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 27,
-  "fields": {
-    "cat_id": 20,
-    "subcat_id": 167,
-    "pro_code": "LAN100",
-    "pro_name": "Lantus Injection",
-    "pro_desc": "Long-acting insulin used for diabetes management.",
-    "pro_price": "650.00",
-    "pro_unit": "Prefilled pen",
-    "pro_image": "images/Lantus Injection.png",
-    "brand_name": "Lantus",
-    "manufacturer_name": "Lantus",
-    "salt_composition": "Insulin glargine",
-    "pack_size": "1 prefilled pen",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Injection format listed for clinically supervised use and fast category discovery.\nListed under Injections / Insulin Inj for quicker comparison and discovery.\nPack size: 1 ampoule / vial.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for insulin-based diabetes care as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Insulin Inj segment.\nPresented in a 1 ampoule / vial format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Lantus Injection exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Lantus Injection.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Lantus Injection, seek medical advice.",
-    "storage_info": "Store Lantus Injection in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 99,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-12-26",
-    "expiry_date": "2028-12-25"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 28,
-  "fields": {
-    "cat_id": 22,
-    "subcat_id": 89,
-    "pro_code": "SOF30",
-    "pro_name": "Soframycin Skin Cream",
-    "pro_desc": "Antibiotic cream used for cuts, burns, and skin infections.",
-    "pro_price": "55.00",
-    "pro_unit": "Tube of 30 g",
-    "pro_image": "images/Soframycin Skin Cream.png",
-    "brand_name": "Soframycin",
-    "manufacturer_name": "Soframycin",
-    "salt_composition": "Framycetin sulfate",
-    "pack_size": "1 tube of 30 g",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Topical format packed for convenient application and easy catalog browsing.\nListed under Creame & Ointments / Skin & Derma for quicker comparison and discovery.\nPack size: 1 tube of 20 gm.\nPrescription status is clearly marked on the product page.",
-    "uses": "Used for skin-care and dermal support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Skin & Derma segment.\nPresented in a 1 tube of 20 gm format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Soframycin Skin Cream as directed by label or healthcare professional. Clean and dry the area before application unless advised otherwise. Apply a thin layer as directed on the label or by your doctor. Wash hands after use unless the hands are the treatment area.",
-    "safety_advice": "Use only against a valid prescription or a doctor's direct advice.\nAvoid contact with eyes, mouth, and other sensitive areas unless the pack indicates otherwise.\nDo not apply on broken skin unless directed by a healthcare professional.\nKeep out of reach of children.",
-    "side_effects": "For Soframycin Skin Cream, effects can vary by formulation and individual sensitivity. Mild irritation, dryness, or sensitivity can occur depending on the formulation. Stop use if irritation becomes severe or you notice an allergic reaction.",
-    "storage_info": "Storage guidance for Soframycin Skin Cream: Store with the cap tightly closed in a cool, dry place. Keep the tube away from direct sunlight and excess heat.",
-    "stock_quantity": 98,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": true,
-    "is_active": true,
-    "manufacture_date": "2025-12-26",
-    "expiry_date": "2028-12-25"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 29,
-  "fields": {
-    "cat_id": 22,
-    "subcat_id": 90,
-    "pro_code": "CAN30",
-    "pro_name": "Candid Antifungal Cream",
-    "pro_desc": "Used to treat fungal skin infections like ringworm and athlete’s foot.",
-    "pro_price": "95.00",
-    "pro_unit": "Tube of 30 g",
-    "pro_image": "images/Candid Antifungal Cream.png",
-    "brand_name": "Candid",
-    "manufacturer_name": "Candid",
-    "salt_composition": "Clotrimazole",
-    "pack_size": "1 tube of 30 g",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Topical format packed for convenient application and easy catalog browsing.\nListed under Creame & Ointments / Fungal Infection for quicker comparison and discovery.\nPack size: 1 tube of 20 gm.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for topical fungal-care support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Fungal Infection segment.\nPresented in a 1 tube of 20 gm format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Candid Antifungal Cream as directed by label or healthcare professional. Clean and dry the area before application unless advised otherwise. Apply a thin layer as directed on the label or by your doctor. Wash hands after use unless the hands are the treatment area.",
-    "safety_advice": "Avoid contact with eyes, mouth, and other sensitive areas unless the pack indicates otherwise.\nDo not apply on broken skin unless directed by a healthcare professional.\nKeep out of reach of children.",
-    "side_effects": "For Candid Antifungal Cream, effects can vary by formulation and individual sensitivity. Mild irritation, dryness, or sensitivity can occur depending on the formulation. Stop use if irritation becomes severe or you notice an allergic reaction.",
-    "storage_info": "Storage guidance for Candid Antifungal Cream: Store with the cap tightly closed in a cool, dry place. Keep the tube away from direct sunlight and excess heat.",
-    "stock_quantity": 100,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-05-28",
-    "expiry_date": "2027-05-28"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 30,
-  "fields": {
-    "cat_id": 21,
-    "subcat_id": 56,
-    "pro_code": "CIP10",
-    "pro_name": "Ciplox Eye Drops",
-    "pro_desc": "Antibiotic eye drops used to treat bacterial eye infections.",
-    "pro_price": "22.00",
-    "pro_unit": "Bottle of 10 ml",
-    "pro_image": "images/Ciplox Eye Drops.png",
-    "brand_name": "Ciplox",
-    "manufacturer_name": "Ciplox",
-    "salt_composition": "Ciprofloxacin eye formulation",
-    "pack_size": "1 bottle of 10 ml",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Drop-based format suited for precise use in compact, easy-to-carry packaging.\nListed under Drops / Eye for quicker comparison and discovery.\nPack size: 1 bottle of 10 ml.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for eye-care support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Eye segment.\nPresented in a 1 bottle of 10 ml format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Ciplox Eye Drops exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Ciplox Eye Drops.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Ciplox Eye Drops, seek medical advice.",
-    "storage_info": "Store Ciplox Eye Drops in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 98,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-12-26",
-    "expiry_date": "2028-12-25"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 31,
-  "fields": {
-    "cat_id": 21,
-    "subcat_id": 56,
-    "pro_code": "REF10",
-    "pro_name": "Refresh Tears Eye Drops",
-    "pro_desc": "Lubricating eye drops used to relieve dryness and irritation.",
-    "pro_price": "140.00",
-    "pro_unit": "Bottle of 10 ml",
-    "pro_image": "images/Refresh Tears Eye Drops.png",
-    "brand_name": "Refresh",
-    "manufacturer_name": "Refresh",
-    "salt_composition": "Lubricating eye solution",
-    "pack_size": "1 bottle of 10 ml",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Drop-based format suited for precise use in compact, easy-to-carry packaging.\nListed under Drops / Eye for quicker comparison and discovery.\nPack size: 1 bottle of 10 ml.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for eye-care support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Eye segment.\nPresented in a 1 bottle of 10 ml format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Refresh Tears Eye Drops exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Refresh Tears Eye Drops.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Refresh Tears Eye Drops, seek medical advice.",
-    "storage_info": "Store Refresh Tears Eye Drops in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 100,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": false,
-    "manufacture_date": "2024-06-22",
-    "expiry_date": "2026-06-22"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 32,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 176,
-    "pro_code": "CHE001",
-    "pro_name": "Cheston Cold Tablet",
-    "pro_desc": "Provides relief from common cold symptoms such as nasal congestion, fever, and body ache.",
-    "pro_price": "55.00",
-    "pro_unit": "Strip of 10 tablets",
-    "pro_image": "images/Cheston Cold Tablet.png",
-    "brand_name": "Cheston",
-    "manufacturer_name": "Cheston",
-    "salt_composition": "Cold-relief combination (refer label)",
-    "pack_size": "1 strip of 10 tablets",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Tablet dosage form that is easy to store and compare in the catalog.\nListed under Medicines / Allergic for quicker comparison and discovery.\nPack size: 1 strip of 10 tablets.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for allergy and seasonal discomfort support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Allergic segment.\nPresented in a 1 strip of 10 tablets format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Cheston Cold Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Cheston Cold Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Cheston Cold Tablet, seek medical advice.",
-    "storage_info": "Store Cheston Cold Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 100,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-12-26",
-    "expiry_date": "2028-12-25"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 33,
-  "fields": {
-    "cat_id": 20,
-    "subcat_id": 168,
-    "pro_code": "BCG001",
-    "pro_name": "BCG Vaccine Injection",
-    "pro_desc": "Used to prevent tuberculosis (TB), especially in infants and young children. Administered under medical supervision.",
-    "pro_price": "105.00",
-    "pro_unit": "Single dose vial",
-    "pro_image": "images/BCG Vaccine Injection.png",
-    "brand_name": "BCG",
-    "manufacturer_name": "BCG",
-    "salt_composition": "BCG vaccine",
-    "pack_size": "1 single dose vial",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Injection format listed for clinically supervised use and fast category discovery.\r\nListed under Injections / Vaccine for quicker comparison and discovery.\r\nPack size: 1 ampoule / vial.\r\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for preventive immunization support as advised by a qualified healthcare professional or product label.\r\nCheck the product label and match the selection to the intended use before purchase.\r\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Vaccine segment.\r\nPresented in a 1 ampoule / vial format for simple pharmacy browsing.\r\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use BCG Vaccine Injection exactly as per doctor advice or pack instructions.\r\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using BCG Vaccine Injection.\r\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\r\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\r\nIf unusual symptoms appear after using BCG Vaccine Injection, seek medical advice.",
-    "storage_info": "Store BCG Vaccine Injection in a cool, dry place away from direct sunlight.\r\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 92,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-08-04",
-    "expiry_date": "2027-08-11"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 34,
-  "fields": {
-    "cat_id": 20,
-    "subcat_id": 168,
-    "pro_code": "RAB001",
-    "pro_name": "Vaxirab N 2.5IU Injection",
-    "pro_desc": "Used for prevention of rabies after animal bites. Should be taken as per vaccination schedule advised by doctor.",
-    "pro_price": "320.00",
-    "pro_unit": "Single dose vial",
-    "pro_image": "images/Vaxirab N 2.5IU Injection.png",
-    "brand_name": "Vaxirab",
-    "manufacturer_name": "Vaxirab",
-    "salt_composition": "Rabies vaccine",
-    "pack_size": "1 single dose vial",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Injection format listed for clinically supervised use and fast category discovery.\nListed under Injections / Vaccine for quicker comparison and discovery.\nPack size: 1 ampoule / vial.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for preventive immunization support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Vaccine segment.\nPresented in a 1 ampoule / vial format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Vaxirab N 2.5IU Injection exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Vaxirab N 2.5IU Injection.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Vaxirab N 2.5IU Injection, seek medical advice.",
-    "storage_info": "Store Vaxirab N 2.5IU Injection in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 99,
-    "low_stock_threshold": 5,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-02-05",
-    "expiry_date": "2027-02-05"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 35,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 145,
-    "pro_code": "VT001",
-    "pro_name": "Zincovit Tablet",
-    "pro_desc": "Multivitamin and multimineral supplement that helps boost immunity, improve energy levels, and treat nutritional deficiencies. It contains essential vitamins, minerals, and grape seed extract which acts as an antioxidant.",
-    "pro_price": "110.00",
-    "pro_unit": "Strip of 15 tablets",
-    "pro_image": "images/zincovit-tablets.jpg",
-    "brand_name": "Zincovit",
-    "manufacturer_name": "Zincovit",
-    "salt_composition": "Multivitamins + Zinc",
-    "pack_size": "1 strip of 15 tablets",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Tablet dosage form that is easy to store and compare in the catalog.\nListed under Medicines / Vitamins for quicker comparison and discovery.\nPack size: 1 strip of 10 tablets.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for nutritional supplementation support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Vitamins segment.\nPresented in a 1 strip of 10 tablets format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Zincovit Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Zincovit Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Zincovit Tablet, seek medical advice.",
-    "storage_info": "Store Zincovit Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 100,
-    "low_stock_threshold": 10,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-12-26",
-    "expiry_date": "2028-12-25"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 36,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 179,
-    "pro_code": "VT002",
-    "pro_name": "Becosules Capsule",
-    "pro_desc": "Vitamin B-complex supplement used to treat vitamin deficiency and weakness. It helps improve metabolism, energy levels, and nerve health.",
-    "pro_price": "95.00",
-    "pro_unit": "Strip of 20 capsules",
-    "pro_image": "images/B-Complex_Forte_with_vitamins_c_xapsiles.jpg",
-    "brand_name": "Becosules",
-    "manufacturer_name": "Becosules",
-    "salt_composition": "Vitamin B complex supplement",
-    "pack_size": "1 strip of 20 capsules",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Capsule format packed for routine pharmacy dispensing and easy shelf organization.\nListed under Medicines / General for quicker comparison and discovery.\nPack size: 1 strip of 10 capsules.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Becosules Capsule is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
-    "key_benefits": "Helps shoppers quickly compare options in the General segment.\nPresented in a 1 strip of 10 capsules format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Becosules Capsule as directed by label or healthcare professional. Take only as directed on the label or by your doctor. Swallow the capsule whole unless specifically instructed otherwise. Follow the recommended timing for best routine use.",
-    "safety_advice": "Safety guidance for Becosules Capsule: Check suitability before use if you are pregnant, nursing, or under treatment. Do not use more than the advised amount. Keep out of reach of children.",
-    "side_effects": "For Becosules Capsule, effects can vary by formulation and individual sensitivity. Tolerance can differ from person to person. Discontinue and contact a doctor if you notice any unusual reaction.",
-    "storage_info": "Storage guidance for Becosules Capsule: Store in a cool, dry cabinet away from heat and humidity. Keep the blister pack intact until needed.",
-    "stock_quantity": 150,
-    "low_stock_threshold": 15,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-10-03",
-    "expiry_date": "2027-10-03"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 37,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 179,
-    "pro_code": "VT003",
-    "pro_name": "Evion 400 Capsule",
-    "pro_desc": "Vitamin E supplement that supports healthy skin, hair, and antioxidant protection for the body.",
-    "pro_price": "85.00",
-    "pro_unit": "Strip of 10 capsules",
-    "pro_image": "images/Evion_400_Capsule_nNrRKD6.jpg",
-    "brand_name": "Evion",
-    "manufacturer_name": "Evion",
-    "salt_composition": "Vitamin E",
-    "pack_size": "1 strip of 10 capsules",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Capsule format packed for routine pharmacy dispensing and easy shelf organization.\nListed under Medicines / General for quicker comparison and discovery.\nPack size: 1 strip of 10 capsules.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Evion 400 Capsule is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
-    "key_benefits": "Helps shoppers quickly compare options in the General segment.\nPresented in a 1 strip of 10 capsules format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Evion 400 Capsule as directed by label or healthcare professional. Take only as directed on the label or by your doctor. Swallow the capsule whole unless specifically instructed otherwise. Follow the recommended timing for best routine use.",
-    "safety_advice": "Safety guidance for Evion 400 Capsule: Check suitability before use if you are pregnant, nursing, or under treatment. Do not use more than the advised amount. Keep out of reach of children.",
-    "side_effects": "For Evion 400 Capsule, effects can vary by formulation and individual sensitivity. Tolerance can differ from person to person. Discontinue and contact a doctor if you notice any unusual reaction.",
-    "storage_info": "Storage guidance for Evion 400 Capsule: Store in a cool, dry cabinet away from heat and humidity. Keep the blister pack intact until needed.",
-    "stock_quantity": 130,
-    "low_stock_threshold": 10,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-12-26",
-    "expiry_date": "2028-12-25"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 38,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 179,
-    "pro_code": "HB001",
-    "pro_name": "Amlodipine Tablet",
-    "pro_desc": "Medicine used to treat high blood pressure and chest pain by relaxing blood vessels and improving blood flow.",
-    "pro_price": "75.00",
-    "pro_unit": "10",
-    "pro_image": "images/Amlodipine_Tablet.jpg",
-    "brand_name": "Amlodipine",
-    "manufacturer_name": "Amlodipine",
-    "salt_composition": "Amlodipine",
-    "pack_size": "1 strip of 10 tablets",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Amlodipine Tablet is listed under Medicines / General for easy discovery and comparison.\nPack size: 1 strip of 10 tablets.\nUse as directed on the label or by a healthcare professional.",
-    "uses": "Amlodipine Tablet is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
-    "key_benefits": "Provides a clear tablet-format option for general needs.\nPack information (1 strip of 10 tablets) helps customers compare suitable variants quickly.",
-    "how_to_use": "Use Amlodipine Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Amlodipine Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Amlodipine Tablet, seek medical advice.",
-    "storage_info": "Store Amlodipine Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 135,
-    "low_stock_threshold": 15,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-11-26",
-    "expiry_date": "2027-11-26"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 39,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 179,
-    "pro_code": "HB002",
-    "pro_name": "Telmisartan Tablet",
-    "pro_desc": "Used to control high blood pressure and reduce the risk of heart attack or stroke.",
-    "pro_price": "160.00",
-    "pro_unit": "10",
-    "pro_image": "images/Telmisartan_Tablet.jpg",
-    "brand_name": "Telmisartan",
-    "manufacturer_name": "Telmisartan",
-    "salt_composition": "Telmisartan",
-    "pack_size": "1 strip of 10 tablets",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Telmisartan Tablet is listed under Medicines / General for easy discovery and comparison.\nPack size: 1 strip of 10 tablets.\nUse as directed on the label or by a healthcare professional.",
-    "uses": "Telmisartan Tablet is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
-    "key_benefits": "Provides a clear tablet-format option for general needs.\nPack information (1 strip of 10 tablets) helps customers compare suitable variants quickly.",
-    "how_to_use": "Use Telmisartan Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Telmisartan Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Telmisartan Tablet, seek medical advice.",
-    "storage_info": "Store Telmisartan Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 110,
-    "low_stock_threshold": 10,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-12-26",
-    "expiry_date": "2028-12-25"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 40,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 177,
-    "pro_code": "DB001",
-    "pro_name": "Metformin Tablet",
-    "pro_desc": "Anti-diabetic medicine used to control blood sugar levels in patients with type 2 diabetes.",
-    "pro_price": "95.00",
-    "pro_unit": "Strip of 15 tablets",
-    "pro_image": "images/Metformin_Tablet.jpg",
-    "brand_name": "Metformin",
-    "manufacturer_name": "Metformin",
-    "salt_composition": "Metformin",
-    "pack_size": "1 strip of 15 tablets",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Tablet dosage form that is easy to store and compare in the catalog.\nListed under Medicines / Diabetes for quicker comparison and discovery.\nPack size: 1 strip of 10 tablets.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for blood sugar management plans as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Diabetes segment.\nPresented in a 1 strip of 10 tablets format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Metformin Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Metformin Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Metformin Tablet, seek medical advice.",
-    "storage_info": "Store Metformin Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 148,
-    "low_stock_threshold": 1,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2024-12-26",
-    "expiry_date": "2026-12-26"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 41,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 177,
-    "pro_code": "DB002",
-    "pro_name": "Glimepiride Tablet",
-    "pro_desc": "Used along with diet and exercise to improve blood sugar control in adults with diabetes.",
-    "pro_price": "120.00",
-    "pro_unit": "Strip of 10 tablets",
-    "pro_image": "images/Glimepiride_Tablet.jpg",
-    "brand_name": "Glimepiride",
-    "manufacturer_name": "Glimepiride",
-    "salt_composition": "Glimepiride",
-    "pack_size": "1 strip of 10 tablets",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Tablet dosage form that is easy to store and compare in the catalog.\nListed under Medicines / Diabetes for quicker comparison and discovery.\nPack size: 1 strip of 10 tablets.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for blood sugar management plans as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Diabetes segment.\nPresented in a 1 strip of 10 tablets format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Glimepiride Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Glimepiride Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Glimepiride Tablet, seek medical advice.",
-    "storage_info": "Store Glimepiride Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 100,
-    "low_stock_threshold": 10,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": false,
-    "manufacture_date": "2025-10-30",
-    "expiry_date": "2026-11-06"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 42,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 176,
-    "pro_code": "AL001",
-    "pro_name": "Cetirizine Tablet",
-    "pro_desc": "Antihistamine medicine used to treat allergic symptoms like sneezing, itching, watery eyes, and runny nose.",
-    "pro_price": "35.00",
-    "pro_unit": "Strip of 10 tablets",
-    "pro_image": "images/Cetirizine_Tablet.jpg",
-    "brand_name": "Cetirizine",
-    "manufacturer_name": "Cetirizine",
-    "salt_composition": "Cetirizine",
-    "pack_size": "1 strip of 10 tablets",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Tablet dosage form that is easy to store and compare in the catalog.\nListed under Medicines / Allergic for quicker comparison and discovery.\nPack size: 1 strip of 10 tablets.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for allergy and seasonal discomfort support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Allergic segment.\nPresented in a 1 strip of 10 tablets format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Cetirizine Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Cetirizine Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Cetirizine Tablet, seek medical advice.",
-    "storage_info": "Store Cetirizine Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 200,
-    "low_stock_threshold": 20,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-12-26",
-    "expiry_date": "2028-12-25"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 43,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 179,
-    "pro_code": "GN001",
-    "pro_name": "Crocin Advance Tablet",
-    "pro_desc": "Pain relief medicine used to reduce fever and relieve mild to moderate pain such as headache and body pain.",
-    "pro_price": "30.00",
-    "pro_unit": "Strip of 10 tablets",
-    "pro_image": "images/Crocin_Advance_Tablet.jpg",
-    "brand_name": "Crocin",
-    "manufacturer_name": "Crocin",
-    "salt_composition": "Paracetamol formulation",
-    "pack_size": "1 strip of 10 tablets",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Crocin Advance Tablet is listed under Medicines / General for easy discovery and comparison.\nPack size: 1 strip of 10 tablets.\nUse as directed on the label or by a healthcare professional.",
-    "uses": "Crocin Advance Tablet is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
-    "key_benefits": "Provides a clear tablet-format option for general needs.\nPack information (1 strip of 10 tablets) helps customers compare suitable variants quickly.",
-    "how_to_use": "Use Crocin Advance Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Crocin Advance Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Crocin Advance Tablet, seek medical advice.",
-    "storage_info": "Store Crocin Advance Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 180,
-    "low_stock_threshold": 20,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": false,
-    "manufacture_date": "2024-10-07",
-    "expiry_date": "2026-04-05"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 44,
-  "fields": {
-    "cat_id": 23,
-    "subcat_id": 179,
-    "pro_code": "AB001",
-    "pro_name": "Amoxicillin Capsule",
-    "pro_desc": "Antibiotic used to treat bacterial infections including throat, ear, chest, and urinary tract infections.",
-    "pro_price": "120.00",
-    "pro_unit": "Strip of 10 capsules",
-    "pro_image": "images/Amoxicillin_Capsule.jpg",
-    "brand_name": "Amoxicillin",
-    "manufacturer_name": "Amoxicillin",
-    "salt_composition": "Amoxicillin",
-    "pack_size": "1 strip of 10 capsules",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Capsule format packed for routine pharmacy dispensing and easy shelf organization.\nListed under Medicines / General for quicker comparison and discovery.\nPack size: 1 strip of 10 capsules.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Amoxicillin Capsule is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
-    "key_benefits": "Helps shoppers quickly compare options in the General segment.\nPresented in a 1 strip of 10 capsules format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Amoxicillin Capsule as directed by label or healthcare professional. Take only as directed on the label or by your doctor. Swallow the capsule whole unless specifically instructed otherwise. Follow the recommended timing for best routine use.",
-    "safety_advice": "Safety guidance for Amoxicillin Capsule: Check suitability before use if you are pregnant, nursing, or under treatment. Do not use more than the advised amount. Keep out of reach of children.",
-    "side_effects": "For Amoxicillin Capsule, effects can vary by formulation and individual sensitivity. Tolerance can differ from person to person. Discontinue and contact a doctor if you notice any unusual reaction.",
-    "storage_info": "Storage guidance for Amoxicillin Capsule: Store in a cool, dry cabinet away from heat and humidity. Keep the blister pack intact until needed.",
-    "stock_quantity": 89,
-    "low_stock_threshold": 10,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": false,
-    "manufacture_date": "2024-06-29",
-    "expiry_date": "2026-06-29"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 45,
-  "fields": {
-    "cat_id": 25,
-    "subcat_id": 86,
-    "pro_code": "DV001",
-    "pro_name": "Digital Thermometer",
-    "pro_desc": "Electronic thermometer used to measure body temperature quickly and accurately. Example device: Dr Trust Digital Thermometer.",
-    "pro_price": "250.00",
-    "pro_unit": "1 device",
-    "pro_image": "images/Digital_Thermometer_SnOO7wf.jpg",
-    "brand_name": "Ananta",
-    "manufacturer_name": "Ananta Healthcare",
-    "salt_composition": "Not applicable for this medical device/supply.",
-    "pack_size": "1 device",
-    "country_of_origin": "Check product label",
-    "product_highlights": "Healthcare support item listed with clear category mapping for home and clinic use.\nListed under Medical Supplies / Devices for quicker comparison and discovery.\nPack size: 1 thermometer.\nSuitable for OTC catalog display when the label allows.",
-    "uses": "Used for home health monitoring and support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
-    "key_benefits": "Helps shoppers quickly compare options in the Devices segment.\nPresented in a 1 thermometer format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
-    "how_to_use": "Use Digital Thermometer exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
-    "safety_advice": "Read the label before using Digital Thermometer.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
-    "side_effects": "For Digital Thermometer, effects can vary by formulation and individual sensitivity. Medical side effects usually do not apply. Discontinue if irritation/discomfort occurs.",
-    "storage_info": "Store Digital Thermometer in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
-    "stock_quantity": 35,
-    "low_stock_threshold": 10,
-    "is_out_of_stock": false,
-    "is_prescription_required": false,
-    "is_active": true,
-    "manufacture_date": "2025-12-26",
-    "expiry_date": "2028-12-25"
-  }
-},
-{
-  "model": "anantaapp.product",
-  "pk": 46,
-  "fields": {
-    "cat_id": 25,
-    "subcat_id": 75,
-    "pro_code": "BP001",
-    "pro_name": "Blood Pressure Monitor",
-    "pro_desc": 
+  {
+    "model": "anantaapp.category",
+    "pk": 17,
+    "fields": {
+      "cat_name": "Tablets",
+      "cat_image": "",
+      "is_active": false
+    }
+  },
+  {
+    "model": "anantaapp.category",
+    "pk": 18,
+    "fields": {
+      "cat_name": "Capsules",
+      "cat_image": "",
+      "is_active": false
+    }
+  },
+  {
+    "model": "anantaapp.category",
+    "pk": 19,
+    "fields": {
+      "cat_name": "Syrups",
+      "cat_image": "category/medicine_FLXYuPF.gif",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.category",
+    "pk": 20,
+    "fields": {
+      "cat_name": "Injections",
+      "cat_image": "category/syringe.gif",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.category",
+    "pk": 21,
+    "fields": {
+      "cat_name": "Drops",
+      "cat_image": "category/eye-drops.gif",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.category",
+    "pk": 22,
+    "fields": {
+      "cat_name": "Creame & Ointments",
+      "cat_image": "category/cream-and-tube.gif",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.category",
+    "pk": 23,
+    "fields": {
+      "cat_name": "Medicines",
+      "cat_image": "category/medicine_2.gif",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.category",
+    "pk": 24,
+    "fields": {
+      "cat_name": "Surgical Items",
+      "cat_image": "category/face-mask_1.gif",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.category",
+    "pk": 25,
+    "fields": {
+      "cat_name": "Medical Supplies",
+      "cat_image": "category/medicine_3.gif",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 42,
+    "fields": {
+      "cat_id": 19,
+      "subcat_name": "General Syp",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 44,
+    "fields": {
+      "cat_id": 19,
+      "subcat_name": "Digestive",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 46,
+    "fields": {
+      "cat_id": 19,
+      "subcat_name": "Kids Syp",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 53,
+    "fields": {
+      "cat_id": 20,
+      "subcat_name": "Iv Fludes",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 56,
+    "fields": {
+      "cat_id": 21,
+      "subcat_name": "Eye",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 57,
+    "fields": {
+      "cat_id": 21,
+      "subcat_name": "Ear",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 59,
+    "fields": {
+      "cat_id": 21,
+      "subcat_name": "Kids Drop",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 61,
+    "fields": {
+      "cat_id": 17,
+      "subcat_name": "Pain Relief",
+      "is_active": false
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 66,
+    "fields": {
+      "cat_id": 17,
+      "subcat_name": "Diabetes",
+      "is_active": false
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 69,
+    "fields": {
+      "cat_id": 24,
+      "subcat_name": "Stitchless",
+      "is_active": false
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 71,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "Gloves",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 72,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "Face Mask",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 73,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "Cotton & Gauze",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 74,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "Bandages & Tapes",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 75,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "BP Monitor",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 76,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "First Aid Kit",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 77,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "IV Set",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 78,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "Cannula",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 80,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "First Aid",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 81,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "Protection",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 82,
+    "fields": {
+      "cat_id": 24,
+      "subcat_name": "Surgical",
+      "is_active": false
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 84,
+    "fields": {
+      "cat_id": 20,
+      "subcat_name": "Normal Inj",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 86,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "Devices",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 87,
+    "fields": {
+      "cat_id": 17,
+      "subcat_name": "Cold",
+      "is_active": false
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 89,
+    "fields": {
+      "cat_id": 22,
+      "subcat_name": "Skin & Derma",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 90,
+    "fields": {
+      "cat_id": 22,
+      "subcat_name": "Fungal Infection",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 94,
+    "fields": {
+      "cat_id": 17,
+      "subcat_name": "General",
+      "is_active": false
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 95,
+    "fields": {
+      "cat_id": 18,
+      "subcat_name": "General",
+      "is_active": false
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 97,
+    "fields": {
+      "cat_id": 21,
+      "subcat_name": "Nasal",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 126,
+    "fields": {
+      "cat_id": 25,
+      "subcat_name": "General",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 144,
+    "fields": {
+      "cat_id": 24,
+      "subcat_name": "Surgical Blades",
+      "is_active": false
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 145,
+    "fields": {
+      "cat_id": 23,
+      "subcat_name": "Vitamins",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 158,
+    "fields": {
+      "cat_id": 22,
+      "subcat_name": "Pain Killer Tube",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 159,
+    "fields": {
+      "cat_id": 22,
+      "subcat_name": "Antibiotic Tube",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 160,
+    "fields": {
+      "cat_id": 24,
+      "subcat_name": "Gloves & Mask",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 161,
+    "fields": {
+      "cat_id": 24,
+      "subcat_name": "Syringe & Needles",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 162,
+    "fields": {
+      "cat_id": 24,
+      "subcat_name": "Suture",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 163,
+    "fields": {
+      "cat_id": 24,
+      "subcat_name": "Ortho All Belts",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 164,
+    "fields": {
+      "cat_id": 20,
+      "subcat_name": "Antibiotics inj",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 165,
+    "fields": {
+      "cat_id": 20,
+      "subcat_name": "Pain Killer Inj",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 166,
+    "fields": {
+      "cat_id": 20,
+      "subcat_name": "Vitamins Inj",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 167,
+    "fields": {
+      "cat_id": 20,
+      "subcat_name": "Insulin Inj",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 168,
+    "fields": {
+      "cat_id": 20,
+      "subcat_name": "Vaccine",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 169,
+    "fields": {
+      "cat_id": 20,
+      "subcat_name": "Emergency Inj",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 170,
+    "fields": {
+      "cat_id": 21,
+      "subcat_name": "Vitamins Drop",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 171,
+    "fields": {
+      "cat_id": 19,
+      "subcat_name": "Liver Tonic",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 172,
+    "fields": {
+      "cat_id": 19,
+      "subcat_name": "Ayurvedic and Herbal",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 173,
+    "fields": {
+      "cat_id": 19,
+      "subcat_name": "Multivitamins",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 174,
+    "fields": {
+      "cat_id": 19,
+      "subcat_name": "Allergic syp",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 175,
+    "fields": {
+      "cat_id": 23,
+      "subcat_name": "Antibiotics",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 176,
+    "fields": {
+      "cat_id": 23,
+      "subcat_name": "Allergic",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 177,
+    "fields": {
+      "cat_id": 23,
+      "subcat_name": "Diabetes",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 178,
+    "fields": {
+      "cat_id": 23,
+      "subcat_name": "Heart & BP",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.subcategory",
+    "pk": 179,
+    "fields": {
+      "cat_id": 23,
+      "subcat_name": "General",
+      "is_active": true
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 19,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 179,
+      "pro_code": "PCM650",
+      "pro_name": "Paracetamol 650mg Tablet",
+      "pro_desc": "Used for relief from fever and mild to moderate pain such as headache, body ache, and toothache. Safe when taken as prescribed.",
+      "pro_price": "35.00",
+      "pro_unit": "Strip of 15 tablets",
+      "pro_image": "images/PCM650.png",
+      "brand_name": "Paracetamol 650mg",
+      "manufacturer_name": "Paracetamol 650mg",
+      "salt_composition": "Paracetamol 650 mg",
+      "pack_size": "1 strip of 15 tablets",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Paracetamol 650mg Tablet is listed under Medicines / General for easy discovery and comparison.\r\nPack size: 1 strip of 15 tablets.\r\nUse as directed on the label or by a healthcare professional.",
+      "uses": "Paracetamol 650mg Tablet is intended for general support as per medical advice and label instructions.\r\nPlease verify indication and suitability before purchase and use.",
+      "key_benefits": "Provides a clear tablet-format option for general needs.\r\nPack information (1 strip of 15 tablets) helps customers compare suitable variants quickly.",
+      "how_to_use": "Use Paracetamol 650mg Tablet exactly as per doctor advice or pack instructions.\r\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Paracetamol 650mg Tablet.\r\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\r\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\r\nIf unusual symptoms appear after using Paracetamol 650mg Tablet, seek medical advice.",
+      "storage_info": "Store Paracetamol 650mg Tablet in a cool, dry place away from direct sunlight.\r\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 40,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-05-07",
+      "expiry_date": "2027-05-07"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 20,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 179,
+      "pro_code": "BRF400",
+      "pro_name": "Brufen 400 Tablet",
+      "pro_desc": "Non-steroidal anti-inflammatory drug (NSAID) used to reduce pain, swelling, and inflammation.",
+      "pro_price": "28.00",
+      "pro_unit": "Strip of 10 tablets",
+      "pro_image": "images/Brufen 400 Tablet.png",
+      "brand_name": "Brufen",
+      "manufacturer_name": "Brufen",
+      "salt_composition": "Ibuprofen 400 mg",
+      "pack_size": "1 strip of 10 tablets",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Brufen 400 Tablet is listed under Medicines / General for easy discovery and comparison.\r\nPack size: 1 strip of 10 tablets.\r\nUse as directed on the label or by a healthcare professional.",
+      "uses": "Brufen 400 Tablet is intended for general support as per medical advice and label instructions.\r\nPlease verify indication and suitability before purchase and use.",
+      "key_benefits": "Provides a clear tablet-format option for general needs.\r\nPack information (1 strip of 10 tablets) helps customers compare suitable variants quickly.",
+      "how_to_use": "Use Brufen 400 Tablet exactly as per doctor advice or pack instructions.\r\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Brufen 400 Tablet.\r\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\r\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\r\nIf unusual symptoms appear after using Brufen 400 Tablet, seek medical advice.",
+      "storage_info": "Store Brufen 400 Tablet in a cool, dry place away from direct sunlight.\r\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 18,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-08-27",
+      "expiry_date": "2027-09-26"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 21,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 179,
+      "pro_code": "CBF200",
+      "pro_name": "Combiflam Tablet",
+      "pro_desc": "Combination medicine used for pain relief, inflammation, and fever.",
+      "pro_price": "30.00",
+      "pro_unit": "Strip of 20 tablets",
+      "pro_image": "images/Combiflam Tablet.png",
+      "brand_name": "Combiflam",
+      "manufacturer_name": "Combiflam",
+      "salt_composition": "Ibuprofen + Paracetamol",
+      "pack_size": "1 strip of 20 tablets",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Combiflam Tablet is listed under Medicines / General for easy discovery and comparison.\nPack size: 1 strip of 20 tablets.\nUse as directed on the label or by a healthcare professional.",
+      "uses": "Combiflam Tablet is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
+      "key_benefits": "Provides a clear tablet-format option for general needs.\nPack information (1 strip of 20 tablets) helps customers compare suitable variants quickly.",
+      "how_to_use": "Use Combiflam Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Combiflam Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Combiflam Tablet, seek medical advice.",
+      "storage_info": "Store Combiflam Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 100,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": false,
+      "manufacture_date": "2025-01-05",
+      "expiry_date": "2026-07-04"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 22,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 145,
+      "pro_code": "BEC001",
+      "pro_name": "Becosules Z Capsule with Vitamin B Complex, Vitamin C & Zinc",
+      "pro_desc": "Vitamin B-complex supplement used to prevent vitamin deficiency and improve energy levels.",
+      "pro_price": "60.00",
+      "pro_unit": "Strip of 20 capsules",
+      "pro_image": "images/Becosules Capsule.png",
+      "brand_name": "Becosules",
+      "manufacturer_name": "Becosules",
+      "salt_composition": "Vitamin B complex + Vitamin C + Zinc",
+      "pack_size": "1 strip of 20 capsules",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Capsule format packed for routine pharmacy dispensing and easy shelf organization.\nListed under Medicines / Vitamins for quicker comparison and discovery.\nPack size: 1 strip of 10 capsules.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for nutritional supplementation support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Vitamins segment.\nPresented in a 1 strip of 10 capsules format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Becosules Z Capsule with Vitamin B Complex, Vitamin C & Zinc as directed by label or healthcare professional. Take only as directed on the label or by your doctor. Swallow the capsule whole unless specifically instructed otherwise. Follow the recommended timing for best routine use.",
+      "safety_advice": "Safety guidance for Becosules Z Capsule with Vitamin B Complex, Vitamin C & Zinc: Check suitability before use if you are pregnant, nursing, or under treatment. Do not use more than the advised amount. Keep out of reach of children.",
+      "side_effects": "For Becosules Z Capsule with Vitamin B Complex, Vitamin C & Zinc, effects can vary by formulation and individual sensitivity. Tolerance can differ from person to person. Discontinue and contact a doctor if you notice any unusual reaction.",
+      "storage_info": "Storage guidance for Becosules Z Capsule with Vitamin B Complex, Vitamin C & Zinc: Store in a cool, dry cabinet away from heat and humidity. Keep the blister pack intact until needed.",
+      "stock_quantity": 98,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": false,
+      "manufacture_date": "2025-06-24",
+      "expiry_date": "2026-06-24"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 23,
+    "fields": {
+      "cat_id": 19,
+      "subcat_id": 174,
+      "pro_code": "BEN100",
+      "pro_name": "Benadryl Cough Syrup",
+      "pro_desc": "Provides relief from cough, cold, throat irritation, and sneezing.",
+      "pro_price": "130.00",
+      "pro_unit": "Bottle of 100 ml",
+      "pro_image": "images/Benadryl_Cough_Syrup.png",
+      "brand_name": "Benadryl",
+      "manufacturer_name": "Benadryl",
+      "salt_composition": "Refer to product pack label.",
+      "pack_size": "1 bottle of 100 ml",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Liquid oral formulation designed for easy measuring and daily pharmacy use.\r\nListed under Syrups / Allergic syp for quicker comparison and discovery.\r\nPack size: 1 bottle of 100 ml.\r\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for liquid allergy and cough-care support as advised by a qualified healthcare professional or product label.\r\nCheck the product label and match the selection to the intended use before purchase.\r\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Allergic syp segment.\r\nPresented in a 1 bottle of 100 ml format for simple pharmacy browsing.\r\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Benadryl Cough Syrup exactly as per doctor advice or pack instructions.\r\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Benadryl Cough Syrup.\r\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\r\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\r\nIf unusual symptoms appear after using Benadryl Cough Syrup, seek medical advice.",
+      "storage_info": "Store Benadryl Cough Syrup in a cool, dry place away from direct sunlight.\r\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 98,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-09-12",
+      "expiry_date": "2027-10-12"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 25,
+    "fields": {
+      "cat_id": 19,
+      "subcat_id": 42,
+      "pro_code": "ZDP60",
+      "pro_name": "Zerodol-P Syrup",
+      "pro_desc": "Used in children for fever and pain relief. Gentle on the stomach.",
+      "pro_price": "60.00",
+      "pro_unit": "Bottle of 60 ml",
+      "pro_image": "images/Zerodol-P Syrup.png",
+      "brand_name": "Zerodol-P",
+      "manufacturer_name": "Zerodol-P",
+      "salt_composition": "Refer to product pack label.",
+      "pack_size": "1 bottle of 60 ml",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Liquid oral formulation designed for easy measuring and daily pharmacy use.\nListed under Syrups / General Syp for quicker comparison and discovery.\nPack size: 1 bottle of 100 ml.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for general syrup-based symptom support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the General Syp segment.\nPresented in a 1 bottle of 100 ml format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Zerodol-P Syrup exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Zerodol-P Syrup.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Zerodol-P Syrup, seek medical advice.",
+      "storage_info": "Store Zerodol-P Syrup in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 100,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-12-26",
+      "expiry_date": "2028-12-25"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 26,
+    "fields": {
+      "cat_id": 20,
+      "subcat_id": 167,
+      "pro_code": "HUM3070",
+      "pro_name": "Huminsulin 30/70 Injection",
+      "pro_desc": "Used to control blood sugar levels in patients with diabetes mellitus.",
+      "pro_price": "165.00",
+      "pro_unit": "Vial of 10 ml",
+      "pro_image": "images/Huminsulin Injection.png",
+      "brand_name": "Huminsulin",
+      "manufacturer_name": "Huminsulin",
+      "salt_composition": "Human insulin biphasic suspension",
+      "pack_size": "1 vial of 10 ml",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Injection format listed for clinically supervised use and fast category discovery.\nListed under Injections / Insulin Inj for quicker comparison and discovery.\nPack size: 1 ampoule / vial.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for insulin-based diabetes care as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Insulin Inj segment.\nPresented in a 1 ampoule / vial format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Huminsulin 30/70 Injection exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Huminsulin 30/70 Injection.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Huminsulin 30/70 Injection, seek medical advice.",
+      "storage_info": "Store Huminsulin 30/70 Injection in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 100,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-12-26",
+      "expiry_date": "2028-12-25"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 27,
+    "fields": {
+      "cat_id": 20,
+      "subcat_id": 167,
+      "pro_code": "LAN100",
+      "pro_name": "Lantus Injection",
+      "pro_desc": "Long-acting insulin used for diabetes management.",
+      "pro_price": "650.00",
+      "pro_unit": "Prefilled pen",
+      "pro_image": "images/Lantus Injection.png",
+      "brand_name": "Lantus",
+      "manufacturer_name": "Lantus",
+      "salt_composition": "Insulin glargine",
+      "pack_size": "1 prefilled pen",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Injection format listed for clinically supervised use and fast category discovery.\nListed under Injections / Insulin Inj for quicker comparison and discovery.\nPack size: 1 ampoule / vial.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for insulin-based diabetes care as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Insulin Inj segment.\nPresented in a 1 ampoule / vial format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Lantus Injection exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Lantus Injection.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Lantus Injection, seek medical advice.",
+      "storage_info": "Store Lantus Injection in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 99,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-12-26",
+      "expiry_date": "2028-12-25"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 28,
+    "fields": {
+      "cat_id": 22,
+      "subcat_id": 89,
+      "pro_code": "SOF30",
+      "pro_name": "Soframycin Skin Cream",
+      "pro_desc": "Antibiotic cream used for cuts, burns, and skin infections.",
+      "pro_price": "55.00",
+      "pro_unit": "Tube of 30 g",
+      "pro_image": "images/Soframycin Skin Cream.png",
+      "brand_name": "Soframycin",
+      "manufacturer_name": "Soframycin",
+      "salt_composition": "Framycetin sulfate",
+      "pack_size": "1 tube of 30 g",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Topical format packed for convenient application and easy catalog browsing.\nListed under Creame & Ointments / Skin & Derma for quicker comparison and discovery.\nPack size: 1 tube of 20 gm.\nPrescription status is clearly marked on the product page.",
+      "uses": "Used for skin-care and dermal support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Skin & Derma segment.\nPresented in a 1 tube of 20 gm format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Soframycin Skin Cream as directed by label or healthcare professional. Clean and dry the area before application unless advised otherwise. Apply a thin layer as directed on the label or by your doctor. Wash hands after use unless the hands are the treatment area.",
+      "safety_advice": "Use only against a valid prescription or a doctor's direct advice.\nAvoid contact with eyes, mouth, and other sensitive areas unless the pack indicates otherwise.\nDo not apply on broken skin unless directed by a healthcare professional.\nKeep out of reach of children.",
+      "side_effects": "For Soframycin Skin Cream, effects can vary by formulation and individual sensitivity. Mild irritation, dryness, or sensitivity can occur depending on the formulation. Stop use if irritation becomes severe or you notice an allergic reaction.",
+      "storage_info": "Storage guidance for Soframycin Skin Cream: Store with the cap tightly closed in a cool, dry place. Keep the tube away from direct sunlight and excess heat.",
+      "stock_quantity": 98,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": true,
+      "is_active": true,
+      "manufacture_date": "2025-12-26",
+      "expiry_date": "2028-12-25"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 29,
+    "fields": {
+      "cat_id": 22,
+      "subcat_id": 90,
+      "pro_code": "CAN30",
+      "pro_name": "Candid Antifungal Cream",
+      "pro_desc": "Used to treat fungal skin infections like ringworm and athleteâ€™s foot.",
+      "pro_price": "95.00",
+      "pro_unit": "Tube of 30 g",
+      "pro_image": "images/Candid Antifungal Cream.png",
+      "brand_name": "Candid",
+      "manufacturer_name": "Candid",
+      "salt_composition": "Clotrimazole",
+      "pack_size": "1 tube of 30 g",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Topical format packed for convenient application and easy catalog browsing.\nListed under Creame & Ointments / Fungal Infection for quicker comparison and discovery.\nPack size: 1 tube of 20 gm.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for topical fungal-care support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Fungal Infection segment.\nPresented in a 1 tube of 20 gm format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Candid Antifungal Cream as directed by label or healthcare professional. Clean and dry the area before application unless advised otherwise. Apply a thin layer as directed on the label or by your doctor. Wash hands after use unless the hands are the treatment area.",
+      "safety_advice": "Avoid contact with eyes, mouth, and other sensitive areas unless the pack indicates otherwise.\nDo not apply on broken skin unless directed by a healthcare professional.\nKeep out of reach of children.",
+      "side_effects": "For Candid Antifungal Cream, effects can vary by formulation and individual sensitivity. Mild irritation, dryness, or sensitivity can occur depending on the formulation. Stop use if irritation becomes severe or you notice an allergic reaction.",
+      "storage_info": "Storage guidance for Candid Antifungal Cream: Store with the cap tightly closed in a cool, dry place. Keep the tube away from direct sunlight and excess heat.",
+      "stock_quantity": 100,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-05-28",
+      "expiry_date": "2027-05-28"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 30,
+    "fields": {
+      "cat_id": 21,
+      "subcat_id": 56,
+      "pro_code": "CIP10",
+      "pro_name": "Ciplox Eye Drops",
+      "pro_desc": "Antibiotic eye drops used to treat bacterial eye infections.",
+      "pro_price": "22.00",
+      "pro_unit": "Bottle of 10 ml",
+      "pro_image": "images/Ciplox Eye Drops.png",
+      "brand_name": "Ciplox",
+      "manufacturer_name": "Ciplox",
+      "salt_composition": "Ciprofloxacin eye formulation",
+      "pack_size": "1 bottle of 10 ml",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Drop-based format suited for precise use in compact, easy-to-carry packaging.\nListed under Drops / Eye for quicker comparison and discovery.\nPack size: 1 bottle of 10 ml.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for eye-care support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Eye segment.\nPresented in a 1 bottle of 10 ml format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Ciplox Eye Drops exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Ciplox Eye Drops.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Ciplox Eye Drops, seek medical advice.",
+      "storage_info": "Store Ciplox Eye Drops in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 98,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-12-26",
+      "expiry_date": "2028-12-25"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 31,
+    "fields": {
+      "cat_id": 21,
+      "subcat_id": 56,
+      "pro_code": "REF10",
+      "pro_name": "Refresh Tears Eye Drops",
+      "pro_desc": "Lubricating eye drops used to relieve dryness and irritation.",
+      "pro_price": "140.00",
+      "pro_unit": "Bottle of 10 ml",
+      "pro_image": "images/Refresh Tears Eye Drops.png",
+      "brand_name": "Refresh",
+      "manufacturer_name": "Refresh",
+      "salt_composition": "Lubricating eye solution",
+      "pack_size": "1 bottle of 10 ml",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Drop-based format suited for precise use in compact, easy-to-carry packaging.\nListed under Drops / Eye for quicker comparison and discovery.\nPack size: 1 bottle of 10 ml.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for eye-care support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Eye segment.\nPresented in a 1 bottle of 10 ml format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Refresh Tears Eye Drops exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Refresh Tears Eye Drops.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Refresh Tears Eye Drops, seek medical advice.",
+      "storage_info": "Store Refresh Tears Eye Drops in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 100,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": false,
+      "manufacture_date": "2024-06-22",
+      "expiry_date": "2026-06-22"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 32,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 176,
+      "pro_code": "CHE001",
+      "pro_name": "Cheston Cold Tablet",
+      "pro_desc": "Provides relief from common cold symptoms such as nasal congestion, fever, and body ache.",
+      "pro_price": "55.00",
+      "pro_unit": "Strip of 10 tablets",
+      "pro_image": "images/Cheston Cold Tablet.png",
+      "brand_name": "Cheston",
+      "manufacturer_name": "Cheston",
+      "salt_composition": "Cold-relief combination (refer label)",
+      "pack_size": "1 strip of 10 tablets",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Tablet dosage form that is easy to store and compare in the catalog.\nListed under Medicines / Allergic for quicker comparison and discovery.\nPack size: 1 strip of 10 tablets.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for allergy and seasonal discomfort support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Allergic segment.\nPresented in a 1 strip of 10 tablets format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Cheston Cold Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Cheston Cold Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Cheston Cold Tablet, seek medical advice.",
+      "storage_info": "Store Cheston Cold Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 100,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-12-26",
+      "expiry_date": "2028-12-25"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 33,
+    "fields": {
+      "cat_id": 20,
+      "subcat_id": 168,
+      "pro_code": "BCG001",
+      "pro_name": "BCG Vaccine Injection",
+      "pro_desc": "Used to prevent tuberculosis (TB), especially in infants and young children. Administered under medical supervision.",
+      "pro_price": "105.00",
+      "pro_unit": "Single dose vial",
+      "pro_image": "images/BCG Vaccine Injection.png",
+      "brand_name": "BCG",
+      "manufacturer_name": "BCG",
+      "salt_composition": "BCG vaccine",
+      "pack_size": "1 single dose vial",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Injection format listed for clinically supervised use and fast category discovery.\r\nListed under Injections / Vaccine for quicker comparison and discovery.\r\nPack size: 1 ampoule / vial.\r\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for preventive immunization support as advised by a qualified healthcare professional or product label.\r\nCheck the product label and match the selection to the intended use before purchase.\r\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Vaccine segment.\r\nPresented in a 1 ampoule / vial format for simple pharmacy browsing.\r\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use BCG Vaccine Injection exactly as per doctor advice or pack instructions.\r\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using BCG Vaccine Injection.\r\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\r\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\r\nIf unusual symptoms appear after using BCG Vaccine Injection, seek medical advice.",
+      "storage_info": "Store BCG Vaccine Injection in a cool, dry place away from direct sunlight.\r\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 92,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-08-04",
+      "expiry_date": "2027-08-11"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 34,
+    "fields": {
+      "cat_id": 20,
+      "subcat_id": 168,
+      "pro_code": "RAB001",
+      "pro_name": "Vaxirab N 2.5IU Injection",
+      "pro_desc": "Used for prevention of rabies after animal bites. Should be taken as per vaccination schedule advised by doctor.",
+      "pro_price": "320.00",
+      "pro_unit": "Single dose vial",
+      "pro_image": "images/Vaxirab N 2.5IU Injection.png",
+      "brand_name": "Vaxirab",
+      "manufacturer_name": "Vaxirab",
+      "salt_composition": "Rabies vaccine",
+      "pack_size": "1 single dose vial",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Injection format listed for clinically supervised use and fast category discovery.\nListed under Injections / Vaccine for quicker comparison and discovery.\nPack size: 1 ampoule / vial.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for preventive immunization support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Vaccine segment.\nPresented in a 1 ampoule / vial format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Vaxirab N 2.5IU Injection exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Vaxirab N 2.5IU Injection.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Vaxirab N 2.5IU Injection, seek medical advice.",
+      "storage_info": "Store Vaxirab N 2.5IU Injection in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 99,
+      "low_stock_threshold": 5,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-02-05",
+      "expiry_date": "2027-02-05"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 35,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 145,
+      "pro_code": "VT001",
+      "pro_name": "Zincovit Tablet",
+      "pro_desc": "Multivitamin and multimineral supplement that helps boost immunity, improve energy levels, and treat nutritional deficiencies. It contains essential vitamins, minerals, and grape seed extract which acts as an antioxidant.",
+      "pro_price": "110.00",
+      "pro_unit": "Strip of 15 tablets",
+      "pro_image": "images/zincovit-tablets.jpg",
+      "brand_name": "Zincovit",
+      "manufacturer_name": "Zincovit",
+      "salt_composition": "Multivitamins + Zinc",
+      "pack_size": "1 strip of 15 tablets",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Tablet dosage form that is easy to store and compare in the catalog.\nListed under Medicines / Vitamins for quicker comparison and discovery.\nPack size: 1 strip of 10 tablets.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for nutritional supplementation support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Vitamins segment.\nPresented in a 1 strip of 10 tablets format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Zincovit Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Zincovit Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Zincovit Tablet, seek medical advice.",
+      "storage_info": "Store Zincovit Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 100,
+      "low_stock_threshold": 10,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-12-26",
+      "expiry_date": "2028-12-25"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 36,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 179,
+      "pro_code": "VT002",
+      "pro_name": "Becosules Capsule",
+      "pro_desc": "Vitamin B-complex supplement used to treat vitamin deficiency and weakness. It helps improve metabolism, energy levels, and nerve health.",
+      "pro_price": "95.00",
+      "pro_unit": "Strip of 20 capsules",
+      "pro_image": "images/B-Complex_Forte_with_vitamins_c_xapsiles.jpg",
+      "brand_name": "Becosules",
+      "manufacturer_name": "Becosules",
+      "salt_composition": "Vitamin B complex supplement",
+      "pack_size": "1 strip of 20 capsules",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Capsule format packed for routine pharmacy dispensing and easy shelf organization.\nListed under Medicines / General for quicker comparison and discovery.\nPack size: 1 strip of 10 capsules.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Becosules Capsule is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
+      "key_benefits": "Helps shoppers quickly compare options in the General segment.\nPresented in a 1 strip of 10 capsules format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Becosules Capsule as directed by label or healthcare professional. Take only as directed on the label or by your doctor. Swallow the capsule whole unless specifically instructed otherwise. Follow the recommended timing for best routine use.",
+      "safety_advice": "Safety guidance for Becosules Capsule: Check suitability before use if you are pregnant, nursing, or under treatment. Do not use more than the advised amount. Keep out of reach of children.",
+      "side_effects": "For Becosules Capsule, effects can vary by formulation and individual sensitivity. Tolerance can differ from person to person. Discontinue and contact a doctor if you notice any unusual reaction.",
+      "storage_info": "Storage guidance for Becosules Capsule: Store in a cool, dry cabinet away from heat and humidity. Keep the blister pack intact until needed.",
+      "stock_quantity": 150,
+      "low_stock_threshold": 15,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-10-03",
+      "expiry_date": "2027-10-03"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 37,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 179,
+      "pro_code": "VT003",
+      "pro_name": "Evion 400 Capsule",
+      "pro_desc": "Vitamin E supplement that supports healthy skin, hair, and antioxidant protection for the body.",
+      "pro_price": "85.00",
+      "pro_unit": "Strip of 10 capsules",
+      "pro_image": "images/Evion_400_Capsule_nNrRKD6.jpg",
+      "brand_name": "Evion",
+      "manufacturer_name": "Evion",
+      "salt_composition": "Vitamin E",
+      "pack_size": "1 strip of 10 capsules",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Capsule format packed for routine pharmacy dispensing and easy shelf organization.\nListed under Medicines / General for quicker comparison and discovery.\nPack size: 1 strip of 10 capsules.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Evion 400 Capsule is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
+      "key_benefits": "Helps shoppers quickly compare options in the General segment.\nPresented in a 1 strip of 10 capsules format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Evion 400 Capsule as directed by label or healthcare professional. Take only as directed on the label or by your doctor. Swallow the capsule whole unless specifically instructed otherwise. Follow the recommended timing for best routine use.",
+      "safety_advice": "Safety guidance for Evion 400 Capsule: Check suitability before use if you are pregnant, nursing, or under treatment. Do not use more than the advised amount. Keep out of reach of children.",
+      "side_effects": "For Evion 400 Capsule, effects can vary by formulation and individual sensitivity. Tolerance can differ from person to person. Discontinue and contact a doctor if you notice any unusual reaction.",
+      "storage_info": "Storage guidance for Evion 400 Capsule: Store in a cool, dry cabinet away from heat and humidity. Keep the blister pack intact until needed.",
+      "stock_quantity": 130,
+      "low_stock_threshold": 10,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-12-26",
+      "expiry_date": "2028-12-25"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 38,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 179,
+      "pro_code": "HB001",
+      "pro_name": "Amlodipine Tablet",
+      "pro_desc": "Medicine used to treat high blood pressure and chest pain by relaxing blood vessels and improving blood flow.",
+      "pro_price": "75.00",
+      "pro_unit": "10",
+      "pro_image": "images/Amlodipine_Tablet.jpg",
+      "brand_name": "Amlodipine",
+      "manufacturer_name": "Amlodipine",
+      "salt_composition": "Amlodipine",
+      "pack_size": "1 strip of 10 tablets",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Amlodipine Tablet is listed under Medicines / General for easy discovery and comparison.\nPack size: 1 strip of 10 tablets.\nUse as directed on the label or by a healthcare professional.",
+      "uses": "Amlodipine Tablet is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
+      "key_benefits": "Provides a clear tablet-format option for general needs.\nPack information (1 strip of 10 tablets) helps customers compare suitable variants quickly.",
+      "how_to_use": "Use Amlodipine Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Amlodipine Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Amlodipine Tablet, seek medical advice.",
+      "storage_info": "Store Amlodipine Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 135,
+      "low_stock_threshold": 15,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-11-26",
+      "expiry_date": "2027-11-26"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 39,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 179,
+      "pro_code": "HB002",
+      "pro_name": "Telmisartan Tablet",
+      "pro_desc": "Used to control high blood pressure and reduce the risk of heart attack or stroke.",
+      "pro_price": "160.00",
+      "pro_unit": "10",
+      "pro_image": "images/Telmisartan_Tablet.jpg",
+      "brand_name": "Telmisartan",
+      "manufacturer_name": "Telmisartan",
+      "salt_composition": "Telmisartan",
+      "pack_size": "1 strip of 10 tablets",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Telmisartan Tablet is listed under Medicines / General for easy discovery and comparison.\nPack size: 1 strip of 10 tablets.\nUse as directed on the label or by a healthcare professional.",
+      "uses": "Telmisartan Tablet is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
+      "key_benefits": "Provides a clear tablet-format option for general needs.\nPack information (1 strip of 10 tablets) helps customers compare suitable variants quickly.",
+      "how_to_use": "Use Telmisartan Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Telmisartan Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Telmisartan Tablet, seek medical advice.",
+      "storage_info": "Store Telmisartan Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 110,
+      "low_stock_threshold": 10,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-12-26",
+      "expiry_date": "2028-12-25"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 40,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 177,
+      "pro_code": "DB001",
+      "pro_name": "Metformin Tablet",
+      "pro_desc": "Anti-diabetic medicine used to control blood sugar levels in patients with type 2 diabetes.",
+      "pro_price": "95.00",
+      "pro_unit": "Strip of 15 tablets",
+      "pro_image": "images/Metformin_Tablet.jpg",
+      "brand_name": "Metformin",
+      "manufacturer_name": "Metformin",
+      "salt_composition": "Metformin",
+      "pack_size": "1 strip of 15 tablets",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Tablet dosage form that is easy to store and compare in the catalog.\nListed under Medicines / Diabetes for quicker comparison and discovery.\nPack size: 1 strip of 10 tablets.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for blood sugar management plans as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Diabetes segment.\nPresented in a 1 strip of 10 tablets format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Metformin Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Metformin Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Metformin Tablet, seek medical advice.",
+      "storage_info": "Store Metformin Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 148,
+      "low_stock_threshold": 1,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2024-12-26",
+      "expiry_date": "2026-12-26"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 41,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 177,
+      "pro_code": "DB002",
+      "pro_name": "Glimepiride Tablet",
+      "pro_desc": "Used along with diet and exercise to improve blood sugar control in adults with diabetes.",
+      "pro_price": "120.00",
+      "pro_unit": "Strip of 10 tablets",
+      "pro_image": "images/Glimepiride_Tablet.jpg",
+      "brand_name": "Glimepiride",
+      "manufacturer_name": "Glimepiride",
+      "salt_composition": "Glimepiride",
+      "pack_size": "1 strip of 10 tablets",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Tablet dosage form that is easy to store and compare in the catalog.\nListed under Medicines / Diabetes for quicker comparison and discovery.\nPack size: 1 strip of 10 tablets.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for blood sugar management plans as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Diabetes segment.\nPresented in a 1 strip of 10 tablets format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Glimepiride Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Glimepiride Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Glimepiride Tablet, seek medical advice.",
+      "storage_info": "Store Glimepiride Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 100,
+      "low_stock_threshold": 10,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": false,
+      "manufacture_date": "2025-10-30",
+      "expiry_date": "2026-11-06"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 42,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 176,
+      "pro_code": "AL001",
+      "pro_name": "Cetirizine Tablet",
+      "pro_desc": "Antihistamine medicine used to treat allergic symptoms like sneezing, itching, watery eyes, and runny nose.",
+      "pro_price": "35.00",
+      "pro_unit": "Strip of 10 tablets",
+      "pro_image": "images/Cetirizine_Tablet.jpg",
+      "brand_name": "Cetirizine",
+      "manufacturer_name": "Cetirizine",
+      "salt_composition": "Cetirizine",
+      "pack_size": "1 strip of 10 tablets",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Tablet dosage form that is easy to store and compare in the catalog.\nListed under Medicines / Allergic for quicker comparison and discovery.\nPack size: 1 strip of 10 tablets.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for allergy and seasonal discomfort support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Allergic segment.\nPresented in a 1 strip of 10 tablets format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Cetirizine Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Cetirizine Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Cetirizine Tablet, seek medical advice.",
+      "storage_info": "Store Cetirizine Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 200,
+      "low_stock_threshold": 20,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-12-26",
+      "expiry_date": "2028-12-25"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 43,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 179,
+      "pro_code": "GN001",
+      "pro_name": "Crocin Advance Tablet",
+      "pro_desc": "Pain relief medicine used to reduce fever and relieve mild to moderate pain such as headache and body pain.",
+      "pro_price": "30.00",
+      "pro_unit": "Strip of 10 tablets",
+      "pro_image": "images/Crocin_Advance_Tablet.jpg",
+      "brand_name": "Crocin",
+      "manufacturer_name": "Crocin",
+      "salt_composition": "Paracetamol formulation",
+      "pack_size": "1 strip of 10 tablets",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Crocin Advance Tablet is listed under Medicines / General for easy discovery and comparison.\nPack size: 1 strip of 10 tablets.\nUse as directed on the label or by a healthcare professional.",
+      "uses": "Crocin Advance Tablet is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
+      "key_benefits": "Provides a clear tablet-format option for general needs.\nPack information (1 strip of 10 tablets) helps customers compare suitable variants quickly.",
+      "how_to_use": "Use Crocin Advance Tablet exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Crocin Advance Tablet.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "Possible effects vary by individual and formulation.\nIf unusual symptoms appear after using Crocin Advance Tablet, seek medical advice.",
+      "storage_info": "Store Crocin Advance Tablet in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 180,
+      "low_stock_threshold": 20,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": false,
+      "manufacture_date": "2024-10-07",
+      "expiry_date": "2026-04-05"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 44,
+    "fields": {
+      "cat_id": 23,
+      "subcat_id": 179,
+      "pro_code": "AB001",
+      "pro_name": "Amoxicillin Capsule",
+      "pro_desc": "Antibiotic used to treat bacterial infections including throat, ear, chest, and urinary tract infections.",
+      "pro_price": "120.00",
+      "pro_unit": "Strip of 10 capsules",
+      "pro_image": "images/Amoxicillin_Capsule.jpg",
+      "brand_name": "Amoxicillin",
+      "manufacturer_name": "Amoxicillin",
+      "salt_composition": "Amoxicillin",
+      "pack_size": "1 strip of 10 capsules",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Capsule format packed for routine pharmacy dispensing and easy shelf organization.\nListed under Medicines / General for quicker comparison and discovery.\nPack size: 1 strip of 10 capsules.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Amoxicillin Capsule is intended for general support as per medical advice and label instructions.\nPlease verify indication and suitability before purchase and use.",
+      "key_benefits": "Helps shoppers quickly compare options in the General segment.\nPresented in a 1 strip of 10 capsules format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Amoxicillin Capsule as directed by label or healthcare professional. Take only as directed on the label or by your doctor. Swallow the capsule whole unless specifically instructed otherwise. Follow the recommended timing for best routine use.",
+      "safety_advice": "Safety guidance for Amoxicillin Capsule: Check suitability before use if you are pregnant, nursing, or under treatment. Do not use more than the advised amount. Keep out of reach of children.",
+      "side_effects": "For Amoxicillin Capsule, effects can vary by formulation and individual sensitivity. Tolerance can differ from person to person. Discontinue and contact a doctor if you notice any unusual reaction.",
+      "storage_info": "Storage guidance for Amoxicillin Capsule: Store in a cool, dry cabinet away from heat and humidity. Keep the blister pack intact until needed.",
+      "stock_quantity": 89,
+      "low_stock_threshold": 10,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": false,
+      "manufacture_date": "2024-06-29",
+      "expiry_date": "2026-06-29"
+    }
+  },
+  {
+    "model": "anantaapp.product",
+    "pk": 45,
+    "fields": {
+      "cat_id": 25,
+      "subcat_id": 86,
+      "pro_code": "DV001",
+      "pro_name": "Digital Thermometer",
+      "pro_desc": "Electronic thermometer used to measure body temperature quickly and accurately. Example device: Dr Trust Digital Thermometer.",
+      "pro_price": "250.00",
+      "pro_unit": "1 device",
+      "pro_image": "images/Digital_Thermometer_SnOO7wf.jpg",
+      "brand_name": "Ananta",
+      "manufacturer_name": "Ananta Healthcare",
+      "salt_composition": "Not applicable for this medical device/supply.",
+      "pack_size": "1 device",
+      "country_of_origin": "Check product label",
+      "product_highlights": "Healthcare support item listed with clear category mapping for home and clinic use.\nListed under Medical Supplies / Devices for quicker comparison and discovery.\nPack size: 1 thermometer.\nSuitable for OTC catalog display when the label allows.",
+      "uses": "Used for home health monitoring and support as advised by a qualified healthcare professional or product label.\nCheck the product label and match the selection to the intended use before purchase.\nReview the pack information carefully if you are buying for regular or repeated use.",
+      "key_benefits": "Helps shoppers quickly compare options in the Devices segment.\nPresented in a 1 thermometer format for simple pharmacy browsing.\nDetailed guidance, safety, and storage sections are available on the product page.",
+      "how_to_use": "Use Digital Thermometer exactly as per doctor advice or pack instructions.\nDo not exceed recommended dose/frequency.",
+      "safety_advice": "Read the label before using Digital Thermometer.\nStop use and consult a doctor if irritation, allergy, or unexpected effects occur.\nKeep out of reach of children.",
+      "side_effects": "For Digital Thermometer, effects can vary by formulation and individual sensitivity. Medical side effects usually do not apply. Discontinue if irritation/discomfort occurs.",
+      "storage_info": "Store Digital Thermometer in a cool, dry place away from direct sunlight.\nKeep pack tightly closed/sealed after use.",
+      "stock_quantity": 35,
+      "low_stock_threshold": 10,
+      "is_out_of_stock": false,
+      "is_prescription_required": false,
+      "is_active": true,
+      "manufacture_date": "2025-12-26",
+      "expiry_date": "2028-12-25"
+    }
+  }
+]
